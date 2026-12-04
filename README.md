@@ -17,7 +17,7 @@ The chapters are written in Japanese.
 
 ## Shape of the proof
 
-The proof consists of two inequalities (chapter 3).
+The proof consists of two inequalities (chapter 3). "Upper bound" and "lower bound" refer to bounds on $`\|\mathrm{Z}_2\|`$.
 
 - **Upper bound** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ (chapters 5 and 6). A derivation of the minimum principle is compiled into a program in continuation-passing style. The program is linked with a challenger that claims a descending sequence, and it runs on a machine. A machine state carries a BM4 array, and every step strictly decreases the array. The initial array lies below the seed $`E_{V+3}`$, where $`V`$ depends only on the derivation and the formula.
 - **Lower bound** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$ (chapters 7 to 11). For each externally fixed height $`h`$, a presentation $`\varphi_h`$ is built that contains the part of BM4 below the seed $`E_h`$. The sentence $`\mathrm{Min}(\varphi_h)`$ is shown to be true in every model of Z₂. The completeness theorem then gives a derivation. Three facts are proved for this.
