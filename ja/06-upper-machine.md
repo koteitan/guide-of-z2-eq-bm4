@@ -1,4 +1,6 @@
-[← 前へ](05-upper-calculus.md) | [README](README-ja.md) | [次へ →](07-lower-order.md)
+[English](../en/06-upper-machine.md) | [日本語](06-upper-machine.md)
+
+[← 前へ](05-upper-calculus.md) | [README](../README-ja.md) | [次へ →](07-lower-order.md)
 
 # 6. 上界 2：機械と BM4 の降下
 

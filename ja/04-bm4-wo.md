@@ -1,4 +1,6 @@
-[← 前へ](03-main.md) | [README](README-ja.md) | [次へ →](05-upper-calculus.md)
+[English](../en/04-bm4-wo.md) | [日本語](04-bm4-wo.md)
+
+[← 前へ](03-main.md) | [README](../README-ja.md) | [次へ →](05-upper-calculus.md)
 
 # 4. BM4 の整列性
 

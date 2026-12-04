@@ -1,4 +1,6 @@
-[← 前へ](07-lower-order.md) | [README](README-ja.md) | [次へ →](09-lower-certificate.md)
+[English](../en/08-lower-models.md) | [日本語](08-lower-models.md)
+
+[← 前へ](07-lower-order.md) | [README](../README-ja.md) | [次へ →](09-lower-certificate.md)
 
 # 8. 下界 2：Z₂ のモデルの中の反映
 

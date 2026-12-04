@@ -4,7 +4,7 @@
 
 This repository explains the mathematics of the proof in [apgoucher/z2_eq_bm4](https://github.com/apgoucher/z2_eq_bm4). The upstream proof is formal. This guide does not discuss the formalization. It states the definitions, theorems and proofs (or proof sketches) in mathematical notation. The guide follows the upstream commit [fd800ec](https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0).
 
-The chapters are written in Japanese.
+Each chapter is available in English ([en/](en/)) and in Japanese ([ja/](ja/)).
 
 ## Main theorem
 
@@ -31,17 +31,17 @@ Both directions use the well-ordering of BM4 (chapter 4). It is proved by Hunter
 
 | Chapter | Contents |
 |---|---|
-| [1. BM4](01-bm4.md) | arrays, parents and ancestors, expansion, seeds, the BM4 order |
-| [2. Z₂](02-z2.md) | language, axioms, derivations, models, the minimum principle, presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
-| [3. Main theorem and the shape of the proof](03-main.md) | main theorem, the two inequalities, every array lies below a taller seed |
-| [4. Well-ordering of BM4](04-bm4-wo.md) | ancestry between copies, label frames, the finite reflection principle, the expansion theorem, ordinal labels |
-| [5. Upper bound 1: derivations as programs](05-upper-calculus.md) | types and rows, commands, compilation, the challenger |
-| [6. Upper bound 2: the machine and BM4 descent](06-upper-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
-| [7. Lower bound 1: codes of arrays and the padded order](07-lower-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
-| [8. Lower bound 2: reflection inside models of Z₂](08-lower-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |
-| [9. Lower bound 3: certificates and the checker](09-lower-certificate.md) | labels, requests, rules, acceptance, existence in ℕ |
-| [10. Lower bound 4: soundness inside models and the minimum principle](10-lower-soundness.md) | values of labels, transfer of bounds, the presentation $`\varphi_h`$, the minimum principle |
-| [11. Lower bound 5: completeness and assembly](11-lower-assembly.md) | Henkin's completeness theorem, assembly of the lower bound, summary |
+| [1. BM4](en/01-bm4.md) | arrays, parents and ancestors, expansion, seeds, the BM4 order |
+| [2. Z₂](en/02-z2.md) | language, axioms, derivations, models, the minimum principle, presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
+| [3. The main theorem and the shape of the proof](en/03-main.md) | main theorem, the two inequalities, every array lies below a taller seed |
+| [4. Well-ordering of BM4](en/04-bm4-wo.md) | ancestry between copies, label frames, the finite reflection principle, the expansion theorem, ordinal labels |
+| [5. Upper bound 1: turning derivations into programs](en/05-upper-calculus.md) | types and rows, commands, compilation, the challenger |
+| [6. Upper bound 2: the machine and BM4 descent](en/06-upper-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
+| [7. Lower bound 1: codes of arrays and the padded order](en/07-lower-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
+| [8. Lower bound 2: reflection inside models of Z₂](en/08-lower-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |
+| [9. Lower bound 3: certificates and the checker](en/09-lower-certificate.md) | labels, requests, rules, acceptance, existence in ℕ |
+| [10. Lower bound 4: soundness inside models and the minimum principle](en/10-lower-soundness.md) | values of labels, transfer of bounds, the presentation $`\varphi_h`$, the minimum principle |
+| [11. Lower bound 5: completeness and assembly](en/11-lower-assembly.md) | Henkin's completeness theorem, assembly of the lower bound, summary |
 
 ## How to read
 

@@ -1,4 +1,6 @@
-[← 前へ](04-bm4-wo.md) | [README](README-ja.md) | [次へ →](06-upper-machine.md)
+[English](../en/05-upper-calculus.md) | [日本語](05-upper-calculus.md)
+
+[← 前へ](04-bm4-wo.md) | [README](../README-ja.md) | [次へ →](06-upper-machine.md)
 
 # 5. 上界 1：導出をプログラムに変える
 

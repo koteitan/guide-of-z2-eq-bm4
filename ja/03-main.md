@@ -1,4 +1,6 @@
-[← 前へ](02-z2.md) | [README](README-ja.md) | [次へ →](04-bm4-wo.md)
+[English](../en/03-main.md) | [日本語](03-main.md)
+
+[← 前へ](02-z2.md) | [README](../README-ja.md) | [次へ →](04-bm4-wo.md)
 
 # 3. 主定理と証明の形
 
