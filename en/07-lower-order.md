@@ -1,6 +1,4 @@
-[English](07-lower-order.md) | [日本語](../ja/07-lower-order.md)
-
-[← Previous](06-upper-machine.md) | [README](../README.md) | [Next →](08-lower-models.md)
+[←← Root](../README.md) | [← Previous](06-upper-machine.md) | [English](07-lower-order.md) | [Japanese](../ja/07-lower-order.md) | [Next →](08-lower-models.md)
 
 # 7. Lower bound 1: codes of arrays and the padded order
 

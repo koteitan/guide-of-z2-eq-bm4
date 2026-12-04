@@ -1,6 +1,4 @@
-[English](../en/11-lower-assembly.md) | [日本語](11-lower-assembly.md)
-
-[← 前へ](10-lower-soundness.md) | [README](../README-ja.md)
+[←← Root](../README-ja.md) | [← Previous](10-lower-soundness.md) | [English](../en/11-lower-assembly.md) | [Japanese](11-lower-assembly.md)
 
 # 11. 下界 5：完全性と組み立て
 

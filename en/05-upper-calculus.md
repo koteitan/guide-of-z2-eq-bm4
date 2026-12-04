@@ -1,6 +1,4 @@
-[English](05-upper-calculus.md) | [日本語](../ja/05-upper-calculus.md)
-
-[← Previous](04-bm4-wo.md) | [README](../README.md) | [Next →](06-upper-machine.md)
+[←← Root](../README.md) | [← Previous](04-bm4-wo.md) | [English](05-upper-calculus.md) | [Japanese](../ja/05-upper-calculus.md) | [Next →](06-upper-machine.md)
 
 # 5. Upper bound 1: turning derivations into programs
 

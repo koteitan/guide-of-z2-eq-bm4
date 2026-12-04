@@ -1,6 +1,4 @@
-[English](09-lower-certificate.md) | [日本語](../ja/09-lower-certificate.md)
-
-[← Previous](08-lower-models.md) | [README](../README.md) | [Next →](10-lower-soundness.md)
+[←← Root](../README.md) | [← Previous](08-lower-models.md) | [English](09-lower-certificate.md) | [Japanese](../ja/09-lower-certificate.md) | [Next →](10-lower-soundness.md)
 
 # 9. Lower bound 3: certificates and the checker
 

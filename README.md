@@ -1,4 +1,4 @@
-[English](README.md) | [日本語](README-ja.md)
+[English](README.md) | [Japanese](README-ja.md)
 
 # A guide to the equality of the proof-theoretic ordinal of Z₂ and the order type of BM4
 

@@ -1,6 +1,4 @@
-[English](../en/07-lower-order.md) | [日本語](07-lower-order.md)
-
-[← 前へ](06-upper-machine.md) | [README](../README-ja.md) | [次へ →](08-lower-models.md)
+[←← Root](../README-ja.md) | [← Previous](06-upper-machine.md) | [English](../en/07-lower-order.md) | [Japanese](07-lower-order.md) | [Next →](08-lower-models.md)
 
 # 7. 下界 1：配列の番号付けと詰め物つきの順序
 

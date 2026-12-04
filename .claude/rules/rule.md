@@ -1,5 +1,3 @@
-[← Back](README.md) | [English](en/rule.md) | [Japanese](rule.md)
-
 # study/ の作業ルール
 
 ## 並べ方

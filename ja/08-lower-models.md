@@ -1,6 +1,4 @@
-[English](../en/08-lower-models.md) | [日本語](08-lower-models.md)
-
-[← 前へ](07-lower-order.md) | [README](../README-ja.md) | [次へ →](09-lower-certificate.md)
+[←← Root](../README-ja.md) | [← Previous](07-lower-order.md) | [English](../en/08-lower-models.md) | [Japanese](08-lower-models.md) | [Next →](09-lower-certificate.md)
 
 # 8. 下界 2：Z₂ のモデルの中の反映
 
@@ -53,7 +51,7 @@
 
 - $`x \lt_W b`$ かつ $`k \lt h`$。
 - $`b`$ より下の点の組 $`f`$ で $`M`$ の中で有限なものごとに、組 $`g`$ があって、すべての $`i, j`$ について次を満たす。
-  - $`g_i \lt_W x`$、$`f_i \lt_W x`$ なら $`g_i = f_i`$。
+  - $`g_i \lt_W x`$ である。$`f_i \lt_W x`$ なら $`g_i = f_i`$ である。
   - $`l \lt k`$ について、$`f_i \lhd_l b \Rightarrow g_i \lhd_l x`$。
   - $`f_i \lt_W f_j \Rightarrow g_i \lt_W g_j`$。
   - $`l \lt h`$ について、$`f_i \lhd_l f_j \Rightarrow g_i \lhd_l g_j`$。
@@ -89,7 +87,7 @@
 
 **定義 4（閉じた切断）.** $`W`$ の中の $`a \lt_W b`$ が **閉じた切断** であるとは、$`b`$ より下の $`M`$ の中で有限な組 $`f`$ ごとに組 $`g`$ があって、次を満たすことである。
 
-- $`g_i \lt_W a`$、$`f_i \lt_W a`$ なら $`g_i = f_i`$。
+- $`g_i \lt_W a`$ である。$`f_i \lt_W a`$ なら $`g_i = f_i`$ である。
 - 順序と $`\lhd_l`$（$`l \lt h`$）を保つ。
 - $`l \lt h`$ について、$`f_i \lhd_l b \Rightarrow g_i \lhd_l b`$。
 

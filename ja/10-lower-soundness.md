@@ -1,6 +1,4 @@
-[English](../en/10-lower-soundness.md) | [日本語](10-lower-soundness.md)
-
-[← 前へ](09-lower-certificate.md) | [README](../README-ja.md) | [次へ →](11-lower-assembly.md)
+[←← Root](../README-ja.md) | [← Previous](09-lower-certificate.md) | [English](../en/10-lower-soundness.md) | [Japanese](10-lower-soundness.md) | [Next →](11-lower-assembly.md)
 
 # 10. 下界 4：モデルの中の健全性と最小元の原理
 

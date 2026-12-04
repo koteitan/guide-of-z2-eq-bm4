@@ -1,6 +1,4 @@
-[English](10-lower-soundness.md) | [日本語](../ja/10-lower-soundness.md)
-
-[← Previous](09-lower-certificate.md) | [README](../README.md) | [Next →](11-lower-assembly.md)
+[←← Root](../README.md) | [← Previous](09-lower-certificate.md) | [English](10-lower-soundness.md) | [Japanese](../ja/10-lower-soundness.md) | [Next →](11-lower-assembly.md)
 
 # 10. Lower bound 4: soundness inside models and the minimum principle
 

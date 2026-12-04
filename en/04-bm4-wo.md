@@ -1,6 +1,4 @@
-[English](04-bm4-wo.md) | [日本語](../ja/04-bm4-wo.md)
-
-[← Previous](03-main.md) | [README](../README.md) | [Next →](05-upper-calculus.md)
+[←← Root](../README.md) | [← Previous](03-main.md) | [English](04-bm4-wo.md) | [Japanese](../ja/04-bm4-wo.md) | [Next →](05-upper-calculus.md)
 
 # 4. Well-ordering of BM4
 
@@ -114,7 +112,7 @@ The witness maps $`Y`$, which lies below $`\beta`$, to a place below $`\alpha`$ 
   - From stage $`i`$ to stage $`i+1`$: we apply the finite reflection principle to the row $`m_0`$, $`\alpha := \rho(r)`$, $`\beta_{\mathrm{in}} := \rho(c)`$, $`X :=`$ ($`\lambda_i`$ on the columns to the left of $`B_i`$) and $`Y := (\rho(r), \ldots, \rho(c-1))`$. Since $`r = \mathrm{par}_{m_0}(c)`$, we have $`\alpha \lt_{m_0} \beta_{\mathrm{in}}`$. We attach the witness $`g`$ to $`B_i`$, and we attach $`Y`$ to $`B_{i+1}`$. To check that this is a stable representation of $`A[i+1]`$, we divide the ancestor pairs into "$`G`$ and a copy", "within one copy" and "an earlier copy and a later copy". In every case, we reduce to ancestors in $`A`$ by Lemma 2 and Lemma 3, and we use the properties of $`\rho`$ and of the witness.
   - We restrict the representation of stage $`n+1`$ to the first $`r + (n+1)L`$ columns of $`A[n+1]`$, that is, to $`A[n]`$. Every label is smaller than $`\lambda_{n+1}(B_{n+1}[0]) = \rho(r)`$. Hence it is bounded by $`\beta' := \rho(r) \lt \beta`$. $`\square`$
 
-The last copy $`B_{n+1}`$ is used only as an auxiliary part for the reflection. It is not part of the resulting representation.
+The last copy $`B_{n+1}`$ is used only to show that every label of $`A[n]`$ is less than $`\rho(r)`$. The columns of $`B_{n+1}`$ are not part of the resulting representation.
 
 **Example 2.** Assume that $`E_2 = (0,0)(1,1)`$ has the labels $`\lambda_0 \lt \lambda_1`$. We have $`\lambda_0 \lt_0 \lambda_1`$ and $`\lambda_0 \lt_1 \lambda_1`$. Here $`m_0 = 1`$, $`r = 0`$ and $`L = 1`$.
 
@@ -142,7 +140,7 @@ Finally, for each $`h`$ we construct a frame that satisfies the hypotheses of Le
 
 - $`a \lt b`$ and $`k \lt h`$.
 - For every finite tuple $`f = (f_0, \ldots, f_{n-1})`$ with $`f_i \lt b`$ and every set $`P`$ of indices with $`i \in P \Rightarrow f_i \lt a`$, there is a tuple $`g`$ that satisfies the following.
-  - $`g_i \lt a`$, and $`g_i = f_i`$ if $`i \in P`$.
+  - $`g_i \lt a`$. If $`i \in P`$, then $`g_i = f_i`$.
   - $`f_i \lt f_j \Rightarrow g_i \lt g_j`$.
   - For $`l \lt h`$, $`R_l(f_i, f_j) \Rightarrow R_l(g_i, g_j)`$.
   - For $`l \lt k`$, $`R_l(f_i, b) \Rightarrow R_l(g_i, a)`$.
@@ -161,7 +159,7 @@ $`R_k(a, b)`$ is the following condition: every finite configuration below $`b`$
 
 **Definition 7 (closed cuts).** $`a \lt b`$ is a **closed cut** if for every finite tuple $`f`$ below $`b`$ and every set $`P`$ of indices of points below $`a`$, there is a tuple $`g`$ that satisfies the following.
 
-- $`g_i \lt a`$, and $`g_i = f_i`$ if $`i \in P`$.
+- $`g_i \lt a`$. If $`i \in P`$, then $`g_i = f_i`$.
 - It preserves the order and $`R_l`$ ($`l \lt h`$).
 - For $`l \lt h`$, $`R_l(f_i, b) \Rightarrow R_l(g_i, b)`$.
 

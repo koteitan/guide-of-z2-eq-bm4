@@ -1,4 +1,4 @@
-[English](README.md) | [日本語](README-ja.md)
+[English](README.md) | [Japanese](README-ja.md)
 
 # Z₂ の証明論的順序数と BM4 の順序型が等しいことの解説
 

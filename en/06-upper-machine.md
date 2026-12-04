@@ -1,6 +1,4 @@
-[English](06-upper-machine.md) | [日本語](../ja/06-upper-machine.md)
-
-[← Previous](05-upper-calculus.md) | [README](../README.md) | [Next →](07-lower-order.md)
+[←← Root](../README.md) | [← Previous](05-upper-calculus.md) | [English](06-upper-machine.md) | [Japanese](../ja/06-upper-machine.md) | [Next →](07-lower-order.md)
 
 # 6. Upper bound 2: the machine and BM4 descent
 

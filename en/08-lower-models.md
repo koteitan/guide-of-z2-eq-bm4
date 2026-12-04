@@ -1,6 +1,4 @@
-[English](08-lower-models.md) | [日本語](../ja/08-lower-models.md)
-
-[← Previous](07-lower-order.md) | [README](../README.md) | [Next →](09-lower-certificate.md)
+[←← Root](../README.md) | [← Previous](07-lower-order.md) | [English](08-lower-models.md) | [Japanese](../ja/08-lower-models.md) | [Next →](09-lower-certificate.md)
 
 # 8. Lower bound 2: reflection inside models of Z₂
 
@@ -53,7 +51,7 @@ Order types are equivalence classes outside $`M`$. However, a comparison of orde
 
 - $`x \lt_W b`$ and $`k \lt h`$.
 - For each tuple $`f`$ of points below $`b`$ that is finite inside $`M`$, there is a tuple $`g`$ that satisfies the following for all $`i, j`$.
-  - $`g_i \lt_W x`$, and if $`f_i \lt_W x`$, then $`g_i = f_i`$.
+  - $`g_i \lt_W x`$. If $`f_i \lt_W x`$, then $`g_i = f_i`$.
   - For $`l \lt k`$, $`f_i \lhd_l b \Rightarrow g_i \lhd_l x`$.
   - $`f_i \lt_W f_j \Rightarrow g_i \lt_W g_j`$.
   - For $`l \lt h`$, $`f_i \lhd_l f_j \Rightarrow g_i \lhd_l g_j`$.
@@ -89,7 +87,7 @@ Lemma 2 is the form inside $`M`$ of [the finite reflection principle of chapter 
 
 **Definition 4 (closed cuts).** $`a \lt_W b`$ in $`W`$ is a **closed cut** if, for each tuple $`f`$ below $`b`$ that is finite inside $`M`$, there is a tuple $`g`$ that satisfies the following.
 
-- $`g_i \lt_W a`$, and if $`f_i \lt_W a`$, then $`g_i = f_i`$.
+- $`g_i \lt_W a`$. If $`f_i \lt_W a`$, then $`g_i = f_i`$.
 - It preserves the order and $`\lhd_l`$ ($`l \lt h`$).
 - For $`l \lt h`$, $`f_i \lhd_l b \Rightarrow g_i \lhd_l b`$.
 

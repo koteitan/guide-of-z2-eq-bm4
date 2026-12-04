@@ -1,6 +1,4 @@
-[English](03-main.md) | [日本語](../ja/03-main.md)
-
-[← Previous](02-z2.md) | [README](../README.md) | [Next →](04-bm4-wo.md)
+[←← Root](../README.md) | [← Previous](02-z2.md) | [English](03-main.md) | [Japanese](../ja/03-main.md) | [Next →](04-bm4-wo.md)
 
 # 3. The main theorem and the shape of the proof
 

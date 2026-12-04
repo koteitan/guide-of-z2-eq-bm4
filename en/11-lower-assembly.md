@@ -1,6 +1,4 @@
-[English](11-lower-assembly.md) | [日本語](../ja/11-lower-assembly.md)
-
-[← Previous](10-lower-soundness.md) | [README](../README.md)
+[←← Root](../README.md) | [← Previous](10-lower-soundness.md) | [English](11-lower-assembly.md) | [Japanese](../ja/11-lower-assembly.md)
 
 # 11. Lower bound 5: completeness and assembly
 

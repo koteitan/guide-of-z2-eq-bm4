@@ -1,6 +1,4 @@
-[English](../en/09-lower-certificate.md) | [日本語](09-lower-certificate.md)
-
-[← 前へ](08-lower-models.md) | [README](../README-ja.md) | [次へ →](10-lower-soundness.md)
+[←← Root](../README-ja.md) | [← Previous](08-lower-models.md) | [English](../en/09-lower-certificate.md) | [Japanese](09-lower-certificate.md) | [Next →](10-lower-soundness.md)
 
 # 9. 下界 3：証明書と検査器
 
