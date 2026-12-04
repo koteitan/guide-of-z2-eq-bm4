@@ -127,7 +127,7 @@ The least one exists by [Lemma 2 of chapter 3](03-main.md#32-preliminaries-on-bm
 **Proof.** Take a descending sequence $`(x, x_1, \ldots, x_m)`$, an execution $`\rho`$ and a state $`q`$ that give $`f(x)`$. The sequence $`(y, x, x_1, \ldots, x_m)`$ is also a descending sequence. For the command of $`q`$, we choose the following answer.
 
 - $`\mathtt{first}`$: the answer $`y`$.
-- $`\mathtt{next}\ R\ x'`$: $`x'`$ is a past answer of the oracle, so $`x' \in \{x, x_1, \ldots, x_m\}`$. If $`x' = x`$, the answer is $`y`$. If $`x' = x_i`$, the answer is the element one before it in the sequence. Either answer satisfies $`R(\cdot, x')`$.
+- $`\mathtt{next}\ R\ x'`$: $`x'`$ is a past answer of the oracle, so $`x' \in \{x, x_1, \ldots, x_m\}`$. If $`x' = x`$, the answer is $`y`$. If $`x' = x_i`$, the answer is the element one before $`x_i`$ in the sequence $`(y, x, x_1, \ldots, x_m)`$. Either answer satisfies $`R(\cdot, x')`$.
 - Other commands: the unique answer.
 
 The [challenger](05-upper-calculus.md#55-the-challenger) uses only $`\mathtt{first}`$ and $`\mathtt{next}`$ for the name $`P`$ and the relation $`R`$. By Theorem 1, the array $`N'`$ of the next state is smaller than $`f(x)`$. Every answer lies in $`\{y, x, x_1, \ldots, x_m\}`$. Hence $`\mathrm{reach}(y, N')`$ holds, and $`f(y) \le N' \lt f(x)`$. $`\square`$

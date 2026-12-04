@@ -41,7 +41,7 @@ That is, the $`k`$-ancestors of $`t`$ are the positions of the "updates of the m
 4. For $`0 \lt l \lt L`$, the parent of $`B_n[l]`$ in row $`k`$ lies in $`G`$ or in $`B_n`$.
 5. For $`p \lt q \lt n`$ and $`l, l' \lt L`$, $`B_p[l] \prec_k B_q[l'] \iff B_p[l] \prec_k B_{q+1}[l']`$.
 
-**Proof sketch.** We prove the five statements simultaneously by strong induction on the row $`k`$. The main tool is Lemma 1.
+**Proof sketch.** We prove the five statements simultaneously by strong induction on the row $`k`$. The proof mainly uses Lemma 1.
 
 - In item 2, membership in $`I_k`$ transfers by the induction hypothesis for lower rows. The comparison of entries is the same in $`B_0`$ and $`B_n`$, because the two compared columns [ascend](01-bm4.md#13-expansion) in the same way.
 - In item 3, we compare the entries of $`B_{n-1}[l]`$ and $`B_n[0]`$ in row $`k`$. If $`k \lt m_0`$, this is the comparison of $`A_{r+l}[k] + (n-1)\Delta_k`$ and $`A_r[k] + n\Delta_k`$. Since $`\Delta_k = A_c[k] - A_r[k]`$, this is the same as the comparison of $`A_{r+l}[k]`$ and $`A_c[k]`$.
@@ -57,12 +57,12 @@ Also, when $`j \le i`$, the ancestor relation from a column of $`G`$ or $`B_0`$ 
 
 **Proof.** "$`\Rightarrow`$": by items 3 and 5 of Lemma 2, an ancestor path that crosses copies passes through $`B_j[0]`$. Hence $`k \lt m_0`$ and $`r + u \prec_k c`$. If $`v \ne 0`$, then $`r \prec_k r+v`$ follows from $`B_j[0] \prec_k B_j[v]`$ by item 2 of Lemma 2. "$`\Leftarrow`$": by item 3 of Lemma 2, we get $`B_i[u] \prec_k B_{i+1}[0]`$. Since $`k \lt m_0`$, we have $`B_{i+1}[0] \prec_k B_j[0]`$. By item 2 of Lemma 2, we have $`B_j[0] \prec_k B_j[v]`$. We combine these by transitivity. The second part is items 1 and 2 of Lemma 2. $`\square`$
 
-**Example 1.** For $`A = (0,0)(1,1)(2,1)`$ we have $`c = 2`$, $`m_0 = 1`$, $`r = 0`$ and $`L = 2`$ ([Example 3 of chapter 1](01-bm4.md#13-expansion)). In $`A[1] = (0,0)(1,1)(2,0)(3,1)`$, $`B_0`$ consists of columns 0 and 1, and $`B_1`$ consists of columns 2 and 3. Lemma 3 predicts the following.
+**Example 1.** For $`A = (0,0)(1,1)(2,1)`$ we have $`c = 2`$, $`m_0 = 1`$, $`r = 0`$ and $`L = 2`$ ([Example 3 of chapter 1](01-bm4.md#13-expansion)). In $`A[1] = (0,0)(1,1)(2,0)(3,1)`$, $`B_0`$ consists of columns 0 and 1, and $`B_1`$ consists of columns 2 and 3. Lemma 3 implies the following.
 
 - $`k = 0`$: in $`A`$, columns 0 and 1 are both 0-ancestors of column 2, and $`0 \prec_0 1`$. Hence every column of $`B_0`$ is a 0-ancestor of every column of $`B_1`$.
 - $`k = 1`$: $`k \lt m_0`$ does not hold, so no column of $`B_0`$ is a 1-ancestor of a column of $`B_1`$.
 
-We check this directly in $`A[1]`$. Row 0 is $`0, 1, 2, 3`$, so the 0-ancestors of column 3 are columns 2, 1 and 0. In row 1, the parent of column 3 is column 2, the largest of the 0-ancestors 2, 1 and 0 whose entry in row 1 is smaller than 1. Column 2 has no parent in row 1. Hence the only 1-ancestor of column 3 is column 2. This agrees with the prediction. This example was computed by hand.
+We check this directly in $`A[1]`$. Row 0 is $`0, 1, 2, 3`$, so the 0-ancestors of column 3 are columns 2, 1 and 0. In row 1, the parent of column 3 is column 2, the largest of the 0-ancestors 2, 1 and 0 whose entry in row 1 is smaller than 1. Column 2 has no parent in row 1. Hence the only 1-ancestor of column 3 is column 2. This agrees with what Lemma 3 implies. This example was computed by hand.
 
 ## 4.3 Comparison of siblings and trichotomy
 
