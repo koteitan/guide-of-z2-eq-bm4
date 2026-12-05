@@ -35,7 +35,7 @@ Both directions use the well-ordering of BM4 (chapter 4). It is proved by Hunter
 | [2. Z₂](en/02-z2.md) | language, axioms, derivations, models, the minimum principle, presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
 | [3. The main theorem and the shape of the proof](en/03-main.md) | main theorem, the two inequalities, every array lies below a taller seed |
 | [4. Well-ordering of BM4](en/04-bm4-wo.md) | ancestry between copies, label frames, the finite reflection principle, the expansion theorem, ordinal labels |
-| [5. Upper bound 1: turning derivations into programs](en/05-upper-calculus.md) | types and rows, commands, compilation, the challenger |
+| [5. Upper bound 1: turning derivations into programs](en/05-upper-calculus.md) | types and rows, programs and values, compilation, the challenger |
 | [6. Upper bound 2: the machine and BM4 descent](en/06-upper-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
 | [7. Lower bound 1: codes of arrays and the padded order](en/07-lower-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
 | [8. Lower bound 2: reflection inside models of Z₂](en/08-lower-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |

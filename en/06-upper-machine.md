@@ -9,7 +9,7 @@ Prerequisites
 | [1 BM4](01-bm4.md) | parent, ancestor $`\prec_k`$, expansion, bad root, copy $`B_q`$, seed $`E_h`$ |
 | [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2, Lemma 2 (least element) |
 | [4 Well-ordering of BM4](04-bm4-wo.md) | position $`B_q[l]`$ in a copy, Lemma 2, Lemma 3, Theorem 2 |
-| [5 Upper bound 1](05-upper-calculus.md) | type, row, Property 2, command, depth, token, mark, oracle, challenger, $`V`$, $`c_D`$ |
+| [5 Upper bound 1](05-upper-calculus.md) | type, row, Property 2, program, value, command, depth, token, mark, oracle, challenger, $`V`$, $`c_D`$ |
 
 This chapter defines a machine that runs the program $`c_D`$ of [chapter 5](05-upper-calculus.md#55-the-challenger). A state of the machine holds a BM4 array. At each step the array strictly decreases in the [BM4 order](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) (Theorem 1 of section 6.3). From this we prove [Theorem 2 of chapter 3](03-main.md#33-shape-of-the-upper-bound) (section 6.5).
 
@@ -19,7 +19,7 @@ Below, $`\lt`$ is the BM4 order, and $`\le`$ means "equal or $`\lt`$". Let $`H :
 
 **Definition 1 (worlds).** A **world** is a triple of a [generated array](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) $`M`$, a map $`\ell`$ from columns to their addresses, and an **active column** $`a \lt |M|`$.
 
-A value created by the machine is called a **record**. A record is placed on a column of $`M`$. A record has a column $`c`$, an address $`\ell(c)`$, a sequence of captured values, a saved [depth](05-upper-calculus.md#53-commands), and a body program.
+A value created by the machine is called a **record**. A record is placed on a column of $`M`$. A record has a column $`c`$, an address $`\ell(c)`$, a sequence of captured values, a saved [depth](05-upper-calculus.md#53-programs-and-values), and a body program.
 
 **Definition 2 (valid placement).**
 
@@ -72,7 +72,7 @@ The definition of the machine itself uses the well-foundedness of BM4.
 
 **Definition 7 (install).** To **install** a record in a slot means to remove the last column of the array (the expansion by $`[0]`$) and to give the column of the slot a new address.
 
-**Theorem 1 (one-step descent).** For every state $`q`$, there is a world $`W`$ such that the array of $`W`$ is smaller than the array of $`q`$. For every answer to the current [command](05-upper-calculus.md#53-commands), the world of the next state is $`W`$. The answers are as follows: any number for $`\mathtt{first}`$, any $`y`$ that satisfies $`R(y, x)`$ for $`\mathtt{next}\ R\ x`$, and only one answer for the other commands.
+**Theorem 1 (one-step descent).** For every state $`q`$, there is a world $`W`$ such that the array of $`W`$ is smaller than the array of $`q`$. For every answer to the current [command](05-upper-calculus.md#53-programs-and-values), the world of the next state is $`W`$. The answers are as follows: any number for $`\mathtt{first}`$, any $`y`$ that satisfies $`R(y, x)`$ for $`\mathtt{next}\ R\ x`$, and only one answer for the other commands.
 
 **Proof sketch.** For each command, we perform the operation in the following table.
 
@@ -87,12 +87,12 @@ The definition of the machine itself uses the well-foundedness of BM4.
 
 A fork decreases the array by Lemma 1. An install operation decreases the array because it removes one column. For $`\mathtt{first}`$ and $`\mathtt{next}`$, the world is determined before the answer is known. $`\square`$
 
-In $`\mathtt{unpack}`$, the interval from the mark to the active column is copied. The copy of the column of the [token](05-upper-calculus.md#53-commands) becomes the new active column. The value captured by the token (the value of $`D(n)`$) is moved into the copy. The records in the copy are reassigned to the set names in the copy. The parameters of $`D`$ are names of columns before the mark, so $`D`$ does not change under the reassignment.
+In $`\mathtt{unpack}`$, the interval from the mark to the active column is copied. The copy of the column of the [token](05-upper-calculus.md#53-programs-and-values) becomes the new active column. The value captured by the token (the value of $`\Theta(n)`$) is moved into the copy. The records in the copy are reassigned to the set names in the copy. The parameters of $`\Theta`$ are names of columns before the mark, so $`\Theta`$ does not change under the reassignment.
 
 The following properties are preserved at each step.
 
 - The placement of Definition 2, and fuel $`\ge`$ depth.
-- The numbers of the tokens of the name $`P`$ are all past answers of the [oracle](05-upper-calculus.md#53-commands).
+- The numbers of the tokens of the name $`P`$ are all past answers of the [oracle](05-upper-calculus.md#53-programs-and-values).
 
 ## 6.4 The initial state
 
