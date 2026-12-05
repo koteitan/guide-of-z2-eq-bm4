@@ -1,19 +1,19 @@
-[←← Root](../README.md) | [← Previous](03-main.md) | [English](04-bm4-wo.md) | [Japanese](../ja/04-bm4-wo.md) | [Next →](05-upper-calculus.md)
+[←← Root](../README.md) | [← Previous](02-z2.md) | [English](03-bm4-wo.md) | [Japanese](../ja/03-bm4-wo.md) | [Next →](04-main.md)
 
-# 4. Well-ordering of BM4
+# 3. Well-ordering of BM4
 
 Prerequisites
 
 | Chapter | Terms used here |
 |---|---|
-| [1 BM4](01-bm4.md) | parent, ancestor $`\prec_k`$, expansion, $`m_0`$, bad root, good part, bad part, ascending entry, seed, $`\mathcal G`$, $`\lt`$ |
-| [3 Main theorem and the shape of the proof](03-main.md) | Properties 1 to 3 |
+| (none) | ordinal, well-founded, order type |
+| [1 BM4](01-bm4.md) | parent, ancestor $`\prec_k`$, expansion, $`m_0`$, bad root, good part, bad part, ascending entry, seed, $`\mathcal G`$, the BM4 relation $`\lt`$ |
 
-This chapter shows that $`(\mathcal G, \lt)`$ is a strict well-order ([Property 1 of chapter 3](03-main.md#32-preliminaries-on-bm4)). The method follows Hunter's proof of the well-ordering of BMS. We attach "labels" to the columns of an array, and we show that the upper bound of the labels strictly decreases under [expansion](01-bm4.md#13-expansion). As labels we use ordinals of the metatheory.
+This chapter shows that the [BM4 relation](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation) $`(\mathcal G, \lt)`$ is a **strict well-order** (Theorem 2). This means that $`\lt`$ is well-founded and transitive, and for $`A, B \in \mathcal G`$ one of $`A = B`$, $`A \lt B`$ and $`B \lt A`$ holds. The method follows Hunter's proof of the well-ordering of BMS. We attach "labels" to the columns of an array, and we show that the upper bound of the labels strictly decreases under [expansion](01-bm4.md#13-expansion). As labels we use ordinals of the metatheory.
 
-Of the results of this chapter, chapter 6 uses Lemma 2 and Lemma 3 of section 4.2 and the well-ordering (Theorem 2). Chapter 9 uses Theorem 1 of section 4.4 (the expansion theorem) for label frames that are not necessarily well-founded.
+Of the results of this chapter, chapter 6 uses Lemma 2 and Lemma 3 of section 3.2 and the well-ordering (Theorem 2). Chapter 9 uses Theorem 1 of section 3.4 (the expansion theorem) for label frames that are not necessarily well-founded.
 
-## 4.1 Positions in an expansion
+## 3.1 Positions in an expansion
 
 Let $`A`$ be a [valid array](01-bm4.md#11-arrays), and assume that its last column $`c`$ has a [parent](01-bm4.md#12-parents-and-ancestors) in some row. Let $`m_0`$, the [bad root](01-bm4.md#13-expansion) $`r`$, $`G = A_0 \cdots A_{r-1}`$ and $`B_0 = A_r \cdots A_{c-1}`$ be as in [chapter 1](01-bm4.md#13-expansion), and let $`L := c - r \ge 1`$.
 
@@ -31,7 +31,7 @@ That is, the $`k`$-ancestors of $`t`$ are the positions of the "updates of the m
 
 **Proof sketch.** Follow the definition of the parent one step at a time. $`\mathrm{par}_k(t)`$ is the largest position in $`I_k(t)`$ with an entry smaller than $`A_t[k]`$. Its parent has the same form. $`\square`$
 
-## 4.2 Ancestry between copies
+## 3.2 Ancestry between copies
 
 **Lemma 2 (ancestors of copies).** In the notation above, take any $`n`$ and any row $`k`$. All ancestors are taken in $`A[n]`$.
 
@@ -64,7 +64,7 @@ Also, when $`j \le i`$, the ancestor relation from a column of $`G`$ or $`B_0`$ 
 
 We check this directly in $`A[1]`$. Row 0 is $`0, 1, 2, 3`$, so the 0-ancestors of column 3 are columns 2, 1 and 0. In row 1, the parent of column 3 is column 2, the largest of the 0-ancestors 2, 1 and 0 whose entry in row 1 is smaller than 1. Column 2 has no parent in row 1. Hence the only 1-ancestor of column 3 is column 2. This agrees with what Lemma 3 implies. This example was computed by hand.
 
-## 4.3 Comparison of siblings and trichotomy
+## 3.3 Comparison of siblings and trichotomy
 
 **Lemma 4 (expansions of the same array are comparable).** If $`m \le n`$, then $`A[m] = A[n]`$ or $`A[m] \lt A[n]`$.
 
@@ -78,7 +78,7 @@ We check this directly in $`A[1]`$. Row 0 is $`0, 1, 2, 3`$, so the 0-ancestors 
 
 **Proof.** $`A`$ is obtained from $`E_n`$, and $`B`$ from $`E_m`$, by paths of expansions. Let $`h = \max(n, m)`$. Since $`E_{h'+1}[1] = E_{h'}`$, there are paths from $`E_h`$ to $`E_n`$ and to $`E_m`$. Hence $`A`$ and $`B`$ are endpoints of paths from $`E_h`$. Apply Lemma 5. $`\square`$
 
-## 4.4 Label frames and the expansion theorem
+## 3.4 Label frames and the expansion theorem
 
 **Definition 2 (label frames).** A **label frame** is a tuple of a set $`\Lambda`$, a relation $`\lt`$ and a family of relations $`(\lt_k)_{k \in \mathbb N}`$ that satisfies $`x \lt_k y \Rightarrow x \lt y`$. The elements of $`\Lambda`$ are called **labels**. We do not assume that $`\lt`$ is well-founded.
 
@@ -122,7 +122,7 @@ The last copy $`B_{n+1}`$ is used only to show that every label of $`A[n]`$ is l
 
 The answer for $`E_2[1]`$ is $`(\mu_0, \mu_1)`$, the restriction of the representation of stage 2 to the first 2 columns. The upper bound decreases to $`\lambda_0`$. This example was written by hand from the definitions.
 
-## 4.5 From decreasing bounds to well-foundedness
+## 3.5 From decreasing bounds to well-foundedness
 
 **Lemma 6 (local descent).** Assume that the $`\lt`$ of a label frame is well-founded and that the conclusion of Theorem 1 holds. If an array $`A`$ has a representation bounded by some $`\beta`$, then no infinite sequence of one-step expansions starts from $`A`$.
 
@@ -130,9 +130,9 @@ The answer for $`E_2[1]`$ is $`(\mu_0, \mu_1)`$, the restriction of the represen
 
 **Corollary 2.** Assume that, for every $`h`$, $`E_h`$ satisfies the hypotheses of Lemma 6 in some frame (the frame may differ for each $`h`$). Then $`(\mathcal G, \lt)`$ is a strict well-order.
 
-**Proof.** The elements of $`\mathcal G`$ are obtained from [seeds](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) by expansions. Either $`A[n] = A`$, or $`A[n]`$ is a one-step expansion of $`A`$. Hence, if no infinite sequence starts from any seed, then no infinite sequence starts from any element of $`\mathcal G`$. The transitive closure $`\lt`$ is also well-founded. Trichotomy is Corollary 1. $`\square`$
+**Proof.** The elements of $`\mathcal G`$ are obtained from [seeds](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation) by expansions. Either $`A[n] = A`$, or $`A[n]`$ is a one-step expansion of $`A`$. Hence, if no infinite sequence starts from any seed, then no infinite sequence starts from any element of $`\mathcal G`$. The transitive closure $`\lt`$ is also well-founded. Trichotomy is Corollary 1. $`\square`$
 
-## 4.6 Ordinal labels
+## 3.6 Ordinal labels
 
 Finally, for each $`h`$ we construct a frame that satisfies the hypotheses of Lemma 6.
 
@@ -179,14 +179,20 @@ $`R_k(\alpha, \beta)`$ is the following condition: every finite configuration be
 
 **Proof.** Fix $`h`$. By Lemma 8 and item 3 of Lemma 7, there are ordinals $`\theta \lt \alpha \lt \top`$ such that $`R_k(\theta, \alpha)`$ for every $`k \lt h`$. The only ancestor relations of $`E_h`$ are $`0 \prec_k 1`$ for $`k \lt h`$. Hence $`\lambda(0) := \theta`$, $`\lambda(1) := \alpha`$ is a stable representation of $`E_h`$ bounded by $`\top`$. By Property 1, Property 2 and Theorem 1, the hypotheses of Lemma 6 hold in this frame. Apply Corollary 2. $`\square`$
 
-Arrays below $`E_h`$ have [height](01-bm4.md#11-arrays) at most $`h`$ ([Property 2 of chapter 3](03-main.md#32-preliminaries-on-bm4)). Hence their ancestor relations occur only in rows below row $`h`$. Therefore the frame for height $`h`$ needs only the rows $`k \lt h`$.
+Arrays below $`E_h`$ have [height](01-bm4.md#11-arrays) at most $`h`$. This is because the height does not increase under expansion: the columns of a [copy](01-bm4.md#13-expansion) $`B_q`$ have as many rows as the columns of the original array, and $`\mathrm{trim}`$ only removes rows. Hence their ancestor relations occur only in rows below row $`h`$. Therefore the frame for height $`h`$ needs only the rows $`k \lt h`$.
+
+## 3.7 The BM4 order and the ordinal of BM4
+
+**Definition 8 (the BM4 order and the ordinal of BM4).** By Theorem 2, $`(\mathcal G, \lt)`$ is a strict well-order. From now on, the [BM4 relation](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation) $`\lt`$ is called the **BM4 order**. The order type of $`(\mathcal G, \lt)`$ is written $`\|\mathrm{BM4}\|`$ and is called the **ordinal of BM4**.
 
 ## Use in this repository
 
 | Used in | Terms used |
 |---|---|
-| [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2 ([Property 1 of chapter 3](03-main.md#32-preliminaries-on-bm4)) |
-| [6 Upper bound 2](06-upper-machine.md) | Definition 1, Lemma 2, Lemma 3, Theorem 2 |
+| [4 Main theorem and the shape of the proof](04-main.md) | Theorem 1, Theorem 2, Lemma 3, the BM4 order, the ordinal of BM4 (Definition 8) |
+| [6 Upper bound 2](06-upper-machine.md) | Definition 1, Lemma 2, Lemma 3, Theorem 2, the BM4 order |
+| [7 Lower bound 1](07-lower-order.md) | the BM4 order |
 | [8 Lower bound 2](08-lower-models.md) | Definition 6, Definition 7, Lemma 7 (in the same form inside models) |
 | [9 Lower bound 3](09-lower-certificate.md) | Definitions 2 to 5, Theorem 1 |
-| README "Shape of the proof" | Theorem 1, Theorem 2 |
+| [11 Lower bound 5](11-lower-assembly.md) | Theorem 2 |
+| README "Main theorem", "Shape of the proof" | Theorem 1, Theorem 2, the ordinal of BM4 |

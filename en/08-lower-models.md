@@ -7,9 +7,9 @@ Prerequisites
 | Chapter | Terms used here |
 |---|---|
 | [2 Z₂](02-z2.md) | models of Z₂ (Henkin models), the number domain $`\mathrm{Num}_M`$, the set domain $`\mathrm{Set}_M`$, standard numbers, comprehension, induction |
-| [4 Well-ordering of BM4](04-bm4-wo.md) | the finite reflection principle (Definition 4), the row relations $`R_k`$ (Definition 6), closed cuts (Definition 7), Lemma 7 |
+| [3 Well-ordering of BM4](03-bm4-wo.md) | the finite reflection principle (Definition 4), the row relations $`R_k`$ (Definition 6), closed cuts (Definition 7), Lemma 7 |
 
-In this chapter, we fix one arbitrary [model](02-z2.md#24-models) $`M`$ of Z₂. The numbers of $`M`$ need not be standard. The goal of this chapter is Theorem 1 of section 8.8. It states that, for an externally fixed height $`H`$, there is something inside $`M`$ that corresponds to [the label of the seed in chapter 4](04-bm4-wo.md#46-ordinal-labels). [Chapter 4](04-bm4-wo.md#46-ordinal-labels) used ordinals of the metatheory, but here we use well-orders inside $`M`$.
+In this chapter, we fix one arbitrary [model](02-z2.md#24-models) $`M`$ of Z₂. The numbers of $`M`$ need not be standard. The goal of this chapter is Theorem 1 of section 8.8. It states that, for an externally fixed height $`H`$, there is something inside $`M`$ that corresponds to [the label of the seed in chapter 3](03-bm4-wo.md#36-ordinal-labels). [Chapter 3](03-bm4-wo.md#36-ordinal-labels) used ordinals of the metatheory, but here we use well-orders inside $`M`$.
 
 Below, every "set" is an element of $`\mathrm{Set}_M`$, and every "number" is an element of $`\mathrm{Num}_M`$. When we make a set from a formula inside $`M`$, we use [comprehension](02-z2.md#22-axioms).
 
@@ -47,7 +47,7 @@ Order types are equivalence classes outside $`M`$. However, a comparison of orde
 
 **Proof sketch.** We call "a set that satisfies the rule on an initial part" a partial solution. Two partial solutions agree where both are defined. We form the union of the partial solutions by comprehension. If there is a point without a partial solution, then at the least such point we can join partial solutions and extend them, which is a contradiction. $`\square`$
 
-**Definition 3 (row relations).** Let $`W`$ be a well-order of $`M`$, and let $`h \in \mathrm{Num}_M`$. We define the family of relations $`x \lhd_k b`$ ($`k \in \mathrm{Num}_M`$) in the same form as [Definition 6 of chapter 4](04-bm4-wo.md#46-ordinal-labels). $`x \lhd_k b`$ means that all of the following hold.
+**Definition 3 (row relations).** Let $`W`$ be a well-order of $`M`$, and let $`h \in \mathrm{Num}_M`$. We define the family of relations $`x \lhd_k b`$ ($`k \in \mathrm{Num}_M`$) in the same form as [Definition 6 of chapter 3](03-bm4-wo.md#36-ordinal-labels). $`x \lhd_k b`$ means that all of the following hold.
 
 - $`x \lt_W b`$ and $`k \lt h`$.
 - For each tuple $`f`$ of points below $`b`$ that is finite inside $`M`$, there is a tuple $`g`$ that satisfies the following for all $`i, j`$.
@@ -56,7 +56,7 @@ Order types are equivalence classes outside $`M`$. However, a comparison of orde
   - $`f_i \lt_W f_j \Rightarrow g_i \lt_W g_j`$.
   - For $`l \lt h`$, $`f_i \lhd_l f_j \Rightarrow g_i \lhd_l g_j`$.
 
-There are two differences from [chapter 4](04-bm4-wo.md#46-ordinal-labels). The lengths of tuples and the row indices are numbers of $`M`$, and the fixed points are "all points below $`x`$".
+There are two differences from [chapter 3](03-bm4-wo.md#36-ordinal-labels). The lengths of tuples and the row indices are numbers of $`M`$, and the fixed points are "all points below $`x`$".
 
 **Property 2.** For each well-order $`W`$ of $`M`$ and each $`h`$, there is exactly one set $`E`$ that represents a family of relations satisfying Definition 3.
 
@@ -81,7 +81,7 @@ If we take $`E`$ and $`W`$ as parameters, the formula of the right-hand side can
 
 **Proof.** We apply $`x \lhd_k b`$ to the tuple obtained by joining $`f`$ and $`u`$. Since $`f`$ is below $`x`$, it is fixed. Let $`v`$ be the second half of the image. $`\square`$
 
-Lemma 2 is the form inside $`M`$ of [the finite reflection principle of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem) (Definition 4). It is used in chapter 10.
+Lemma 2 is the form inside $`M`$ of [the finite reflection principle of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem) (Definition 4). It is used in chapter 10.
 
 ## 8.4 Closed cuts and the seed
 
@@ -93,7 +93,7 @@ Lemma 2 is the form inside $`M`$ of [the finite reflection principle of chapter 
 
 **Lemma 3.** If $`a \lt_W b`$ is a closed cut, then there is $`p \lt_W a`$ such that $`p \lhd_k a`$ for all $`k \lt h`$.
 
-**Proof sketch.** It is the same as [Lemma 7 of chapter 4](04-bm4-wo.md#46-ordinal-labels). First we show $`x \lhd_k a \iff x \lhd_k b`$ for all $`k`$ and $`x \lt_W a`$. For this, we form by comprehension the set of $`k`$ for which this equivalence fails, and we take its least element. This works even when $`k`$ is not standard. $`\square`$
+**Proof sketch.** It is the same as [Lemma 7 of chapter 3](03-bm4-wo.md#36-ordinal-labels). First we show $`x \lhd_k a \iff x \lhd_k b`$ for all $`k`$ and $`x \lt_W a`$. For this, we form by comprehension the set of $`k`$ for which this equivalence fails, and we take its least element. This works even when $`k`$ is not standard. $`\square`$
 
 **Lemma 4 (cliques).** Assume $`p \lhd_h a`$. For each number $`n`$ of $`M`$, there is a tuple $`f`$ of length $`n`$ that satisfies the following.
 
@@ -180,7 +180,7 @@ The only numbers of $`M`$ below $`H`$ are the numerals $`\bar 0, \ldots, \overli
 
 A diagram whose marks are only on pairs with $`i \lt j`$ is called **forward**.
 
-$`\mathrm{Rep}`$ is the form inside $`M`$ of the "stable representation bounded by $`b`$" of [chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem). The ancestor table of a BM4 array is forward.
+$`\mathrm{Rep}`$ is the form inside $`M`$ of the "stable representation bounded by $`b`$" of [chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem). The ancestor table of a BM4 array is forward.
 
 **Theorem 2 (initial representations).** Let $`M`$ be a model of Z₂, and let $`H`$ be a natural number of the metatheory. There are a well-order $`W`$ of $`M`$, its row relations $`E`$ of height $`\overline{H+1}`$, and a point $`p \in F_W`$ such that every forward diagram $`(w, e)`$ of height $`\bar H`$ satisfies $`\mathrm{Rep}(w, e; f, p)`$ for some $`f`$. $`w`$ may be any number of $`M`$.
 

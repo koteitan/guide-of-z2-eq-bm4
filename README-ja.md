@@ -13,11 +13,11 @@
 ```
 
 - 左辺は二階算術 Z₂ の証明論的順序数である。算術的な論理式で与えた $`\mathbb N`$ 上の計算可能な全順序のうち、Z₂ が最小原理を証明できるものの順序型の上限である（第 2 章）。
-- 右辺は、バシク行列システム第 4 版（BM4）の生成された配列の全体を、展開の順序で並べた整列順序の順序型である（第 1 章）。
+- 右辺は、バシク行列システム第 4 版（BM4）の生成された配列の上に、展開で定まる関係の順序型である。配列と関係は第 1 章で定める。関係が整列順序であることは第 3 章で示す。順序型も第 3 章で定める。
 
 ## 証明の形
 
-証明は 2 つの不等式からなる（第 3 章）。「上界」と「下界」は、$`\|\mathrm{Z}_2\|`$ についての上界と下界の意味である。
+証明は 2 つの不等式からなる（第 4 章）。「上界」と「下界」は、$`\|\mathrm{Z}_2\|`$ についての上界と下界の意味である。
 
 - **上界** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$（第 5 章、第 6 章）。最小原理の導出を、継続渡しの形のプログラムに変える。プログラムを、降下列を主張する挑戦者とつなぎ、機械で実行する。機械の状態は BM4 の配列を持ち、1 歩ごとに配列が真に減る。最初の配列は、導出と論理式だけで決まる種 $`E_{V+3}`$ より下にある。
 - **下界** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$（第 7 章から第 11 章）。外から固定した高さ $`h`$ ごとに、種 $`E_h`$ より下の BM4 を含む提示 $`\varphi_h`$ を作る。$`\mathrm{Min}(\varphi_h)`$ が Z₂ のすべてのモデルで真であることを示し、完全性定理で導出を得る。そのために次の 3 つを示す。
@@ -25,16 +25,16 @@
   2. 展開の 1 歩ごとに、有限の証明書がある（第 9 章）。
   3. 証明書の検査器は、各モデルの中で健全である（第 10 章）。
 
-どちらの方向も、BM4 の整列性（第 4 章）を使う。整列性は Hunter の方法で、メタ理論の順序数を使って示す。
+どちらの方向も、BM4 の整列性（第 3 章）を使う。整列性は Hunter の方法で、メタ理論の順序数を使って示す。
 
 ## 章
 
 | 章 | 内容 |
 |---|---|
-| [1. BM4](ja/01-bm4.md) | 配列、親と先祖、展開、種、BM4 の順序 |
+| [1. BM4](ja/01-bm4.md) | 配列、親と先祖、展開、種、BM4 の関係 |
 | [2. Z₂](ja/02-z2.md) | 言語、公理、導出、モデル、最小原理、提示、$`\Vert \mathrm{Z}_2\Vert`$ |
-| [3. 主定理と証明の形](ja/03-main.md) | 主定理、2 つの不等式、背の高い種の下にあること |
-| [4. BM4 の整列性](ja/04-bm4-wo.md) | 写しの間の先祖、ラベルの枠、有限反映原理、展開定理、順序数のラベル |
+| [3. BM4 の整列性](ja/03-bm4-wo.md) | 写しの間の先祖、ラベルの枠、有限反映原理、展開定理、順序数のラベル、BM4 の順序数 |
+| [4. 主定理と証明の形](ja/04-main.md) | 主定理、2 つの不等式、背の高い種の下にあること |
 | [5. 上界 1：導出をプログラムに変える](ja/05-upper-calculus.md) | 型と行、プログラムと値、コンパイル、挑戦者 |
 | [6. 上界 2：機械と BM4 の降下](ja/06-upper-machine.md) | 世界とヒープ、呼び出しの幾何、1 歩の降下、順位と埋め込み |
 | [7. 下界 1：配列の番号付けと詰め物つきの順序](ja/07-lower-order.md) | 配列の番号、活きた番号、順序 $`\sqsubset_h`$ |
@@ -55,7 +55,7 @@
 ## 参考文献
 
 - apgoucher, *The proof-theoretic ordinal of Z₂ and the Bashicu matrix system*, https://github.com/apgoucher/z2_eq_bm4 （解説の対象）
-- Rachel Hunter, *Well-Orderedness of the Bashicu Matrix System*, arXiv:2307.04606, https://arxiv.org/abs/2307.04606 （第 4 章の方法）
+- Rachel Hunter, *Well-Orderedness of the Bashicu Matrix System*, arXiv:2307.04606, https://arxiv.org/abs/2307.04606 （第 3 章の方法）
 - EgoFakeFantasy ほか, *BMS-Well-Ordering-Lean*, https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean （BM4 の定義と展開の組合せ論。上流が一部を取り入れている）
 - Googology Wiki, *Bashicu matrix system*, https://googology.fandom.com/wiki/Bashicu_matrix_system （BMS とその版。BMS は Bashicu が考案した）
 - Stephen G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Cambridge University Press, 2009 （二階算術）

@@ -1,4 +1,4 @@
-[←← Root](../README-ja.md) | [← Previous](04-bm4-wo.md) | [English](../en/05-upper-calculus.md) | [Japanese](05-upper-calculus.md) | [Next →](06-upper-machine.md)
+[←← Root](../README-ja.md) | [← Previous](04-main.md) | [English](../en/05-upper-calculus.md) | [Japanese](05-upper-calculus.md) | [Next →](06-upper-machine.md)
 
 # 5. 上界 1：導出をプログラムに変える
 
@@ -7,13 +7,14 @@
 | 章 | ここで使う言葉 |
 |---|---|
 | [2 Z₂](02-z2.md) | 言語、Z₂ の公理、論理公理、導出、標準モデル $`\mathbb N_2`$、$`\mathrm{Min}(\varphi)`$、提示 |
-| [3 主定理と証明の形](03-main.md) | 定理 2 |
+| [3 BM4 の整列性](03-bm4-wo.md) | BM4 の順序 |
+| [4 主定理と証明の形](04-main.md) | 定理 2 |
 
-第 5 章と第 6 章は、[第 3 章の定理 2](03-main.md#33-上界の形)（上界）を示す。[提示](02-z2.md#25-最小原理と提示) $`\varphi`$ と、その[最小原理](02-z2.md#25-最小原理と提示)の[導出](02-z2.md#23-証明体系) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ を固定する。方針は次のとおりである。
+第 5 章と第 6 章は、[第 4 章の定理 2](04-main.md#43-上界の形)（上界）を示す。[提示](02-z2.md#25-最小原理と提示) $`\varphi`$ と、その[最小原理](02-z2.md#25-最小原理と提示)の[導出](02-z2.md#23-証明体系) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ を固定する。方針は次のとおりである。
 
 1. $`D`$ を、型の付いたプログラムに変える（この章）。
 2. そのプログラムを、$`\mathrm{Min}(\varphi)`$ を反駁しようとする相手（挑戦者）とつなぐ（この章の 5.5 節）。
-3. つないだプログラムを機械で実行する。機械の状態は BM4 の配列を持ち、1 歩ごとに配列が [BM4 の順序](01-bm4.md#14-種生成された配列bm4-の順序)で真に減る（第 6 章）。
+3. つないだプログラムを機械で実行する。機械の状態は BM4 の配列を持ち、1 歩ごとに配列が [BM4 の順序](03-bm4-wo.md#37-bm4-の順序と順序数)で真に減る（第 6 章）。
 4. 減る配列から、$`(\mathbb N, \prec_\varphi)`$ から BM4 への順序埋め込みを作る（第 6 章）。
 
 この 2 章の議論はすべて[標準モデル](02-z2.md#24-モデル) $`\mathbb N_2`$ の上で行う。$`\mathbb N_2`$ の集合の領域は、$`\mathbb N`$ の部分集合の全体 $`\mathcal P(\mathbb N)`$ である（[第 2 章の定義 7](02-z2.md#24-モデル)）。

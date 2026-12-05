@@ -8,10 +8,10 @@ Prerequisites
 |---|---|
 | [1 BM4](01-bm4.md) | ancestor $`\prec_k`$, expansion, height |
 | [2 Z₂](02-z2.md) | arithmetical formula |
-| [4 Well-ordering of BM4](04-bm4-wo.md) | label frame, stable representation, finite reflection principle, finite row support, expansion theorem (Theorem 1), Example 2 |
+| [3 Well-ordering of BM4](03-bm4-wo.md) | label frame, stable representation, finite reflection principle, finite row support, expansion theorem (Theorem 1), Example 2 |
 | [8 Lower bound 2](08-lower-models.md) | pair $`\langle i, x \rangle`$, $`\beta`$ function, diagram $`(w, e)`$, $`\mathrm{Mark}`$ |
 
-Chapter 10 shows that one step of [expansion](01-bm4.md#13-expansion) decreases the upper bound inside each [model](02-z2.md#24-models) of Z₂. For this, we record the inferences made by the proof of the [expansion theorem of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem) as a finite table written in numbers. We call this table a **certificate**. Whether a certificate is correct can be checked by an [arithmetical formula](02-z2.md#21-language). This chapter states the form of certificates and the existence of certificates in $`\mathbb N`$. Their meaning inside models is treated in chapter 10.
+Chapter 10 shows that one step of [expansion](01-bm4.md#13-expansion) decreases the upper bound inside each [model](02-z2.md#24-models) of Z₂. For this, we record the inferences made by the proof of the [expansion theorem of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem) as a finite table written in numbers. We call this table a **certificate**. Whether a certificate is correct can be checked by an [arithmetical formula](02-z2.md#21-language). This chapter states the form of certificates and the existence of certificates in $`\mathbb N`$. Their meaning inside models is treated in chapter 10.
 
 ## 9.1 Diagrams
 
@@ -49,7 +49,7 @@ Everything that appears in a certificate is a number.
 - $`\mathit{lo}`$ is the lower word of length $`n`$, and $`\mathit{hi}`$ is the upper word of length $`m`$. Both are coded with the $`\beta`$ function. We write $`\mathit{lo}_i := \beta(\mathit{lo}, i)`$ and $`\mathit{hi}_j := \beta(\mathit{hi}, j)`$.
 - We set $`\mathrm{key}(r) := \langle k, \langle a, \langle b, \langle \langle n, \mathit{lo} \rangle, \langle m, \mathit{hi} \rangle \rangle \rangle \rangle \rangle`$.
 
-A request $`r`$ represents an input $`(m, \alpha, \beta, X, Y)`$ of the [finite reflection principle of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem). The row $`m`$ corresponds to $`k`$, $`\alpha`$ to $`a`$, $`\beta`$ to $`b`$, $`X`$ to $`\mathit{lo}`$, and $`Y`$ to $`\mathit{hi}`$. The image label $`\mathrm{img}(r, j)`$ represents the witness $`g_j`$. An image label contains the whole request in its code. Therefore, however many times the same request is used, it refers to the same image labels.
+A request $`r`$ represents an input $`(m, \alpha, \beta, X, Y)`$ of the [finite reflection principle of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem). The row $`m`$ corresponds to $`k`$, $`\alpha`$ to $`a`$, $`\beta`$ to $`b`$, $`X`$ to $`\mathit{lo}`$, and $`Y`$ to $`\mathit{hi}`$. The image label $`\mathrm{img}(r, j)`$ represents the witness $`g_j`$. An image label contains the whole request in its code. Therefore, however many times the same request is used, it refers to the same image labels.
 
 **Definition 5 (items).** We call the rows of a certificate **items**.
 
@@ -88,8 +88,8 @@ Condition 5 is a condition only on the sizes of numbers. In $`\mathbb N`$, it ho
 In the rows with requests, $`r = (k, a, b, n, \mathit{lo}, m, \mathit{hi})`$.
 
 - The first three are facts that can be read from the representation of the original diagram.
-- Transitivity and forgetting are the transitive laws of the [label frame](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem) and $`x \lt_k y \Rightarrow x \lt y`$.
-- The last five are the five conditions on the witness in [Definition 4 of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem). In them, $`g_j`$ is replaced by $`\mathrm{img}(r, j)`$.
+- Transitivity and forgetting are the transitive laws of the [label frame](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem) and $`x \lt_k y \Rightarrow x \lt y`$.
+- The last five are the five conditions on the witness in [Definition 4 of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem). In them, $`g_j`$ is replaced by $`\mathrm{img}(r, j)`$.
 
 Every rule uses only facts that hold and derives facts that hold. No negated fact appears.
 
@@ -121,7 +121,7 @@ No well-order, no [row relation](08-lower-models.md#83-transfinite-recursion-ins
 
 ## 9.5 Examples
 
-**Example 2.** We make a certificate of height 2 for the two diagrams of Example 1. It writes out the inference of [Example 2 of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem) as it is. Let the requests be the following two. $`()`$ is the word of length 0.
+**Example 2.** We make a certificate of height 2 for the two diagrams of Example 1. It writes out the inference of [Example 2 of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem) as it is. Let the requests be the following two. $`()`$ is the word of length 0.
 
 ```math
 r_1 := (1, \mathrm{col}(0), \mathrm{col}(1), 0, (), 1, (\mathrm{col}(0))), \qquad
@@ -153,11 +153,11 @@ The conclusion is given by $`L := (\mathrm{img}(r_1, 0), \mathrm{img}(r_2, 0))`$
 - $`L_0 \lt L_1`$ is row 8.
 - $`\mathsf F_1(L_0, L_1)`$ for the mark $`\mathrm{Mark}(e', 0, 0, 1)`$ is row 10.
 
-Hence $`\mathrm{Acc}(2; 2, e; 2, e')`$ holds. In the notation of [Example 2 of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem), $`\mathrm{img}(r_1, 0)`$ corresponds to $`\mu_0`$, $`\mathrm{img}(r_2, 0)`$ to $`\mu_1`$, and $`\mathrm{col}(0)`$ to $`\lambda_0`$. This table was made by hand.
+Hence $`\mathrm{Acc}(2; 2, e; 2, e')`$ holds. In the notation of [Example 2 of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem), $`\mathrm{img}(r_1, 0)`$ corresponds to $`\mu_0`$, $`\mathrm{img}(r_2, 0)`$ to $`\mu_1`$, and $`\mathrm{col}(0)`$ to $`\lambda_0`$. This table was made by hand.
 
 ## 9.6 Existence of certificates in ℕ
 
-**Theorem 1 (existence of certificates).** Let $`A`$ be a [generated array](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order), and assume $`\mathrm{ht}(A) \le h`$ and $`A[n] \ne A`$. Let $`(w, e)`$ be the diagram of height $`h`$ of $`A`$, and let $`(w', e')`$ be the diagram of height $`h`$ of $`A[n]`$. Then $`\mathrm{Acc}(h; w, e; w', e')`$ holds in $`\mathbb N`$.
+**Theorem 1 (existence of certificates).** Let $`A`$ be a [generated array](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation), and assume $`\mathrm{ht}(A) \le h`$ and $`A[n] \ne A`$. Let $`(w, e)`$ be the diagram of height $`h`$ of $`A`$, and let $`(w', e')`$ be the diagram of height $`h`$ of $`A[n]`$. Then $`\mathrm{Acc}(h; w, e; w', e')`$ holds in $`\mathbb N`$.
 
 **Proof.** We build a label frame from the rules of certificates.
 
@@ -165,20 +165,20 @@ Hence $`\mathrm{Acc}(2; 2, e; 2, e')`$ holds. In the notation of [Example 2 of c
 - We define $`x \lt y`$ by "there is a table that ends with $`\mathsf F_0(x, y)`$".
 - We define $`x \lt_k y`$ by "$`k \lt h`$, and there is a table that ends with $`\mathsf F_{k+1}(x, y)`$".
 
-We check that this frame satisfies the assumptions of [Theorem 1 of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem).
+We check that this frame satisfies the assumptions of [Theorem 1 of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem).
 
 - By the forgetting rule, $`x \lt_k y \Rightarrow x \lt y`$. Hence it is a label frame.
 - By the transitivity rule, $`\lt`$ and $`\lt_k`$ are transitive.
-- If $`x \lt_k y`$, then $`k \lt h`$, so the frame has [finite row support](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem).
+- If $`x \lt_k y`$, then $`k \lt h`$, so the frame has [finite row support](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem).
 - Finite reflection principle: for an input $`(m, \alpha, \beta, X, Y)`$, take the request $`r := (m, \alpha, \beta, |X|, X, |Y|, Y)`$. By the assumptions on the input, $`r`$ is valid. The preparation rule gives $`\mathsf R(r)`$. Let $`g_j := \mathrm{img}(r, j)`$. The five conditions on the witness are obtained, respectively, by one application of each of the last five rules.
 
 The sequence obtained by joining two tables is also a table. This is because the rules are monotone in $`K`$.
 
-Let the representation of the original array $`A`$ be $`\rho(i) := \mathrm{col}(i)`$. By the order rule and the upper bound rule, $`\rho`$ is increasing and is bounded by $`0`$. The ancestor relations of $`A`$ exist only in rows $`k \lt \mathrm{ht}(A) \le h`$. So, by the ancestor rule, $`\rho`$ is a [stable representation](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem).
+Let the representation of the original array $`A`$ be $`\rho(i) := \mathrm{col}(i)`$. By the order rule and the upper bound rule, $`\rho`$ is increasing and is bounded by $`0`$. The ancestor relations of $`A`$ exist only in rows $`k \lt \mathrm{ht}(A) \le h`$. So, by the ancestor rule, $`\rho`$ is a [stable representation](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem).
 
-By [Theorem 1 of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem), there are a label $`\beta' \lt 0`$ and a stable representation $`\lambda`$ of $`A[n]`$ bounded by $`\beta'`$. We join the tables of all the needed facts into one table $`(n, p)`$. With $`L := (\lambda(0), \ldots, \lambda(w'-1))`$ and $`b' := \beta'`$, the conclusion holds. $`\square`$
+By [Theorem 1 of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem), there are a label $`\beta' \lt 0`$ and a stable representation $`\lambda`$ of $`A[n]`$ bounded by $`\beta'`$. We join the tables of all the needed facts into one table $`(n, p)`$. With $`L := (\lambda(0), \ldots, \lambda(w'-1))`$ and $`b' := \beta'`$, the conclusion holds. $`\square`$
 
-The proof does not use whether $`\lt`$ of this frame is well-founded. This is because [Theorem 1 of chapter 4](04-bm4-wo.md#44-label-frames-and-the-expansion-theorem) does not assume well-foundedness.
+The proof does not use whether $`\lt`$ of this frame is well-founded. This is because [Theorem 1 of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem) does not assume well-foundedness.
 
 ## Use in this repository
 

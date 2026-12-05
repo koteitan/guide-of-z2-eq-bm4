@@ -7,17 +7,17 @@ Prerequisites
 | Chapter | Terms used here |
 |---|---|
 | [1 BM4](01-bm4.md) | parent, ancestor $`\prec_k`$, expansion, bad root, copy $`B_q`$, seed $`E_h`$ |
-| [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2, Lemma 2 (least element) |
-| [4 Well-ordering of BM4](04-bm4-wo.md) | position $`B_q[l]`$ in a copy, Lemma 2, Lemma 3, Theorem 2 |
+| [3 Well-ordering of BM4](03-bm4-wo.md) | position $`B_q[l]`$ in a copy, Lemma 2, Lemma 3, Theorem 2, the BM4 order |
+| [4 Main theorem and the shape of the proof](04-main.md) | Theorem 2, Lemma 2 (least element) |
 | [5 Upper bound 1](05-upper-calculus.md) | type, row, Property 2, program, value, command, depth, token, mark, oracle, challenger, $`V`$, $`c_D`$ |
 
-This chapter defines a machine that runs the program $`c_D`$ of [chapter 5](05-upper-calculus.md#55-the-challenger). A state of the machine holds a BM4 array. At each step the array strictly decreases in the [BM4 order](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) (Theorem 1 of section 6.3). From this we prove [Theorem 2 of chapter 3](03-main.md#33-shape-of-the-upper-bound) (section 6.5).
+This chapter defines a machine that runs the program $`c_D`$ of [chapter 5](05-upper-calculus.md#55-the-challenger). A state of the machine holds a BM4 array. At each step the array strictly decreases in the [BM4 order](03-bm4-wo.md#37-the-bm4-order-and-the-ordinal-of-bm4) (Theorem 1 of section 6.3). From this we prove [Theorem 2 of chapter 4](04-main.md#43-shape-of-the-upper-bound) (section 6.5).
 
 Below, $`\lt`$ is the BM4 order, and $`\le`$ means "equal or $`\lt`$". Let $`H := V + 1`$.
 
 ## 6.1 Worlds and the heap
 
-**Definition 1 (worlds).** A **world** is a triple of a [generated array](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) $`M`$, a map $`\ell`$ from columns to their addresses, and an **active column** $`a \lt |M|`$.
+**Definition 1 (worlds).** A **world** is a triple of a [generated array](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation) $`M`$, a map $`\ell`$ from columns to their addresses, and an **active column** $`a \lt |M|`$.
 
 A value created by the machine is called a **record**. A record is placed on a column of $`M`$. A record has a column $`c`$, an address $`\ell(c)`$, a sequence of captured values, a saved [depth](05-upper-calculus.md#53-programs-and-values), and a body program.
 
@@ -50,16 +50,16 @@ The rows of types are at most $`V`$, so row $`H = V+1`$ is used only for fuel ch
 2. **Arguments**: If $`k \lt r`$ and $`i \prec_k a`$ in $`M`$, then $`i \prec_k a`$ also in $`M'`$.
 3. **Capture**: For all $`k`$, if $`i \prec_k b`$ in $`M`$, then $`i \prec_k a`$ in $`M'`$.
 
-**Proof.** For 3, apply part 1 of [Lemma 2 of chapter 4](04-bm4-wo.md#42-ancestry-between-copies) with $`l = 0`$. We have $`B_0[0] = b`$ and $`B_1[0] = a`$. For 2, we split cases by the position of $`i`$.
+**Proof.** For 3, apply part 1 of [Lemma 2 of chapter 3](03-bm4-wo.md#32-ancestry-between-copies) with $`l = 0`$. We have $`B_0[0] = b`$ and $`B_1[0] = a`$. For 2, we split cases by the position of $`i`$.
 
-- If $`b \le i \lt a`$, then $`i = B_0[l]`$. By part 3 of [Lemma 2 of chapter 4](04-bm4-wo.md#42-ancestry-between-copies) (with $`n = 1`$), $`B_0[l] \prec_k B_1[0]`$.
+- If $`b \le i \lt a`$, then $`i = B_0[l]`$. By part 3 of [Lemma 2 of chapter 3](03-bm4-wo.md#32-ancestry-between-copies) (with $`n = 1`$), $`B_0[l] \prec_k B_1[0]`$.
 - If $`i \lt b`$, then $`b \prec_k a`$ because $`k \lt r`$. The $`k`$-ancestors of $`a`$ form one chain, so $`i \prec_k b`$. Apply 3. $`\square`$
 
 When a value of type $`t`$ is called, we expand in row $`r = \mathrm{row}(t)`$. By [Property 2 of chapter 5](05-upper-calculus.md#52-types-and-rows), the rows of the arguments are smaller than $`r`$. Hence, by part 2 of Lemma 2, the arguments are visible from the new active column. The values captured by the called value and the fuel chain saved by it are ancestors of $`b`$. So, by part 3 of Lemma 2, they are visible from the new active column.
 
 **Lemma 3 (routes).** Suppose that $`b \prec_r a`$ in $`M`$. By performing call expansions some number of times, we can move to a world $`W`$ that satisfies the following. The array of $`W`$ is smaller than $`M`$, and its active column is the same $`a`$. In $`W`$, $`b`$ is the pivot of $`a`$ in row $`r`$, and the ancestor relations to $`a`$ in rows below $`r`$ are preserved.
 
-**Proof sketch.** Let $`r'`$ be the highest row in which $`a`$ has a parent. Then $`r' \ge r`$. If $`r' = r`$ and the pivot is $`b`$, we are done. Otherwise, we perform a call expansion with depth 0 at the pivot in row $`r'`$. The edge $`b \prec_r a`$ is preserved by part 2 of Lemma 2 if $`r' \gt r`$. It is preserved by part 3 of Lemma 2 if $`r' = r`$, because then $`b`$ lies before the pivot. At each stage the array decreases (Lemma 1). The BM4 order is well-founded ([Theorem 2 of chapter 4](04-bm4-wo.md#46-ordinal-labels)), so this repetition ends. $`\square`$
+**Proof sketch.** Let $`r'`$ be the highest row in which $`a`$ has a parent. Then $`r' \ge r`$. If $`r' = r`$ and the pivot is $`b`$, we are done. Otherwise, we perform a call expansion with depth 0 at the pivot in row $`r'`$. The edge $`b \prec_r a`$ is preserved by part 2 of Lemma 2 if $`r' \gt r`$. It is preserved by part 3 of Lemma 2 if $`r' = r`$, because then $`b`$ lies before the pivot. At each stage the array decreases (Lemma 1). The BM4 order is well-founded ([Theorem 2 of chapter 3](03-bm4-wo.md#36-ordinal-labels)), so this repetition ends. $`\square`$
 
 The definition of the machine itself uses the well-foundedness of BM4.
 
@@ -67,7 +67,7 @@ The definition of the machine itself uses the well-foundedness of BM4.
 
 **Definition 6 (fork).** Let the fuel chain be $`m_0, \ldots, m_d`$. A **fork** is the operation that opens $`s`$ new columns (**slots**) by using the last mark $`m_d`$. By Lemma 3 we make $`m_d`$ the pivot in row $`H`$, and we perform a call expansion with a sufficiently large index. The slots are the first columns of the copies $`B_1, B_2, \ldots`$.
 
-- By [Lemma 3 of chapter 4](04-bm4-wo.md#42-ancestry-between-copies) (with $`u = v = 0`$), for $`k \lt H`$, a slot is a $`k`$-ancestor of the later slots and of the new active column.
+- By [Lemma 3 of chapter 3](03-bm4-wo.md#32-ancestry-between-copies) (with $`u = v = 0`$), for $`k \lt H`$, a slot is a $`k`$-ancestor of the later slots and of the new active column.
 - By Lemma 2, the values of the context variables (rows $`\lt H`$) and the rest of the chain $`m_0, \ldots, m_{d-1}`$ are reattached to every slot.
 
 **Definition 7 (install).** To **install** a record in a slot means to remove the last column of the array (the expansion by $`[0]`$) and to give the column of the slot a new address.
@@ -120,7 +120,7 @@ Let $`R := \prec_\varphi`$. For an execution $`\rho`$, we write $`\mathrm{rep}(\
 
 Let $`f(x)`$ be the least $`N`$ in the BM4 order such that $`\mathrm{reach}(x, N)`$ holds.
 
-The least one exists by [Lemma 2 of chapter 3](03-main.md#32-preliminaries-on-bm4). There is an array that satisfies $`\mathrm{reach}(x, \cdot)`$. The first command of $`c_D`$ is $`\mathtt{alloc}`$, and such an array is obtained by one step that uses no answer. Every $`f(x)`$ is smaller than the array of $`q_0`$. By Property 1, it is smaller than $`E_{V+3}`$.
+The least one exists by [Lemma 2 of chapter 4](04-main.md#42-preliminaries-on-bm4). There is an array that satisfies $`\mathrm{reach}(x, \cdot)`$. The first command of $`c_D`$ is $`\mathtt{alloc}`$, and such an array is obtained by one step that uses no answer. Every $`f(x)`$ is smaller than the array of $`q_0`$. By Property 1, it is smaller than $`E_{V+3}`$.
 
 **Lemma 4.** If $`R(y, x)`$, then $`f(y) \lt f(x)`$.
 
@@ -132,7 +132,7 @@ The least one exists by [Lemma 2 of chapter 3](03-main.md#32-preliminaries-on-bm
 
 The [challenger](05-upper-calculus.md#55-the-challenger) uses only $`\mathtt{first}`$ and $`\mathtt{next}`$ for the name $`P`$ and the relation $`R`$. By Theorem 1, the array $`N'`$ of the next state is smaller than $`f(x)`$. Every answer lies in $`\{y, x, x_1, \ldots, x_m\}`$. Hence $`\mathrm{reach}(y, N')`$ holds, and $`f(y) \le N' \lt f(x)`$. $`\square`$
 
-**Theorem 2 ([Theorem 2 of chapter 3](03-main.md#33-shape-of-the-upper-bound)).** $`f`$ is injective, and for all $`x, y`$, $`x \prec_\varphi y \iff f(x) \lt f(y)`$.
+**Theorem 2 ([Theorem 2 of chapter 4](04-main.md#43-shape-of-the-upper-bound)).** $`f`$ is injective, and for all $`x, y`$, $`x \prec_\varphi y \iff f(x) \lt f(y)`$.
 
 **Proof.** "$`\Rightarrow`$" is Lemma 4. "$`\Leftarrow`$": suppose that $`f(x) \lt f(y)`$. If $`x = y`$, then $`f(x) \lt f(x)`$, which contradicts well-foundedness. If $`y \prec_\varphi x`$, then $`f(y) \lt f(x)`$, and by transitivity $`f(x) \lt f(x)`$. By condition 3 (trichotomy) of a [presentation](02-z2.md#25-the-minimum-principle-and-presentations), $`x \prec_\varphi y`$. Injectivity is shown by the same argument. $`\square`$
 
@@ -142,5 +142,5 @@ This proof does not use the transitivity of $`\prec_\varphi`$. The well-ordering
 
 | Used in | Terms used |
 |---|---|
-| [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2 |
+| [4 Main theorem and the shape of the proof](04-main.md) | Theorem 2 |
 | README "Shape of the proof" | Lemma 2, Theorem 1, Theorem 2 |

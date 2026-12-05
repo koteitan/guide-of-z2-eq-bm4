@@ -1,4 +1,4 @@
-[←← Root](../README.md) | [← Previous](04-bm4-wo.md) | [English](05-upper-calculus.md) | [Japanese](../ja/05-upper-calculus.md) | [Next →](06-upper-machine.md)
+[←← Root](../README.md) | [← Previous](04-main.md) | [English](05-upper-calculus.md) | [Japanese](../ja/05-upper-calculus.md) | [Next →](06-upper-machine.md)
 
 # 5. Upper bound 1: turning derivations into programs
 
@@ -7,13 +7,14 @@ Prerequisites
 | Chapter | Terms used here |
 |---|---|
 | [2 Z₂](02-z2.md) | language, axioms of Z₂, logical axioms, derivation, standard model $`\mathbb N_2`$, $`\mathrm{Min}(\varphi)`$, presentation |
-| [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2 |
+| [3 Well-ordering of BM4](03-bm4-wo.md) | the BM4 order |
+| [4 Main theorem and the shape of the proof](04-main.md) | Theorem 2 |
 
-Chapters 5 and 6 prove [Theorem 2 of chapter 3](03-main.md#33-shape-of-the-upper-bound) (the upper bound). Fix a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi`$ and a [derivation](02-z2.md#23-proof-system) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ of its [minimum principle](02-z2.md#25-the-minimum-principle-and-presentations). The plan is as follows.
+Chapters 5 and 6 prove [Theorem 2 of chapter 4](04-main.md#43-shape-of-the-upper-bound) (the upper bound). Fix a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi`$ and a [derivation](02-z2.md#23-proof-system) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ of its [minimum principle](02-z2.md#25-the-minimum-principle-and-presentations). The plan is as follows.
 
 1. Turn $`D`$ into a typed program (this chapter).
 2. Connect that program with an opponent that tries to refute $`\mathrm{Min}(\varphi)`$ (the challenger) (section 5.5 of this chapter).
-3. Run the connected program on a machine. A state of the machine holds a BM4 array. At each step the array strictly decreases in the [BM4 order](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) (chapter 6).
+3. Run the connected program on a machine. A state of the machine holds a BM4 array. At each step the array strictly decreases in the [BM4 order](03-bm4-wo.md#37-the-bm4-order-and-the-ordinal-of-bm4) (chapter 6).
 4. From the decreasing arrays, build an order embedding of $`(\mathbb N, \prec_\varphi)`$ into BM4 (chapter 6).
 
 All arguments of these two chapters take place in the [standard model](02-z2.md#24-models) $`\mathbb N_2`$. The set domain of $`\mathbb N_2`$ is the collection $`\mathcal P(\mathbb N)`$ of all subsets of $`\mathbb N`$ ([Definition 7 of chapter 2](02-z2.md#24-models)).

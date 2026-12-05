@@ -8,9 +8,10 @@ Prerequisites
 |---|---|
 | [1 BM4](01-bm4.md) | expansion, seed, $`\mathcal G`$, $`\lt`$ |
 | [2 Z₂](02-z2.md) | arithmetical formula, computable relation, presentation |
-| [3 Main theorem and the shape of the proof](03-main.md) | Theorem 3, Property 1, Property 2 |
+| [3 Well-ordering of BM4](03-bm4-wo.md) | the BM4 order |
+| [4 Main theorem and the shape of the proof](04-main.md) | Theorem 3, Property 1, Property 2 |
 
-From this chapter through chapter 11, we prove [Theorem 3 of chapter 3](03-main.md#34-shape-of-the-lower-bound) (the lower bound). Fix one height $`h`$. This chapter defines an order $`\sqsubset_h`$ on $`\mathbb N`$. $`\sqsubset_h`$ arranges the codes of BM4 arrays in [the BM4 order](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) and puts the other numbers in front of them as padding. In chapter 10, we construct an [arithmetical formula](02-z2.md#21-language) $`\varphi_h`$ that defines $`\sqsubset_h`$.
+From this chapter through chapter 11, we prove [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound) (the lower bound). Fix one height $`h`$. This chapter defines an order $`\sqsubset_h`$ on $`\mathbb N`$. $`\sqsubset_h`$ arranges the codes of BM4 arrays in [the BM4 order](03-bm4-wo.md#37-the-bm4-order-and-the-ordinal-of-bm4) and puts the other numbers in front of them as padding. In chapter 10, we construct an [arithmetical formula](02-z2.md#21-language) $`\varphi_h`$ that defines $`\sqsubset_h`$.
 
 ## 7.1 Codes of arrays
 
@@ -36,7 +37,7 @@ Nothing is guaranteed about what $`\gamma_F`$ means in a [model](02-z2.md#24-mod
 
 ## 7.2 The padded order
 
-**Definition 2 (active codes).** A number $`n`$ is **active at height $`h`$** if $`\mathrm{norm}(n) = n`$ and $`\mathrm{ht}(\mathrm{dec}(n)) \le h`$. We write this as $`\mathrm{Act}_h(n)`$. The active codes correspond one-to-one to the [generated arrays](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) of height at most $`h`$.
+**Definition 2 (active codes).** A number $`n`$ is **active at height $`h`$** if $`\mathrm{norm}(n) = n`$ and $`\mathrm{ht}(\mathrm{dec}(n)) \le h`$. We write this as $`\mathrm{Act}_h(n)`$. The active codes correspond one-to-one to the [generated arrays](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation) of height at most $`h`$.
 
 **Definition 3 (the padded order).** We define $`y \sqsubset_h x`$ to hold if one of the following three conditions holds.
 
@@ -50,7 +51,7 @@ The numbers that are not active come first, in numerical order. The active codes
 
 **Property 3.** $`\sqsubset_h`$ is a strict total order on $`\mathbb N`$.
 
-**Proof.** We split into cases by whether the numbers are active. Between active codes, we use the transitivity and the trichotomy of the BM4 order ([Property 1 of chapter 3](03-main.md#32-preliminaries-on-bm4)). If $`\mathrm{dec}(y) = \mathrm{dec}(x)`$, then $`y = x`$, because both are values of $`\mathrm{norm}`$. $`\square`$
+**Proof.** We split into cases by whether the numbers are active. Between active codes, we use the transitivity and the trichotomy of the BM4 order ([Property 1 of chapter 4](04-main.md#42-preliminaries-on-bm4)). If $`\mathrm{dec}(y) = \mathrm{dec}(x)`$, then $`y = x`$, because both are values of $`\mathrm{norm}`$. $`\square`$
 
 **Property 4.** $`\sqsubset_h`$ is computable.
 
@@ -60,9 +61,9 @@ The proof that the complement is recursively enumerable uses the trichotomy of t
 
 **Lemma 1 (embedding below the seed).** If $`A, B \lt E_h`$ and $`A \lt B`$, then $`\mathrm{code}(A) \sqsubset_h \mathrm{code}(B)`$.
 
-**Proof.** We have $`\mathrm{ht}(E_h) = h`$, and the height does not increase under expansion ([Property 2 of chapter 3](03-main.md#32-preliminaries-on-bm4)). Hence $`\mathrm{ht}(A), \mathrm{ht}(B) \le h`$, and $`\mathrm{code}(A)`$ and $`\mathrm{code}(B)`$ are active. Case 3 of Definition 3 applies. $`\square`$
+**Proof.** We have $`\mathrm{ht}(E_h) = h`$, and the height does not increase under expansion ([Property 2 of chapter 4](04-main.md#42-preliminaries-on-bm4)). Hence $`\mathrm{ht}(A), \mathrm{ht}(B) \le h`$, and $`\mathrm{code}(A)`$ and $`\mathrm{code}(B)`$ are active. Case 3 of Definition 3 applies. $`\square`$
 
-The map $`\mathrm{code}`$ of Lemma 1 is the $`g`$ of [Theorem 3 of chapter 3](03-main.md#34-shape-of-the-lower-bound). What remains is to construct a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi_h`$ that defines $`\sqsubset_h`$. That is, we construct an arithmetical formula $`\varphi_h`$ that satisfies the following two conditions.
+The map $`\mathrm{code}`$ of Lemma 1 is the $`g`$ of [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound). What remains is to construct a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi_h`$ that defines $`\sqsubset_h`$. That is, we construct an arithmetical formula $`\varphi_h`$ that satisfies the following two conditions.
 
 - $`\varphi_h(y, x) \iff y \sqsubset_h x`$ in $`\mathbb N`$.
 - $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$.

@@ -1,17 +1,18 @@
-[←← Root](../README.md) | [← Previous](02-z2.md) | [English](03-main.md) | [Japanese](../ja/03-main.md) | [Next →](04-bm4-wo.md)
+[←← Root](../README.md) | [← Previous](03-bm4-wo.md) | [English](04-main.md) | [Japanese](../ja/04-main.md) | [Next →](05-upper-calculus.md)
 
-# 3. The main theorem and the shape of the proof
+# 4. The main theorem and the shape of the proof
 
 Prerequisites
 
 | Chapter | Terms used here |
 |---|---|
-| [1 BM4](01-bm4.md) | seed $`E_h`$, generated array $`\mathcal G`$, the BM4 order $`\lt`$, $`\Vert \mathrm{BM4}\Vert`$ |
+| [1 BM4](01-bm4.md) | height, copy, seed $`E_h`$, generated array $`\mathcal G`$, Example 4 |
 | [2 Z₂](02-z2.md) | presentation, $`\prec_\varphi`$, $`\Vert \mathrm{Z}_2\Vert`$ |
+| [3 Well-ordering of BM4](03-bm4-wo.md) | strict well-order, the BM4 order $`\lt`$, $`\Vert \mathrm{BM4}\Vert`$, Theorem 1, Theorem 2, Lemma 3 |
 
 This chapter states the main theorem and splits it into 2 inequalities. It summarizes in which chapter each inequality is proved.
 
-## 3.1 The main theorem
+## 4.1 The main theorem
 
 **Theorem 1 (main theorem).**
 
@@ -22,19 +23,19 @@ This chapter states the main theorem and splits it into 2 inequalities. It summa
 The proof consists of the following 2 inequalities.
 
 - **Upper bound** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$: we build an embedding from proofs in Z₂ into arrays of BM4 (chapters 5 and 6).
-- **Lower bound** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$: for each height $`h`$, we build a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) that contains BM4 below the [seed](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order) $`E_h`$ (chapters 7 to 11).
+- **Lower bound** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$: for each height $`h`$, we build a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) that contains BM4 below the [seed](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation) $`E_h`$ (chapters 7 to 11).
 
 "Upper bound" and "lower bound" mean an upper bound and a lower bound on $`\|\mathrm{Z}_2\|`$. The upper bound shows that $`\|\mathrm{Z}_2\|`$ does not exceed $`\|\mathrm{BM4}\|`$, and the lower bound shows that $`\|\mathrm{Z}_2\|`$ is at least $`\|\mathrm{BM4}\|`$.
 
-The whole proof is carried out in the metatheory (set theory). The well-ordering of BM4 (chapter 4) is also proved with ordinals of the metatheory.
+The whole proof is carried out in the metatheory (set theory). The well-ordering of BM4 in chapter 3 was also proved with ordinals of the metatheory.
 
-## 3.2 Preliminaries on BM4
+## 4.2 Preliminaries on BM4
 
 The proof of the main theorem uses the following facts about BM4. $`\mathrm{ht}(A)`$ is the [height](01-bm4.md#11-arrays) (the number of rows) of an array $`A`$.
 
 **Property 1 (well-ordering).** $`(\mathcal G, \lt)`$ is a strict well-order. That is, $`\lt`$ is well-founded and transitive, and for $`A, B \in \mathcal G`$ one of $`A = B`$, $`A \lt B`$ and $`B \lt A`$ holds.
 
-The proof is given in chapter 4.
+**Proof.** This is [Theorem 2 of chapter 3](03-bm4-wo.md#36-ordinal-labels). $`\square`$
 
 **Property 2 (the height does not increase).** $`\mathrm{ht}(A[n]) \le \mathrm{ht}(A)`$. Hence if $`A \lt B`$ then $`\mathrm{ht}(A) \le \mathrm{ht}(B)`$.
 
@@ -42,7 +43,7 @@ The proof is given in chapter 4.
 
 **Property 3.** $`\mathrm{ht}(E_h) = h`$, and if $`h \lt h'`$ then $`E_h \lt E_{h'}`$.
 
-**Proof.** By [Example 4 of chapter 1](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-order), $`E_{h+1}[1] = E_h`$. $`\square`$
+**Proof.** By [Example 4 of chapter 1](01-bm4.md#14-seeds-generated-arrays-and-the-bm4-relation), $`E_{h+1}[1] = E_h`$. $`\square`$
 
 **Lemma 1 (below a taller seed).** If $`A \in \mathcal G`$ and $`\mathrm{ht}(A) \lt h`$, then $`A \lt E_h`$.
 
@@ -60,7 +61,7 @@ The proof is given in chapter 4.
 
 **Proof.** By the well-foundedness in Property 1, $`P`$ has a minimal element $`A`$. By trichotomy, a minimal element is a least element. $`\square`$
 
-## 3.3 Shape of the upper bound
+## 4.3 Shape of the upper bound
 
 **Theorem 2 (upper bound).** Let $`\varphi`$ be a presentation, and let $`D`$ be a [derivation](02-z2.md#23-proof-system) of $`\mathrm{Min}(\varphi)`$ in Z₂. There are a natural number $`V`$ and an injection $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt E_{V+3}\}`$ such that the following holds for all $`x, y`$.
 
@@ -76,7 +77,7 @@ The proof is given in chapters 5 and 6.
 
 **Proof.** The $`f`$ of Theorem 2 is an order embedding from $`(\mathbb N, \prec_\varphi)`$ into the initial segment below $`E_{V+3}`$. Hence $`\mathrm{otp}(\mathbb N, \prec_\varphi) \le \|\mathrm{BM4}\|`$. We take the supremum over $`\varphi`$. $`\square`$
 
-## 3.4 Shape of the lower bound
+## 4.4 Shape of the lower bound
 
 **Theorem 3 (lower bound).** For each $`h \in \mathbb N`$, there are a presentation $`\varphi_h`$ and a map $`g : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ such that the following holds.
 
@@ -92,11 +93,11 @@ The proof is given in chapters 7 to 11.
 
 The main theorem follows from Corollary 2 and Corollary 3.
 
-## 3.5 Overview of the proof
+## 4.5 Overview of the proof
 
 ```mermaid
 flowchart TB
-  WO["4 Well-ordering of BM4"] --> UP["Upper bound"]
+  WO["3 Well-ordering of BM4"] --> UP["Upper bound"]
   WO --> LOW["Lower bound"]
   C5["5 Compiling proofs"] --> C6["6 Machine and ranking"]
   C6 --> UP
@@ -116,13 +117,12 @@ The 2 directions are paired as follows.
 | Starting point | a presentation $`\varphi`$ and its derivation $`D`$ | a height $`h`$ |
 | What is built | an embedding $`\mathbb N \to \{A \lt E_{V+3}\}`$ | a presentation $`\varphi_h`$ and a map $`\{A \lt E_h\} \to \mathbb N`$ |
 | Central idea | the derivation is run, and a BM4 array decreases at each stage of the run | inside each model of Z₂, arrays are given ordinal upper bounds, and expansion decreases the upper bound |
-| Fact used from BM4 | the ancestor relation between copies (Lemma 3 of chapter 4) | the expansion theorem (Theorem 1 of chapter 4) |
+| Fact used from BM4 | the ancestor relation between copies (Lemma 3 of chapter 3) | the expansion theorem (Theorem 1 of chapter 3) |
 
 ## Use in this repository
 
 | Used in | Terms used |
 |---|---|
-| [4 Well-ordering of BM4](04-bm4-wo.md) | Property 1 |
 | [6 Upper bound 2](06-upper-machine.md) | Theorem 2, Lemma 2 |
 | [7 Lower bound 1](07-lower-order.md) | Theorem 3, Property 2 |
 | [11 Lower bound 5](11-lower-assembly.md) | Theorem 3, Corollary 3 |
