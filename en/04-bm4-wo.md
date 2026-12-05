@@ -136,48 +136,48 @@ The answer for $`E_2[1]`$ is $`(\mu_0, \mu_1)`$, the restriction of the represen
 
 Finally, for each $`h`$ we construct a frame that satisfies the hypotheses of Lemma 6.
 
-**Definition 6 (row relations).** Fix $`h`$. Let the set of labels be $`\Lambda := \mathrm{Ord} \cup \{\top\}`$. $`\top`$ is larger than every ordinal. For $`k \lt h`$, we define the relation $`R_k(a, b)`$ by recursion on the pairs $`(b, k)`$ in lexicographic order. $`R_k(a, b)`$ means that all of the following hold.
+**Definition 6 (row relations).** Fix $`h`$. Let the set of labels be $`\Lambda := \mathrm{Ord} \cup \{\top\}`$. $`\top`$ is larger than every ordinal. For $`k \lt h`$, we define the relation $`R_k(\alpha, \beta)`$ by recursion on the pairs $`(\beta, k)`$ in lexicographic order. $`R_k(\alpha, \beta)`$ means that all of the following hold.
 
-- $`a \lt b`$ and $`k \lt h`$.
-- For every finite tuple $`f = (f_0, \ldots, f_{n-1})`$ with $`f_i \lt b`$ and every set $`P`$ of indices with $`i \in P \Rightarrow f_i \lt a`$, there is a tuple $`g`$ that satisfies the following.
-  - $`g_i \lt a`$. If $`i \in P`$, then $`g_i = f_i`$.
-  - $`f_i \lt f_j \Rightarrow g_i \lt g_j`$.
-  - For $`l \lt h`$, $`R_l(f_i, f_j) \Rightarrow R_l(g_i, g_j)`$.
-  - For $`l \lt k`$, $`R_l(f_i, b) \Rightarrow R_l(g_i, a)`$.
+- $`\alpha \lt \beta`$ and $`k \lt h`$.
+- For every finite tuple $`\xi = (\xi_0, \ldots, \xi_{n-1})`$ with $`\xi_i \lt \beta`$ and every set $`P`$ of indices with $`i \in P \Rightarrow \xi_i \lt \alpha`$, there is a tuple $`\zeta`$ that satisfies the following.
+  - $`\zeta_i \lt \alpha`$. If $`i \in P`$, then $`\zeta_i = \xi_i`$.
+  - $`\xi_i \lt \xi_j \Rightarrow \zeta_i \lt \zeta_j`$.
+  - For $`l \lt h`$, $`R_l(\xi_i, \xi_j) \Rightarrow R_l(\zeta_i, \zeta_j)`$.
+  - For $`l \lt k`$, $`R_l(\xi_i, \beta) \Rightarrow R_l(\zeta_i, \alpha)`$.
 
-The relations $`R_l(f_i, f_j)`$, $`R_l(f_i, b)`$ and $`R_l(g_i, a)`$ that appear on the right-hand side are about the pairs $`(f_j, l)`$, $`(b, l)`$ and $`(a, l)`$, and all of these pairs come before $`(b, k)`$. Hence the recursion is well-founded.
+The relations $`R_l(\xi_i, \xi_j)`$, $`R_l(\xi_i, \beta)`$ and $`R_l(\zeta_i, \alpha)`$ that appear on the right-hand side are about the pairs $`(\xi_j, l)`$, $`(\beta, l)`$ and $`(\alpha, l)`$, and all of these pairs come before $`(\beta, k)`$. Hence the recursion is well-founded.
 
-$`R_k(a, b)`$ is the following condition: every finite configuration below $`b`$ that has relations of lower rows to $`b`$ also appears below $`a`$, with its points below $`a`$ fixed and with $`b`$ replaced by $`a`$. A configuration is described only by the relations that hold (the order, the row relations, and the relations to the endpoint). Relations that do not hold need not be preserved.
+$`R_k(\alpha, \beta)`$ is the following condition: every finite configuration below $`\beta`$ that has relations of lower rows to $`\beta`$ also appears below $`\alpha`$, with its points below $`\alpha`$ fixed and with $`\beta`$ replaced by $`\alpha`$. A configuration is described only by the relations that hold (the order, the row relations, and the relations to the endpoint). Relations that do not hold need not be preserved.
 
-**Property 1.** $`(\Lambda, \lt, R)`$ is a label frame, and $`\lt`$ is well-founded and transitive. Each $`R_k`$ is transitive. If $`R_k(a, b)`$, then $`k \lt h`$. Therefore the frame has finite row support.
+**Property 1.** $`(\Lambda, \lt, R)`$ is a label frame, and $`\lt`$ is well-founded and transitive. Each $`R_k`$ is transitive. If $`R_k(\alpha, \beta)`$, then $`k \lt h`$. Therefore the frame has finite row support.
 
 **Proof.** For transitivity, it suffices to compose the two copies. $`\square`$
 
 **Property 2.** This frame satisfies the finite reflection principle.
 
-**Proof.** For an input $`(m, \alpha, \beta, X, Y)`$, the whole tuple $`X Y`$ lies below $`\beta`$. We apply $`R_m(\alpha, \beta)`$ with the indices of $`X`$ as $`P`$. The $`Y`$ part of the resulting tuple is the witness. The entries of $`X`$ are fixed, so $`x_i \lt y_j`$ and the preservation of the order give that $`x_i`$ is smaller than the image of $`y_j`$. $`\square`$
+**Proof.** Take an input $`(m, \alpha, \beta, X, Y)`$ and write $`X = (\gamma_0, \ldots, \gamma_{p-1})`$ and $`Y = (\delta_0, \ldots, \delta_{q-1})`$. The whole tuple $`X Y`$ lies below $`\beta`$, so its entries are ordinals. We apply $`R_m(\alpha, \beta)`$ with the indices of $`X`$ as $`P`$. The $`Y`$ part of the resulting tuple is the witness. The entries of $`X`$ are fixed, so $`\gamma_i \lt \delta_j`$ and the preservation of the order give that $`\gamma_i`$ is smaller than the image of $`\delta_j`$. $`\square`$
 
-**Definition 7 (closed cuts).** $`a \lt b`$ is a **closed cut** if for every finite tuple $`f`$ below $`b`$ and every set $`P`$ of indices of points below $`a`$, there is a tuple $`g`$ that satisfies the following.
+**Definition 7 (closed cuts).** $`\alpha \lt \beta`$ is a **closed cut** if for every finite tuple $`\xi`$ below $`\beta`$ and every set $`P`$ of indices of points below $`\alpha`$, there is a tuple $`\zeta`$ that satisfies the following.
 
-- $`g_i \lt a`$. If $`i \in P`$, then $`g_i = f_i`$.
+- $`\zeta_i \lt \alpha`$. If $`i \in P`$, then $`\zeta_i = \xi_i`$.
 - It preserves the order and $`R_l`$ ($`l \lt h`$).
-- For $`l \lt h`$, $`R_l(f_i, b) \Rightarrow R_l(g_i, b)`$.
+- For $`l \lt h`$, $`R_l(\xi_i, \beta) \Rightarrow R_l(\zeta_i, \beta)`$.
 
-**Lemma 7.** If $`a \lt b`$ is a closed cut, then the following hold.
+**Lemma 7.** If $`\alpha \lt \beta`$ is a closed cut, then the following hold.
 
-1. For every $`k`$ and every $`x \lt a`$, $`R_k(x, a) \iff R_k(x, b)`$.
-2. For $`k \lt h`$, $`R_k(a, b)`$.
-3. There is a $`p \lt a`$ such that $`R_k(p, a)`$ for every $`k \lt h`$.
+1. For every $`k`$ and every $`\eta \lt \alpha`$, $`R_k(\eta, \alpha) \iff R_k(\eta, \beta)`$.
+2. For $`k \lt h`$, $`R_k(\alpha, \beta)`$.
+3. There is a $`\theta \lt \alpha`$ such that $`R_k(\theta, \alpha)`$ for every $`k \lt h`$.
 
-**Proof sketch.** We prove item 1 by induction on $`k`$. For "$`\Rightarrow`$", we map a tuple below $`b`$ to a place below $`a`$ by the cut, and then to a place below $`x`$ by $`R_k(x, a)`$. For "$`\Leftarrow`$", we map a tuple below $`a`$ directly by $`R_k(x, b)`$. In both directions, the relations to the boundary are moved between $`a`$ and $`b`$ by the induction hypothesis for lower rows. Item 2 follows because the copy given by the cut preserves $`R_l(\cdot, b)`$, and by item 1 this becomes $`R_l(\cdot, a)`$. For item 3, let $`p`$ be the image of the one-point tuple $`(a)`$ under the cut. By item 2 we have $`R_k(a, b)`$, so $`R_k(p, b)`$ holds, and by item 1, $`R_k(p, a)`$ holds. $`\square`$
+**Proof sketch.** We prove item 1 by induction on $`k`$. For "$`\Rightarrow`$", we map a tuple below $`\beta`$ to a place below $`\alpha`$ by the cut, and then to a place below $`\eta`$ by $`R_k(\eta, \alpha)`$. For "$`\Leftarrow`$", we map a tuple below $`\alpha`$ directly by $`R_k(\eta, \beta)`$. In both directions, the relations to the boundary are moved between $`\alpha`$ and $`\beta`$ by the induction hypothesis for lower rows. Item 2 follows because the copy given by the cut preserves $`R_l(\cdot, \beta)`$, and by item 1 this becomes $`R_l(\cdot, \alpha)`$. For item 3, let $`\theta`$ be the image of the one-point tuple $`(\alpha)`$ under the cut. By item 2 we have $`R_k(\alpha, \beta)`$, so $`R_k(\theta, \beta)`$ holds, and by item 1, $`R_k(\theta, \alpha)`$ holds. $`\square`$
 
-**Lemma 8.** For every $`h`$, there is an ordinal $`a`$ such that $`a \lt \top`$ is a closed cut.
+**Lemma 8.** For every $`h`$, there is an ordinal $`\alpha`$ such that $`\alpha \lt \top`$ is a closed cut.
 
-**Proof sketch.** For an ordinal $`a`$, there are only set-many finite "shapes" whose parameters are values below $`a`$ (the length, the values of the parameters, and the table of the order and the relations that hold). For each realizable shape, choose one realization, and let $`\mathrm{ceil}(a)`$ be the supremum of their values plus 1. Let $`s_0 := 1`$, $`s_{m+1} := \max(s_m, \mathrm{ceil}(s_m)) + 1`$ and $`a := \sup_m s_m`$. Finitely many parameters below $`a`$ lie below some $`s_N`$. A realization of their shape lies below $`\mathrm{ceil}(s_N) \le s_{N+1} \lt a`$. $`\square`$
+**Proof sketch.** For an ordinal $`\alpha`$, there are only set-many finite "shapes" whose parameters are values below $`\alpha`$ (the length, the values of the parameters, and the table of the order and the relations that hold). For each realizable shape, choose one realization, and let $`\mathrm{ceil}(\alpha)`$ be the supremum of their values plus 1. Let $`\tau_0 := 1`$, $`\tau_{m+1} := \max(\tau_m, \mathrm{ceil}(\tau_m)) + 1`$ and $`\alpha := \sup_m \tau_m`$. Finitely many parameters below $`\alpha`$ lie below some $`\tau_N`$. A realization of their shape lies below $`\mathrm{ceil}(\tau_N) \le \tau_{N+1} \lt \alpha`$. $`\square`$
 
 **Theorem 2.** $`(\mathcal G, \lt)`$ is a strict well-order.
 
-**Proof.** Fix $`h`$. By Lemma 8 and item 3 of Lemma 7, there are ordinals $`p \lt a \lt \top`$ such that $`R_k(p, a)`$ for every $`k \lt h`$. The only ancestor relations of $`E_h`$ are $`0 \prec_k 1`$ for $`k \lt h`$. Hence $`\lambda(0) := p`$, $`\lambda(1) := a`$ is a stable representation of $`E_h`$ bounded by $`\top`$. By Property 1, Property 2 and Theorem 1, the hypotheses of Lemma 6 hold in this frame. Apply Corollary 2. $`\square`$
+**Proof.** Fix $`h`$. By Lemma 8 and item 3 of Lemma 7, there are ordinals $`\theta \lt \alpha \lt \top`$ such that $`R_k(\theta, \alpha)`$ for every $`k \lt h`$. The only ancestor relations of $`E_h`$ are $`0 \prec_k 1`$ for $`k \lt h`$. Hence $`\lambda(0) := \theta`$, $`\lambda(1) := \alpha`$ is a stable representation of $`E_h`$ bounded by $`\top`$. By Property 1, Property 2 and Theorem 1, the hypotheses of Lemma 6 hold in this frame. Apply Corollary 2. $`\square`$
 
 Arrays below $`E_h`$ have [height](01-bm4.md#11-arrays) at most $`h`$ ([Property 2 of chapter 3](03-main.md#32-preliminaries-on-bm4)). Hence their ancestor relations occur only in rows below row $`h`$. Therefore the frame for height $`h`$ needs only the rows $`k \lt h`$.
 
