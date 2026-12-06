@@ -1,6 +1,6 @@
-[←← Root](../README.md) | [← Previous](10-lower-soundness.md) | [English](11-lower-assembly.md) | [Japanese](../ja/11-lower-assembly.md)
+[←← Root](../README.md) | [← Previous](10-bm4-upper-soundness.md) | [English](11-bm4-upper-assembly.md) | [Japanese](../ja/11-bm4-upper-assembly.md)
 
-# 11. Lower bound 5: completeness and assembly
+# 11. BM4 upper bound 5: completeness and assembly
 
 Prerequisites
 
@@ -9,10 +9,10 @@ Prerequisites
 | [2 Z₂](02-z2.md) | logical axioms, derivations, structures, models, soundness (Theorem 1), completeness (Theorem 2), presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
 | [3 Well-ordering of BM4](03-bm4-wo.md) | Theorem 2 |
 | [4 Main theorem and the shape of the proof](04-main.md) | Theorem 3, Corollary 1, Corollary 3 |
-| [7 Lower bound 1](07-lower-order.md) | $`\sqsubset_h`$, Property 3, Property 4, Lemma 1 |
-| [10 Lower bound 4](10-lower-soundness.md) | $`\varphi_h`$, Property 2, Property 3, Theorem 2 |
+| [7 BM4 upper bound 1](07-bm4-upper-order.md) | $`\sqsubset_h`$, Property 3, Property 4, Lemma 1 |
+| [10 BM4 upper bound 4](10-bm4-upper-soundness.md) | $`\varphi_h`$, Property 2, Property 3, Theorem 2 |
 
-This chapter describes the method of proof of [the completeness theorem of chapter 2](02-z2.md#24-models). After that, it assembles the results of [chapter 7](07-lower-order.md) through [chapter 10](10-lower-soundness.md) and proves [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound) (the lower bound).
+This chapter describes the method of proof of [the completeness theorem of chapter 2](02-z2.md#24-models). After that, it assembles the results of [chapter 7](07-bm4-upper-order.md) through [chapter 10](10-bm4-upper-soundness.md) and proves [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-bm4-upper-bound) (the BM4 upper bound).
 
 ## 11.1 The completeness theorem
 
@@ -36,28 +36,28 @@ Step 3 uses the fact that each sentence appears infinitely often in the list so 
 
 This proof only shows that a derivation exists, and it does not construct the derivation explicitly.
 
-## 11.2 Assembling the lower bound
+## 11.2 Assembling the BM4 upper bound
 
 **Theorem 2 (the presentation of height h).** For each $`h \in \mathbb N`$, $`\varphi_h`$ is a presentation, and $`\prec_{\varphi_h} = \sqsubset_h`$.
 
 **Proof.** We check the conditions of [Definition 9 of chapter 2](02-z2.md#25-the-minimum-principle-and-presentations).
 
-- $`\varphi_h`$ is arithmetical ([Property 2 of chapter 10](10-lower-soundness.md#104-the-presentation-φ_h)).
-- In $`\mathbb N_2`$, $`\varphi_h(y, x) \iff y \sqsubset_h x`$ ([Property 3 of chapter 10](10-lower-soundness.md#104-the-presentation-φ_h)). Hence $`\prec_{\varphi_h} = \sqsubset_h`$.
-- Conditions 1 to 3: $`\sqsubset_h`$ is a computable strict total order ([Property 3 of chapter 7](07-lower-order.md#72-the-padded-order), Property 4).
-- Condition 4: $`\mathrm{Min}(\varphi_h)`$ is true in every model of Z₂ ([Theorem 2 of chapter 10](10-lower-soundness.md#105-the-minimum-principle-in-every-model)). By Theorem 1, $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$. $`\square`$
+- $`\varphi_h`$ is arithmetical ([Property 2 of chapter 10](10-bm4-upper-soundness.md#104-the-presentation-φ_h)).
+- In $`\mathbb N_2`$, $`\varphi_h(y, x) \iff y \sqsubset_h x`$ ([Property 3 of chapter 10](10-bm4-upper-soundness.md#104-the-presentation-φ_h)). Hence $`\prec_{\varphi_h} = \sqsubset_h`$.
+- Conditions 1 to 3: $`\sqsubset_h`$ is a computable strict total order ([Property 3 of chapter 7](07-bm4-upper-order.md#72-the-padded-order), Property 4).
+- Condition 4: $`\mathrm{Min}(\varphi_h)`$ is true in every model of Z₂ ([Theorem 2 of chapter 10](10-bm4-upper-soundness.md#105-the-minimum-principle-in-every-model)). By Theorem 1, $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$. $`\square`$
 
-**Corollary 1 ([Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound)).** For each $`h`$, the map $`\mathrm{code} : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ satisfies $`A \lt B \implies \mathrm{code}(A) \prec_{\varphi_h} \mathrm{code}(B)`$.
+**Corollary 1 ([Theorem 3 of chapter 4](04-main.md#44-shape-of-the-bm4-upper-bound)).** For each $`h`$, the map $`\mathrm{code} : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ satisfies $`A \lt B \implies \mathrm{code}(A) \prec_{\varphi_h} \mathrm{code}(B)`$.
 
-**Proof.** By [Lemma 1 of chapter 7](07-lower-order.md#72-the-padded-order) and Theorem 2. $`\square`$
+**Proof.** By [Lemma 1 of chapter 7](07-bm4-upper-order.md#72-the-padded-order) and Theorem 2. $`\square`$
 
-By [Corollary 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound), $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$.
+By [Corollary 3 of chapter 4](04-main.md#44-shape-of-the-bm4-upper-bound), $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$.
 
 ## 11.3 Remarks
 
-- The derivation $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ is obtained separately for each $`h`$ of the metatheory. We do not construct one derivation that is uniform in all $`h`$. [The construction of the seed in chapter 8](08-lower-models.md#88-the-seed-and-initial-representations) ([the formal endpoint of section 8.6](08-lower-models.md#86-the-formal-endpoint)) works only for an externally fixed height.
-- The proof of the lower bound uses the well-ordering of BM4 ([Theorem 2 of chapter 3](03-bm4-wo.md#36-ordinal-labels)) in [Property 3 of chapter 7](07-lower-order.md#72-the-padded-order) and Property 4 (trichotomy and computability).
-- [Theorem 2 of chapter 10](10-lower-soundness.md#105-the-minimum-principle-in-every-model) holds in every model of Z₂. Even if we show that it holds in the [standard model](02-z2.md#24-models) $`\mathbb N_2`$ alone, we do not obtain $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$. For this reason, the arguments of [chapter 8](08-lower-models.md) through [chapter 10](10-lower-soundness.md) were carried out in models with nonstandard numbers and with a set domain that need not contain all subsets.
+- The derivation $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ is obtained separately for each $`h`$ of the metatheory. We do not construct one derivation that is uniform in all $`h`$. [The construction of the seed in chapter 8](08-bm4-upper-models.md#88-the-seed-and-initial-representations) ([the formal endpoint of section 8.6](08-bm4-upper-models.md#86-the-formal-endpoint)) works only for an externally fixed height.
+- The proof of the BM4 upper bound uses the well-ordering of BM4 ([Theorem 2 of chapter 3](03-bm4-wo.md#36-ordinal-labels)) in [Property 3 of chapter 7](07-bm4-upper-order.md#72-the-padded-order) and Property 4 (trichotomy and computability).
+- [Theorem 2 of chapter 10](10-bm4-upper-soundness.md#105-the-minimum-principle-in-every-model) holds in every model of Z₂. Even if we show that it holds in the [standard model](02-z2.md#24-models) $`\mathbb N_2`$ alone, we do not obtain $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$. For this reason, the arguments of [chapter 8](08-bm4-upper-models.md) through [chapter 10](10-bm4-upper-soundness.md) were carried out in models with nonstandard numbers and with a set domain that need not contain all subsets.
 
 ## 11.4 Summary of the proof of the main theorem
 
@@ -78,5 +78,5 @@ By steps 2 and 7, $`\|\mathrm{Z}_2\| = \|\mathrm{BM4}\|`$.
 | Used in | Terms used |
 |---|---|
 | [2 Z₂](02-z2.md) | Theorem 1 (the proof of [Theorem 2 of chapter 2](02-z2.md#24-models)) |
-| [4 Main theorem and the shape of the proof](04-main.md) | Corollary 1 ([Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound)) |
+| [4 Main theorem and the shape of the proof](04-main.md) | Corollary 1 ([Theorem 3 of chapter 4](04-main.md#44-shape-of-the-bm4-upper-bound)) |
 | README "Shape of the proof" | Theorem 1, Theorem 2, section 11.4 |

@@ -17,10 +17,10 @@ Each chapter is available in English ([en/](en/)) and in Japanese ([ja/](ja/)).
 
 ## Shape of the proof
 
-The proof consists of two inequalities (chapter 4). "Upper bound" and "lower bound" refer to bounds on $`\|\mathrm{Z}_2\|`$.
+The proof consists of two inequalities (chapter 4). "BM4 lower bound" means the inequality $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$. This inequality bounds $`\|\mathrm{BM4}\|`$ from below. "BM4 upper bound" means the inequality $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$. This inequality bounds $`\|\mathrm{BM4}\|`$ from above.
 
-- **Upper bound** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ (chapters 5 and 6). A derivation of the minimum principle is compiled into a program in continuation-passing style. The program is linked with a challenger that claims a descending sequence, and it runs on a machine. A machine state carries a BM4 array, and every step strictly decreases the array. The initial array lies below the seed $`E_{V+3}`$, where $`V`$ depends only on the derivation and the formula.
-- **Lower bound** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$ (chapters 7 to 11). For each externally fixed height $`h`$, a presentation $`\varphi_h`$ is built that contains the part of BM4 below the seed $`E_h`$. The sentence $`\mathrm{Min}(\varphi_h)`$ is shown to be true in every model of Z₂. The completeness theorem then gives a derivation. Three facts are proved for this.
+- **BM4 lower bound** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ (chapters 5 and 6). A derivation of the minimum principle is compiled into a program in continuation-passing style. The program is linked with a challenger that claims a descending sequence, and it runs on a machine. A machine state carries a BM4 array, and every step strictly decreases the array. The initial array lies below the seed $`E_{V+3}`$, where $`V`$ depends only on the derivation and the formula.
+- **BM4 upper bound** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$ (chapters 7 to 11). For each externally fixed height $`h`$, a presentation $`\varphi_h`$ is built that contains the part of BM4 below the seed $`E_h`$. The sentence $`\mathrm{Min}(\varphi_h)`$ is shown to be true in every model of Z₂. The completeness theorem then gives a derivation. Three facts are proved for this.
   1. Every model of Z₂ contains a representation of the seed (chapter 8).
   2. Every expansion step has a finite certificate (chapter 9).
   3. The certificate checker is sound inside every model (chapter 10).
@@ -35,19 +35,19 @@ Both directions use the well-ordering of BM4 (chapter 3). It is proved by Hunter
 | [2. Z₂](en/02-z2.md) | language, axioms, derivations, models, the minimum principle, presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
 | [3. Well-ordering of BM4](en/03-bm4-wo.md) | ancestry between copies, label frames, the finite reflection principle, the expansion theorem, ordinal labels, the ordinal of BM4 |
 | [4. The main theorem and the shape of the proof](en/04-main.md) | main theorem, the two inequalities, every array lies below a taller seed |
-| [5. Upper bound 1: turning derivations into programs](en/05-upper-calculus.md) | types and rows, programs and values, compilation, the challenger |
-| [6. Upper bound 2: the machine and BM4 descent](en/06-upper-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
-| [7. Lower bound 1: codes of arrays and the padded order](en/07-lower-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
-| [8. Lower bound 2: reflection inside models of Z₂](en/08-lower-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |
-| [9. Lower bound 3: certificates and the checker](en/09-lower-certificate.md) | labels, requests, rules, acceptance, existence in ℕ |
-| [10. Lower bound 4: soundness inside models and the minimum principle](en/10-lower-soundness.md) | values of labels, transfer of bounds, the presentation $`\varphi_h`$, the minimum principle |
-| [11. Lower bound 5: completeness and assembly](en/11-lower-assembly.md) | Henkin's completeness theorem, assembly of the lower bound, summary |
+| [5. BM4 lower bound 1: turning derivations into programs](en/05-bm4-lower-calculus.md) | types and rows, programs and values, compilation, the challenger |
+| [6. BM4 lower bound 2: the machine and BM4 descent](en/06-bm4-lower-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
+| [7. BM4 upper bound 1: codes of arrays and the padded order](en/07-bm4-upper-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
+| [8. BM4 upper bound 2: reflection inside models of Z₂](en/08-bm4-upper-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |
+| [9. BM4 upper bound 3: certificates and the checker](en/09-bm4-upper-certificate.md) | labels, requests, rules, acceptance, existence in ℕ |
+| [10. BM4 upper bound 4: soundness inside models and the minimum principle](en/10-bm4-upper-soundness.md) | values of labels, transfer of bounds, the presentation $`\varphi_h`$, the minimum principle |
+| [11. BM4 upper bound 5: completeness and assembly](en/11-bm4-upper-assembly.md) | Henkin's completeness theorem, assembly of the BM4 upper bound, summary |
 
 ## How to read
 
 - Chapters 1 to 4 are prerequisites for all other chapters.
-- For the upper bound only, read chapters 1 to 6.
-- For the lower bound only, read chapters 1 to 4 and 7 to 11.
+- For the BM4 lower bound only, read chapters 1 to 6.
+- For the BM4 upper bound only, read chapters 1 to 4 and 7 to 11.
 - The table at the top of each chapter lists the words it uses from earlier chapters. The table at the end lists the chapters that use its results.
 
 The formulas are written in the forms that GitHub renders (`` $`…`$ `` and ```` ```math ````).

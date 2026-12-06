@@ -1,21 +1,21 @@
-[←← Root](../README.md) | [← Previous](09-lower-certificate.md) | [English](10-lower-soundness.md) | [Japanese](../ja/10-lower-soundness.md) | [Next →](11-lower-assembly.md)
+[←← Root](../README.md) | [← Previous](09-bm4-upper-certificate.md) | [English](10-bm4-upper-soundness.md) | [Japanese](../ja/10-bm4-upper-soundness.md) | [Next →](11-bm4-upper-assembly.md)
 
-# 10. Lower bound 4: soundness inside models and the minimum principle
+# 10. BM4 upper bound 4: soundness inside models and the minimum principle
 
 Prerequisites
 
 | Chapter | Terms used here |
 |---|---|
 | [2 Z₂](02-z2.md) | arithmetical formula, $`\mathrm{Min}(\varphi)`$ |
-| [7 Lower bound 1](07-lower-order.md) | $`\mathrm{dec}`$, $`\mathrm{Act}_h`$, $`\sqsubset_h`$, Property 2 |
-| [8 Lower bound 2](08-lower-models.md) | least number principle, well-order of $`M`$, row relation $`\lhd_k`$, Lemma 1, Lemma 2, Property 3, $`\mathrm{Rep}`$, forward, Theorem 2 |
-| [9 Lower bound 3](09-lower-certificate.md) | label, request, item, rule, table, $`\mathrm{Acc}`$, Theorem 1 |
+| [7 BM4 upper bound 1](07-bm4-upper-order.md) | $`\mathrm{dec}`$, $`\mathrm{Act}_h`$, $`\sqsubset_h`$, Property 2 |
+| [8 BM4 upper bound 2](08-bm4-upper-models.md) | least number principle, well-order of $`M`$, row relation $`\lhd_k`$, Lemma 1, Lemma 2, Property 3, $`\mathrm{Rep}`$, forward, Theorem 2 |
+| [9 BM4 upper bound 3](09-bm4-upper-certificate.md) | label, request, item, rule, table, $`\mathrm{Acc}`$, Theorem 1 |
 
-This chapter first shows that [certificates](09-lower-certificate.md) are correct inside any [model](02-z2.md#24-models) $`M`$ of Z₂ (sections 10.1 to 10.3). Next, it defines the [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi_h`$ (section 10.4) and shows that $`\mathrm{Min}(\varphi_h)`$ is true in every model (section 10.5).
+This chapter first shows that [certificates](09-bm4-upper-certificate.md) are correct inside any [model](02-z2.md#24-models) $`M`$ of Z₂ (sections 10.1 to 10.3). Next, it defines the [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi_h`$ (section 10.4) and shows that $`\mathrm{Min}(\varphi_h)`$ is true in every model (section 10.5).
 
 ## 10.1 Values of labels
 
-Let $`M`$ be a model of Z₂, let $`W`$ be a [well-order](08-lower-models.md#82-charts-and-order-types) of $`M`$, and let $`E`$ be its [row relation](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). Let $`h`$ be a number of $`M`$, and assume that $`\mathrm{Rep}(w, e; f, b)`$ holds ([Definition 8 of chapter 8](08-lower-models.md#88-the-seed-and-initial-representations)).
+Let $`M`$ be a model of Z₂, let $`W`$ be a [well-order](08-bm4-upper-models.md#82-charts-and-order-types) of $`M`$, and let $`E`$ be its [row relation](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). Let $`h`$ be a number of $`M`$, and assume that $`\mathrm{Rep}(w, e; f, b)`$ holds ([Definition 8 of chapter 8](08-bm4-upper-models.md#88-the-seed-and-initial-representations)).
 
 **Definition 1 (values).** We define the assignment $`D`$ from labels to their values by the following three clauses.
 
@@ -23,13 +23,13 @@ Let $`M`$ be a model of Z₂, let $`W`$ be a [well-order](08-lower-models.md#82-
 - If $`i \lt w`$, then $`D(\mathrm{col}(i)) = f_i`$.
 - If $`r = (k, a, b_r, n, \mathit{lo}, m, \mathit{hi})`$, $`j \lt m`$, and all entries of $`r`$ are smaller as numbers than $`\mathrm{img}(r, j)`$, then $`D(\mathrm{img}(r, j)) = v_j`$. Here $`v`$ is the least as a number among the words that satisfy the following.
   - $`D(a)`$, $`D(b_r)`$, $`D(\mathit{lo}_i)`$ and $`D(\mathit{hi}_j)`$ are all defined.
-  - $`v`$ satisfies the conditions on the image (the four conditions of [Lemma 2 of chapter 8](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations)) that the reflection by $`D(a) \lhd_k D(b_r)`$ gives from the lower tuple $`D(\mathit{lo})`$ and the upper tuple $`D(\mathit{hi})`$.
+  - $`v`$ satisfies the conditions on the image (the four conditions of [Lemma 2 of chapter 8](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations)) that the reflection by $`D(a) \lhd_k D(b_r)`$ gives from the lower tuple $`D(\mathit{lo})`$ and the upper tuple $`D(\mathit{hi})`$.
 
 **Property 1.** A $`D`$ that satisfies Definition 1 exists as a set of $`M`$. Each label has at most one value.
 
-**Proof sketch.** The third clause reads only the values of labels that are smaller as numbers than $`\mathrm{img}(r, j)`$. Hence $`D`$ is determined by recursion on the size of codes. We build the well-order of $`M`$ that orders all pairs $`\langle x, y \rangle`$ by the first component, and use [Lemma 1 of chapter 8](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). The uniqueness of values follows from the fact that the coding of labels is injective and the fact that the least word is unique. $`\square`$
+**Proof sketch.** The third clause reads only the values of labels that are smaller as numbers than $`\mathrm{img}(r, j)`$. Hence $`D`$ is determined by recursion on the size of codes. We build the well-order of $`M`$ that orders all pairs $`\langle x, y \rangle`$ by the first component, and use [Lemma 1 of chapter 8](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). The uniqueness of values follows from the fact that the coding of labels is injective and the fact that the least word is unique. $`\square`$
 
-For each [request](09-lower-certificate.md#92-labels-requests-and-items), exactly one image word $`v`$ is chosen. Every image label of the same request has an entry of the same $`v`$ as its value. The choice is "the least as a number", so no choice function is used.
+For each [request](09-bm4-upper-certificate.md#92-labels-requests-and-items), exactly one image word $`v`$ is chosen. Every image label of the same request has an entry of the same $`v`$ as its value. The choice is "the least as a number", so no choice function is used.
 
 ## 10.2 Rules preserve truth
 
@@ -39,17 +39,17 @@ For each [request](09-lower-certificate.md#92-labels-requests-and-items), exactl
 - $`\mathsf F_{k+1}(x, y)`$ is true if $`D(x) \lt_W D(y)`$ and $`D(x) \lhd_k D(y)`$.
 - $`\mathsf R(r)`$ is true if $`r`$ satisfies condition 5 of Definition 6 (chapter 9) and the least word $`v`$ of Definition 1 exists.
 
-The collection of all true [items](09-lower-certificate.md#92-labels-requests-and-items) is a set of $`M`$, by [comprehension](02-z2.md#22-axioms) with the parameters $`W`$, $`E`$ and $`D`$.
+The collection of all true [items](09-bm4-upper-certificate.md#92-labels-requests-and-items) is a set of $`M`$, by [comprehension](02-z2.md#22-axioms) with the parameters $`W`$, $`E`$ and $`D`$.
 
-**Lemma 1 (one rule).** If all items of $`K`$ are true and an item $`v`$ is obtained from $`K`$ by one [rule](09-lower-certificate.md#93-rules), then $`v`$ is true.
+**Lemma 1 (one rule).** If all items of $`K`$ are true and an item $`v`$ is obtained from $`K`$ by one [rule](09-bm4-upper-certificate.md#93-rules), then $`v`$ is true.
 
 **Proof.** We check each rule.
 
 - Order, upper bound, ancestor: these are the conditions of $`\mathrm{Rep}(w, e; f, b)`$. For the ancestor rule, $`f_i \lt_W f_j`$ also follows from $`f_i \lhd_k f_j`$.
-- Transitivity: $`\lt_W`$ and $`\lhd_k`$ are transitive ([Property 3 of chapter 8](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations)). Since each value of $`D`$ is unique, the middle points coincide.
+- Transitivity: $`\lt_W`$ and $`\lhd_k`$ are transitive ([Property 3 of chapter 8](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations)). Since each value of $`D`$ is unique, the middle points coincide.
 - Forgetting: we drop the $`\lhd_k`$ part.
-- Preparation: since $`\mathsf F_{k+1}(a, b_r)`$ is true, $`D(a) \lhd_k D(b_r)`$. Since the items of the lower word and the upper word are true, the values satisfy the assumptions of [Lemma 2 of chapter 8](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). By Lemma 2, an image word exists. By the [least number principle](08-lower-models.md#81-coding-inside-a-model), a least word exists.
-- Preceding order, image upper bound, preceding row, inside, boundary: the least word $`v`$ satisfies the four conditions of [Lemma 2 of chapter 8](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). Since $`D(\mathrm{img}(r, j)) = v_j`$, each conclusion is one of those conditions.
+- Preparation: since $`\mathsf F_{k+1}(a, b_r)`$ is true, $`D(a) \lhd_k D(b_r)`$. Since the items of the lower word and the upper word are true, the values satisfy the assumptions of [Lemma 2 of chapter 8](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). By Lemma 2, an image word exists. By the [least number principle](08-bm4-upper-models.md#81-coding-inside-a-model), a least word exists.
+- Preceding order, image upper bound, preceding row, inside, boundary: the least word $`v`$ satisfies the four conditions of [Lemma 2 of chapter 8](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations). Since $`D(\mathrm{img}(r, j)) = v_j`$, each conclusion is one of those conditions.
 
 Every use of $`\mathsf R(r)`$ refers to the same $`v`$. Therefore the "inside" facts between different images also do not contradict each other. $`\square`$
 
@@ -68,11 +68,11 @@ Every use of $`\mathsf R(r)`$ refers to the same $`v`$. Therefore the "inside" f
 - For $`i \lt j`$, $`\mathsf F_0(L_i, L_j)`$ is true, so $`g_i \lt_W g_j`$.
 - For a mark $`\mathrm{Mark}(e', k, i, j)`$, $`\mathsf F_{k+1}(L_i, L_j)`$ is true, so $`g_i \lhd_k g_j`$. $`\square`$
 
-One certificate can be used for every representation of the original [diagram](09-lower-certificate.md#91-diagrams). This is because a certificate does not look at $`W`$, $`E`$ or $`f`$.
+One certificate can be used for every representation of the original [diagram](09-bm4-upper-certificate.md#91-diagrams). This is because a certificate does not look at $`W`$, $`E`$ or $`f`$.
 
 ## 10.4 The presentation φ_h
 
-Let the height $`h`$ be a natural number of the metatheory, and let $`\bar h`$ be its numeral. By [Property 2 of chapter 7](07-lower-order.md#71-codes-of-arrays), we take formulas with only number quantifiers that express the graphs of the following [primitive recursive](07-lower-order.md#71-codes-of-arrays) functions. For a condition $`P`$, we write $`\chi(P)`$ for the value that is 1 if $`P`$ is true and 0 if it is false.
+Let the height $`h`$ be a natural number of the metatheory, and let $`\bar h`$ be its numeral. By [Property 2 of chapter 7](07-bm4-upper-order.md#71-codes-of-arrays), we take formulas with only number quantifiers that express the graphs of the following [primitive recursive](07-bm4-upper-order.md#71-codes-of-arrays) functions. For a condition $`P`$, we write $`\chi(P)`$ for the value that is 1 if $`P`$ is true and 0 if it is false.
 
 - $`n \mapsto \chi(\mathrm{Act}_h(n))`$.
 - $`n \mapsto |\mathrm{dec}(n)|`$ (the number of columns).
@@ -106,7 +106,7 @@ We call the first condition of $`\mathrm{cand}`$ the **forward guard**. We call 
 
 **Property 2.** $`\varphi_h`$ is an [arithmetical formula](02-z2.md#21-language).
 
-**Proof.** Each part has only number quantifiers (for $`\mathrm{Acc}`$, see [Property 1 of chapter 9](09-lower-certificate.md#94-tables-and-acceptance)). The free variables are only two number variables, so neither set terms nor $`\in`$ appear. $`\square`$
+**Proof.** Each part has only number quantifiers (for $`\mathrm{Acc}`$, see [Property 1 of chapter 9](09-bm4-upper-certificate.md#94-tables-and-acceptance)). The free variables are only two number variables, so neither set terms nor $`\in`$ appear. $`\square`$
 
 **Property 3.** In $`\mathbb N`$, $`\varphi_h(y, x) \iff y \sqsubset_h x`$ for all $`y, x`$.
 
@@ -114,10 +114,10 @@ We call the first condition of $`\mathrm{cand}`$ the **forward guard**. We call 
 
 - $`\mathrm{good}(x) \iff \mathrm{Act}_h(x)`$.
 - Each $`x`$ has a description. The diagram of height $`h`$ of $`\mathrm{dec}(x)`$ is a description. Since ancestors are on the left, the forward guard holds automatically. By the least number principle, there is also a description for $`\mathrm{canon}`$. Hence $`\mathrm{act}(x) \iff \mathrm{Act}_h(x)`$.
-- When $`\mathrm{raw}(y, x)`$, the height of $`\mathrm{dec}(x)`$ is at most $`h`$, so $`\mathrm{Acc}`$ holds by [Theorem 1 of chapter 9](09-lower-certificate.md#96-existence-of-certificates-in-ℕ). Hence $`\mathrm{step}(y, x) \iff \mathrm{raw}(y, x)`$.
+- When $`\mathrm{raw}(y, x)`$, the height of $`\mathrm{dec}(x)`$ is at most $`h`$, so $`\mathrm{Acc}`$ holds by [Theorem 1 of chapter 9](09-bm4-upper-certificate.md#96-existence-of-certificates-in-ℕ). Hence $`\mathrm{step}(y, x) \iff \mathrm{raw}(y, x)`$.
 - $`\mathrm{Path}`$ is the transitive closure of $`\mathrm{step}`$. When $`\mathrm{Act}_h(y)`$ and $`\mathrm{Act}_h(x)`$, the arrays along the [expansion](01-bm4.md#13-expansion) path from $`\mathrm{dec}(x)`$ to $`\mathrm{dec}(y)`$ have height at most $`h`$. If we take the values of $`\mathrm{code}`$ as their codes, each stage of the path satisfies $`\mathrm{step}`$. Hence $`\mathrm{Path}(y, x) \iff \mathrm{dec}(y) \lt \mathrm{dec}(x)`$.
 
-This is the same as [Definition 3 of chapter 7](07-lower-order.md#72-the-padded-order). $`\square`$
+This is the same as [Definition 3 of chapter 7](07-bm4-upper-order.md#72-the-padded-order). $`\square`$
 
 In $`\mathbb N`$, the forward guard and the certificate condition exclude nothing. They are included in order to prove the minimum principle in nonstandard models.
 
@@ -147,7 +147,7 @@ To take the last stage, we use only the predecessor axiom, which gives $`n = S(n
 
 **Theorem 2 (minimum principle).** Let $`M`$ be a model of Z₂. Then $`M \models \mathrm{Min}(\varphi_h)`$.
 
-**Proof.** We apply [Theorem 2 of chapter 8](08-lower-models.md#88-the-seed-and-initial-representations) to $`H = h`$. There are a well-order $`W`$ of $`M`$, a row relation $`E`$ of height $`\overline{h+1}`$ and a point $`p`$ such that every [forward](08-lower-models.md#88-the-seed-and-initial-representations) diagram of height $`\bar h`$ has a representation below $`p`$.
+**Proof.** We apply [Theorem 2 of chapter 8](08-bm4-upper-models.md#88-the-seed-and-initial-representations) to $`H = h`$. There are a well-order $`W`$ of $`M`$, a row relation $`E`$ of height $`\overline{h+1}`$ and a point $`p`$ such that every [forward](08-bm4-upper-models.md#88-the-seed-and-initial-representations) diagram of height $`\bar h`$ has a representation below $`p`$.
 
 We define the ranking as follows. $`\mathrm{rk}(x, \alpha)`$ means that there are $`d`$ and $`g`$ with $`\mathrm{canon}(x, d)`$ and $`\mathrm{Rep}(d; g, \alpha)`$. This is a set of $`M`$.
 
@@ -167,5 +167,5 @@ This proof does not use the meaning of $`\mathrm{good}`$ or $`\mathrm{raw}`$ at 
 
 | Used in | Terms used |
 |---|---|
-| [11 Lower bound 5](11-lower-assembly.md) | $`\varphi_h`$, Property 2, Property 3, Theorem 2 |
+| [11 BM4 upper bound 5](11-bm4-upper-assembly.md) | $`\varphi_h`$, Property 2, Property 3, Theorem 2 |
 | README "Shape of the proof" | Theorem 1, Theorem 2 |

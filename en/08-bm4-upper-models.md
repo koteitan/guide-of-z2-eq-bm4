@@ -1,6 +1,6 @@
-[←← Root](../README.md) | [← Previous](07-lower-order.md) | [English](08-lower-models.md) | [Japanese](../ja/08-lower-models.md) | [Next →](09-lower-certificate.md)
+[←← Root](../README.md) | [← Previous](07-bm4-upper-order.md) | [English](08-bm4-upper-models.md) | [Japanese](../ja/08-bm4-upper-models.md) | [Next →](09-bm4-upper-certificate.md)
 
-# 8. Lower bound 2: reflection inside models of Z₂
+# 8. BM4 upper bound 2: reflection inside models of Z₂
 
 Prerequisites
 
@@ -192,5 +192,5 @@ One clique represents all forward diagrams of the same width.
 
 | Used in | Terms used |
 |---|---|
-| [10 Lower bound 4](10-lower-soundness.md) | least number principle, charts, well-orders of $`M`$, row relations, Lemma 1, Lemma 2, Property 3, Definition 8, Theorem 2 |
+| [10 BM4 upper bound 4](10-bm4-upper-soundness.md) | least number principle, charts, well-orders of $`M`$, row relations, Lemma 1, Lemma 2, Property 3, Definition 8, Theorem 2 |
 | README "Shape of the proof" | Theorem 1, Lemma 7 |

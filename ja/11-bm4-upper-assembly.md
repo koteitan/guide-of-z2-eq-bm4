@@ -1,6 +1,6 @@
-[←← Root](../README-ja.md) | [← Previous](10-lower-soundness.md) | [English](../en/11-lower-assembly.md) | [Japanese](11-lower-assembly.md)
+[←← Root](../README-ja.md) | [← Previous](10-bm4-upper-soundness.md) | [English](../en/11-bm4-upper-assembly.md) | [Japanese](11-bm4-upper-assembly.md)
 
-# 11. 下界 5：完全性と組み立て
+# 11. BM4 の上界 5：完全性と組み立て
 
 前提
 
@@ -9,10 +9,10 @@
 | [2 Z₂](02-z2.md) | 論理公理、導出、構造、モデル、健全性（定理 1）、完全性（定理 2）、提示、$`\Vert \mathrm{Z}_2\Vert`$ |
 | [3 BM4 の整列性](03-bm4-wo.md) | 定理 2 |
 | [4 主定理と証明の形](04-main.md) | 定理 3、系 1、系 3 |
-| [7 下界 1](07-lower-order.md) | $`\sqsubset_h`$、性質 3、性質 4、補題 1 |
-| [10 下界 4](10-lower-soundness.md) | $`\varphi_h`$、性質 2、性質 3、定理 2 |
+| [7 BM4 の上界 1](07-bm4-upper-order.md) | $`\sqsubset_h`$、性質 3、性質 4、補題 1 |
+| [10 BM4 の上界 4](10-bm4-upper-soundness.md) | $`\varphi_h`$、性質 2、性質 3、定理 2 |
 
-この章は、[第 2 章の完全性定理](02-z2.md#24-モデル)の証明の方法を述べる。そのあと、[第 7 章](07-lower-order.md)から[第 10 章](10-lower-soundness.md)の結果を組み立てて、[第 4 章の定理 3](04-main.md#44-下界の形)（下界）を示す。
+この章は、[第 2 章の完全性定理](02-z2.md#24-モデル)の証明の方法を述べる。そのあと、[第 7 章](07-bm4-upper-order.md)から[第 10 章](10-bm4-upper-soundness.md)の結果を組み立てて、[第 4 章の定理 3](04-main.md#44-bm4-の上界の形)（BM4 の上界）を示す。
 
 ## 11.1 完全性定理
 
@@ -36,28 +36,28 @@
 
 この証明は、導出の存在を示すだけで、導出を具体的には作らない。
 
-## 11.2 下界の組み立て
+## 11.2 BM4 の上界の組み立て
 
 **定理 2（高さ h の提示）.** 各 $`h \in \mathbb N`$ について、$`\varphi_h`$ は提示であり、$`\prec_{\varphi_h} = \sqsubset_h`$ である。
 
 **証明.** [第 2 章の定義 9](02-z2.md#25-最小原理と提示) の条件を確かめる。
 
-- $`\varphi_h`$ は算術的である（[第 10 章の性質 2](10-lower-soundness.md#104-提示-φ_h)）。
-- $`\mathbb N_2`$ で $`\varphi_h(y, x) \iff y \sqsubset_h x`$ である（[第 10 章の性質 3](10-lower-soundness.md#104-提示-φ_h)）。よって $`\prec_{\varphi_h} = \sqsubset_h`$ である。
-- 条件 1 から 3：$`\sqsubset_h`$ は計算可能な狭義の全順序である（[第 7 章の性質 3](07-lower-order.md#72-詰め物つきの順序)、性質 4）。
-- 条件 4：$`\mathrm{Min}(\varphi_h)`$ は Z₂ のすべてのモデルで真である（[第 10 章の定理 2](10-lower-soundness.md#105-最小元の原理)）。定理 1 から $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ である。$`\square`$
+- $`\varphi_h`$ は算術的である（[第 10 章の性質 2](10-bm4-upper-soundness.md#104-提示-φ_h)）。
+- $`\mathbb N_2`$ で $`\varphi_h(y, x) \iff y \sqsubset_h x`$ である（[第 10 章の性質 3](10-bm4-upper-soundness.md#104-提示-φ_h)）。よって $`\prec_{\varphi_h} = \sqsubset_h`$ である。
+- 条件 1 から 3：$`\sqsubset_h`$ は計算可能な狭義の全順序である（[第 7 章の性質 3](07-bm4-upper-order.md#72-詰め物つきの順序)、性質 4）。
+- 条件 4：$`\mathrm{Min}(\varphi_h)`$ は Z₂ のすべてのモデルで真である（[第 10 章の定理 2](10-bm4-upper-soundness.md#105-最小元の原理)）。定理 1 から $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ である。$`\square`$
 
-**系 1（[第 4 章の定理 3](04-main.md#44-下界の形)）.** 各 $`h`$ について、写像 $`\mathrm{code} : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ は、$`A \lt B \implies \mathrm{code}(A) \prec_{\varphi_h} \mathrm{code}(B)`$ を満たす。
+**系 1（[第 4 章の定理 3](04-main.md#44-bm4-の上界の形)）.** 各 $`h`$ について、写像 $`\mathrm{code} : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ は、$`A \lt B \implies \mathrm{code}(A) \prec_{\varphi_h} \mathrm{code}(B)`$ を満たす。
 
-**証明.** [第 7 章の補題 1](07-lower-order.md#72-詰め物つきの順序) と定理 2 である。$`\square`$
+**証明.** [第 7 章の補題 1](07-bm4-upper-order.md#72-詰め物つきの順序) と定理 2 である。$`\square`$
 
-[第 4 章の系 3](04-main.md#44-下界の形) から、$`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$ である。
+[第 4 章の系 3](04-main.md#44-bm4-の上界の形) から、$`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$ である。
 
 ## 11.3 注意
 
-- 導出 $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ は、メタ理論の各 $`h`$ について 1 つずつ得られる。すべての $`h`$ に一様な 1 つの導出は作らない。[第 8 章の種の構成](08-lower-models.md#88-種と最初の表現)（[8.6 節の形式的な上端](08-lower-models.md#86-形式的な上端)）は、外から固定した高さについてだけ働く。
-- 下界の証明は、BM4 の整列性（[第 3 章の定理 2](03-bm4-wo.md#36-順序数のラベル)）を、[第 7 章の性質 3](07-lower-order.md#72-詰め物つきの順序) と性質 4（三分律と計算可能性）で使う。
-- [第 10 章の定理 2](10-lower-soundness.md#105-最小元の原理) は、Z₂ のすべてのモデルで成り立つ。[標準モデル](02-z2.md#24-モデル) $`\mathbb N_2`$ だけで成り立つことを示しても、$`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ は得られない。そのため、[第 8 章](08-lower-models.md)から[第 10 章](10-lower-soundness.md)の議論は、標準でない数と、すべての部分集合を含むとは限らない集合の領域を持つモデルで行った。
+- 導出 $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ は、メタ理論の各 $`h`$ について 1 つずつ得られる。すべての $`h`$ に一様な 1 つの導出は作らない。[第 8 章の種の構成](08-bm4-upper-models.md#88-種と最初の表現)（[8.6 節の形式的な上端](08-bm4-upper-models.md#86-形式的な上端)）は、外から固定した高さについてだけ働く。
+- BM4 の上界の証明は、BM4 の整列性（[第 3 章の定理 2](03-bm4-wo.md#36-順序数のラベル)）を、[第 7 章の性質 3](07-bm4-upper-order.md#72-詰め物つきの順序) と性質 4（三分律と計算可能性）で使う。
+- [第 10 章の定理 2](10-bm4-upper-soundness.md#105-最小元の原理) は、Z₂ のすべてのモデルで成り立つ。[標準モデル](02-z2.md#24-モデル) $`\mathbb N_2`$ だけで成り立つことを示しても、$`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$ は得られない。そのため、[第 8 章](08-bm4-upper-models.md)から[第 10 章](10-bm4-upper-soundness.md)の議論は、標準でない数と、すべての部分集合を含むとは限らない集合の領域を持つモデルで行った。
 
 ## 11.4 主定理の証明のまとめ
 
@@ -78,5 +78,5 @@
 | 使う章 | 使う言葉 |
 |---|---|
 | [2 Z₂](02-z2.md) | 定理 1（[第 2 章の定理 2](02-z2.md#24-モデル) の証明） |
-| [4 主定理と証明の形](04-main.md) | 系 1（[第 4 章の定理 3](04-main.md#44-下界の形)） |
+| [4 主定理と証明の形](04-main.md) | 系 1（[第 4 章の定理 3](04-main.md#44-bm4-の上界の形)） |
 | README「証明の形」 | 定理 1、定理 2、11.4 節 |

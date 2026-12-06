@@ -1,6 +1,6 @@
-[←← Root](../README-ja.md) | [← Previous](04-main.md) | [English](../en/05-upper-calculus.md) | [Japanese](05-upper-calculus.md) | [Next →](06-upper-machine.md)
+[←← Root](../README-ja.md) | [← Previous](04-main.md) | [English](../en/05-bm4-lower-calculus.md) | [Japanese](05-bm4-lower-calculus.md) | [Next →](06-bm4-lower-machine.md)
 
-# 5. 上界 1：導出をプログラムに変える
+# 5. BM4 の下界 1：導出をプログラムに変える
 
 前提
 
@@ -10,7 +10,7 @@
 | [3 BM4 の整列性](03-bm4-wo.md) | BM4 の順序 |
 | [4 主定理と証明の形](04-main.md) | 定理 2 |
 
-第 5 章と第 6 章は、[第 4 章の定理 2](04-main.md#43-上界の形)（上界）を示す。[提示](02-z2.md#25-最小原理と提示) $`\varphi`$ と、その[最小原理](02-z2.md#25-最小原理と提示)の[導出](02-z2.md#23-証明体系) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ を固定する。方針は次のとおりである。
+第 5 章と第 6 章は、[第 4 章の定理 2](04-main.md#43-bm4-の下界の形)（BM4 の下界）を示す。[提示](02-z2.md#25-最小原理と提示) $`\varphi`$ と、その[最小原理](02-z2.md#25-最小原理と提示)の[導出](02-z2.md#23-証明体系) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ を固定する。方針は次のとおりである。
 
 1. $`D`$ を、型の付いたプログラムに変える（この章）。
 2. そのプログラムを、$`\mathrm{Min}(\varphi)`$ を反駁しようとする相手（挑戦者）とつなぐ（この章の 5.5 節）。
@@ -323,5 +323,5 @@ $`c_D`$ からの 1 歩の列では、性質 3 の 3 の 2 つ目の場合は起
 
 | 使う章 | 使う言葉 |
 |---|---|
-| [6 上界 2](06-upper-machine.md) | 型、行、性質 2、プログラム、値、命令、段数、札、印、神託、挑戦者、$`V`$、$`c_D`$ |
+| [6 BM4 の下界 2](06-bm4-lower-machine.md) | 型、行、性質 2、プログラム、値、命令、段数、札、印、神託、挑戦者、$`V`$、$`c_D`$ |
 | README「証明の形」 | 継続渡しの形、定理 1、定義 9 |

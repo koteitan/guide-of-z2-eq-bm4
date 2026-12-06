@@ -1,6 +1,6 @@
-[←← Root](../README-ja.md) | [← Previous](06-upper-machine.md) | [English](../en/07-lower-order.md) | [Japanese](07-lower-order.md) | [Next →](08-lower-models.md)
+[←← Root](../README-ja.md) | [← Previous](06-bm4-lower-machine.md) | [English](../en/07-bm4-upper-order.md) | [Japanese](07-bm4-upper-order.md) | [Next →](08-bm4-upper-models.md)
 
-# 7. 下界 1：配列の番号付けと詰め物つきの順序
+# 7. BM4 の上界 1：配列の番号付けと詰め物つきの順序
 
 前提
 
@@ -11,7 +11,7 @@
 | [3 BM4 の整列性](03-bm4-wo.md) | BM4 の順序 |
 | [4 主定理と証明の形](04-main.md) | 定理 3、性質 1、性質 2 |
 
-この章から第 11 章までは、[第 4 章の定理 3](04-main.md#44-下界の形)（下界）を示す。高さ $`h`$ を 1 つ固定する。この章は、$`\mathbb N`$ 上の順序 $`\sqsubset_h`$ を定義する。$`\sqsubset_h`$ は、BM4 の配列の番号を [BM4 の順序](03-bm4-wo.md#37-bm4-の順序と順序数)で並べ、ほかの数を前に詰めたものである。第 10 章で、$`\sqsubset_h`$ を定義する[算術的な論理式](02-z2.md#21-言語) $`\varphi_h`$ を作る。
+この章から第 11 章までは、[第 4 章の定理 3](04-main.md#44-bm4-の上界の形)（BM4 の上界）を示す。高さ $`h`$ を 1 つ固定する。この章は、$`\mathbb N`$ 上の順序 $`\sqsubset_h`$ を定義する。$`\sqsubset_h`$ は、BM4 の配列の番号を [BM4 の順序](03-bm4-wo.md#37-bm4-の順序と順序数)で並べ、ほかの数を前に詰めたものである。第 10 章で、$`\sqsubset_h`$ を定義する[算術的な論理式](02-z2.md#21-言語) $`\varphi_h`$ を作る。
 
 ## 7.1 配列の番号
 
@@ -63,7 +63,7 @@ $`\gamma_F`$ が $`\mathbb N`$ でない Z₂ の[モデル](02-z2.md#24-モデ�
 
 **証明.** $`\mathrm{ht}(E_h) = h`$ で、高さは展開で増えない（[第 4 章の性質 2](04-main.md#42-bm4-についての準備)）。よって $`\mathrm{ht}(A), \mathrm{ht}(B) \le h`$ であり、$`\mathrm{code}(A)`$ と $`\mathrm{code}(B)`$ は活きている。定義 3 の 3 の場合が使える。$`\square`$
 
-補題 1 の写像 $`\mathrm{code}`$ が、[第 4 章の定理 3](04-main.md#44-下界の形) の $`g`$ になる。残りは、$`\sqsubset_h`$ を定義する[提示](02-z2.md#25-最小原理と提示) $`\varphi_h`$ を作ることである。すなわち、次の 2 つを満たす算術的な論理式 $`\varphi_h`$ を作る。
+補題 1 の写像 $`\mathrm{code}`$ が、[第 4 章の定理 3](04-main.md#44-bm4-の上界の形) の $`g`$ になる。残りは、$`\sqsubset_h`$ を定義する[提示](02-z2.md#25-最小原理と提示) $`\varphi_h`$ を作ることである。すなわち、次の 2 つを満たす算術的な論理式 $`\varphi_h`$ を作る。
 
 - $`\mathbb N`$ で $`\varphi_h(y, x) \iff y \sqsubset_h x`$。
 - $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$。
@@ -74,6 +74,6 @@ $`\gamma_F`$ が $`\mathbb N`$ でない Z₂ の[モデル](02-z2.md#24-モデ�
 
 | 使う章 | 使う言葉 |
 |---|---|
-| [10 下界 4](10-lower-soundness.md) | $`\mathrm{dec}`$、$`\mathrm{Act}_h`$、$`\sqsubset_h`$、性質 2 |
-| [11 下界 5](11-lower-assembly.md) | 性質 3、性質 4、補題 1 |
+| [10 BM4 の上界 4](10-bm4-upper-soundness.md) | $`\mathrm{dec}`$、$`\mathrm{Act}_h`$、$`\sqsubset_h`$、性質 2 |
+| [11 BM4 の上界 5](11-bm4-upper-assembly.md) | 性質 3、性質 4、補題 1 |
 | README「証明の形」 | $`\sqsubset_h`$ |

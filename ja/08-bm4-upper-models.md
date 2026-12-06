@@ -1,6 +1,6 @@
-[←← Root](../README-ja.md) | [← Previous](07-lower-order.md) | [English](../en/08-lower-models.md) | [Japanese](08-lower-models.md) | [Next →](09-lower-certificate.md)
+[←← Root](../README-ja.md) | [← Previous](07-bm4-upper-order.md) | [English](../en/08-bm4-upper-models.md) | [Japanese](08-bm4-upper-models.md) | [Next →](09-bm4-upper-certificate.md)
 
-# 8. 下界 2：Z₂ のモデルの中の反映
+# 8. BM4 の上界 2：Z₂ のモデルの中の反映
 
 前提
 
@@ -192,5 +192,5 @@ $`\mathrm{Rep}`$ は[第 3 章](03-bm4-wo.md#34-ラベルの枠と展開定理)�
 
 | 使う章 | 使う言葉 |
 |---|---|
-| [10 下界 4](10-lower-soundness.md) | 最小数原理、図表、$`M`$ の整列順序、行の関係、補題 1、補題 2、性質 3、定義 8、定理 2 |
+| [10 BM4 の上界 4](10-bm4-upper-soundness.md) | 最小数原理、図表、$`M`$ の整列順序、行の関係、補題 1、補題 2、性質 3、定義 8、定理 2 |
 | README「証明の形」 | 定理 1、補題 7 |

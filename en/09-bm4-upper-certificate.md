@@ -1,6 +1,6 @@
-[←← Root](../README.md) | [← Previous](08-lower-models.md) | [English](09-lower-certificate.md) | [Japanese](../ja/09-lower-certificate.md) | [Next →](10-lower-soundness.md)
+[←← Root](../README.md) | [← Previous](08-bm4-upper-models.md) | [English](09-bm4-upper-certificate.md) | [Japanese](../ja/09-bm4-upper-certificate.md) | [Next →](10-bm4-upper-soundness.md)
 
-# 9. Lower bound 3: certificates and the checker
+# 9. BM4 upper bound 3: certificates and the checker
 
 Prerequisites
 
@@ -9,7 +9,7 @@ Prerequisites
 | [1 BM4](01-bm4.md) | ancestor $`\prec_k`$, expansion, height |
 | [2 Z₂](02-z2.md) | arithmetical formula |
 | [3 Well-ordering of BM4](03-bm4-wo.md) | label frame, stable representation, finite reflection principle, finite row support, expansion theorem (Theorem 1), Example 2 |
-| [8 Lower bound 2](08-lower-models.md) | pair $`\langle i, x \rangle`$, $`\beta`$ function, diagram $`(w, e)`$, $`\mathrm{Mark}`$ |
+| [8 BM4 upper bound 2](08-bm4-upper-models.md) | pair $`\langle i, x \rangle`$, $`\beta`$ function, diagram $`(w, e)`$, $`\mathrm{Mark}`$ |
 
 Chapter 10 shows that one step of [expansion](01-bm4.md#13-expansion) decreases the upper bound inside each [model](02-z2.md#24-models) of Z₂. For this, we record the inferences made by the proof of the [expansion theorem of chapter 3](03-bm4-wo.md#34-label-frames-and-the-expansion-theorem) as a finite table written in numbers. We call this table a **certificate**. Whether a certificate is correct can be checked by an [arithmetical formula](02-z2.md#21-language). This chapter states the form of certificates and the existence of certificates in $`\mathbb N`$. Their meaning inside models is treated in chapter 10.
 
@@ -117,7 +117,7 @@ $`\mathrm{Acc}`$ is read as "from the labels that represent the original diagram
 
 **Proof sketch.** Labels, requests, items, words and tables are all numbers. The conditions of the rules can be written with only equality, the order of numbers $`\exists d \, (x + S d = y)`$, the $`\beta`$ function and number quantifiers. The $`\beta`$ function can be defined with $`+`$, $`\cdot`$ and number quantifiers. $`\square`$
 
-No well-order, no [row relation](08-lower-models.md#83-transfinite-recursion-inside-a-model-and-row-relations) and no value of a label appears in $`\mathrm{Acc}`$. Choosing the points of the image of a copy needs set quantifiers. A certificate only writes an image with the name $`\mathrm{img}(r, j)`$. It does not choose points. The points are chosen later, inside a model (chapter 10).
+No well-order, no [row relation](08-bm4-upper-models.md#83-transfinite-recursion-inside-a-model-and-row-relations) and no value of a label appears in $`\mathrm{Acc}`$. Choosing the points of the image of a copy needs set quantifiers. A certificate only writes an image with the name $`\mathrm{img}(r, j)`$. It does not choose points. The points are chosen later, inside a model (chapter 10).
 
 ## 9.5 Examples
 
@@ -184,5 +184,5 @@ The proof does not use whether $`\lt`$ of this frame is well-founded. This is be
 
 | Used in | Terms used |
 |---|---|
-| [10 Lower bound 4](10-lower-soundness.md) | label, request, item, rule, table, $`\mathrm{Acc}`$, Property 1, Theorem 1 |
+| [10 BM4 upper bound 4](10-bm4-upper-soundness.md) | label, request, item, rule, table, $`\mathrm{Acc}`$, Property 1, Theorem 1 |
 | README "Shape of the proof" | certificate, $`\mathrm{Acc}`$ |

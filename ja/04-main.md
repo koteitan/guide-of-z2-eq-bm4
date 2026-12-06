@@ -1,4 +1,4 @@
-[←← Root](../README-ja.md) | [← Previous](03-bm4-wo.md) | [English](../en/04-main.md) | [Japanese](04-main.md) | [Next →](05-upper-calculus.md)
+[←← Root](../README-ja.md) | [← Previous](03-bm4-wo.md) | [English](../en/04-main.md) | [Japanese](04-main.md) | [Next →](05-bm4-lower-calculus.md)
 
 # 4. 主定理と証明の形
 
@@ -22,10 +22,10 @@
 
 証明は、次の 2 つの不等式からなる。
 
-- **上界** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$：Z₂ の証明から BM4 の配列への埋め込みを作る（第 5 章、第 6 章）。
-- **下界** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$：高さ $`h`$ ごとに、[種](01-bm4.md#14-種生成された配列bm4-の関係) $`E_h`$ より下の BM4 を含む[提示](02-z2.md#25-最小原理と提示)を作る（第 7 章から第 11 章）。
+- **BM4 の下界** $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$：Z₂ の証明から BM4 の配列への埋め込みを作る（第 5 章、第 6 章）。
+- **BM4 の上界** $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$：高さ $`h`$ ごとに、[種](01-bm4.md#14-種生成された配列bm4-の関係) $`E_h`$ より下の BM4 を含む[提示](02-z2.md#25-最小原理と提示)を作る（第 7 章から第 11 章）。
 
-「上界」と「下界」は、$`\|\mathrm{Z}_2\|`$ についての上界と下界の意味である。上界は $`\|\mathrm{Z}_2\|`$ が $`\|\mathrm{BM4}\|`$ を超えないことを、下界は $`\|\mathrm{Z}_2\|`$ が $`\|\mathrm{BM4}\|`$ 以上であることを示す。
+「BM4 の下界」は不等式 $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ を指す。この不等式は $`\|\mathrm{BM4}\|`$ を下から押さえる。「BM4 の上界」は不等式 $`\|\mathrm{BM4}\| \le \|\mathrm{Z}_2\|`$ を指す。この不等式は $`\|\mathrm{BM4}\|`$ を上から押さえる。
 
 証明全体はメタ理論（集合論）の中で行う。第 3 章の BM4 の整列性も、メタ理論の順序数を使って示した。
 
@@ -61,9 +61,9 @@
 
 **証明.** 性質 1 の整礎性から $`P`$ の極小元 $`A`$ がとれる。三分律から、極小元は最小元である。$`\square`$
 
-## 4.3 上界の形
+## 4.3 BM4 の下界の形
 
-**定理 2（上界）.** $`\varphi`$ を提示とし、$`D`$ を $`\mathrm{Min}(\varphi)`$ の Z₂ での[導出](02-z2.md#23-証明体系)とする。ある自然数 $`V`$ と単射 $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt E_{V+3}\}`$ があって、すべての $`x, y`$ について次が成り立つ。
+**定理 2（BM4 の下界）.** $`\varphi`$ を提示とし、$`D`$ を $`\mathrm{Min}(\varphi)`$ の Z₂ での[導出](02-z2.md#23-証明体系)とする。ある自然数 $`V`$ と単射 $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt E_{V+3}\}`$ があって、すべての $`x, y`$ について次が成り立つ。
 
 ```math
 x \prec_\varphi y \iff f(x) \lt f(y)
@@ -77,9 +77,9 @@ $`V`$ は $`D`$ と $`\varphi`$ だけから決まる。
 
 **証明.** 定理 2 の $`f`$ は、$`(\mathbb N, \prec_\varphi)`$ から $`E_{V+3}`$ より下の始切片への順序埋め込みである。よって $`\mathrm{otp}(\mathbb N, \prec_\varphi) \le \|\mathrm{BM4}\|`$ である。$`\varphi`$ について上限をとる。$`\square`$
 
-## 4.4 下界の形
+## 4.4 BM4 の上界の形
 
-**定理 3（下界）.** 各 $`h \in \mathbb N`$ について、ある提示 $`\varphi_h`$ と写像 $`g : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ があって、次が成り立つ。
+**定理 3（BM4 の上界）.** 各 $`h \in \mathbb N`$ について、ある提示 $`\varphi_h`$ と写像 $`g : \{A \in \mathcal G \mid A \lt E_h\} \to \mathbb N`$ があって、次が成り立つ。
 
 ```math
 A \lt B \implies g(A) \prec_{\varphi_h} g(B)
@@ -97,22 +97,22 @@ A \lt B \implies g(A) \prec_{\varphi_h} g(B)
 
 ```mermaid
 flowchart TB
-  WO["3 BM4 の整列性"] --> UP["上界"]
-  WO --> LOW["下界"]
+  WO["3 BM4 の整列性"] --> LB["BM4 の下界"]
+  WO --> UB["BM4 の上界"]
   C5["5 証明のコンパイル"] --> C6["6 機械と順位"]
-  C6 --> UP
+  C6 --> LB
   C7["7 符号と順序"] --> C10["10 モデル内の健全性"]
   C8["8 モデル内の反映"] --> C10
   C9["9 証明書と検査器"] --> C10
   C10 --> C11["11 完全性と組み立て"]
-  C11 --> LOW
-  UP --> MAIN["主定理"]
-  LOW --> MAIN
+  C11 --> UB
+  LB --> MAIN["主定理"]
+  UB --> MAIN
 ```
 
 2 つの方向は、次のように対になっている。
 
-| | 上界 | 下界 |
+| | BM4 の下界 | BM4 の上界 |
 |---|---|---|
 | 出発点 | 提示 $`\varphi`$ とその導出 $`D`$ | 高さ $`h`$ |
 | 作るもの | 埋め込み $`\mathbb N \to \{A \lt E_{V+3}\}`$ | 提示 $`\varphi_h`$ と写像 $`\{A \lt E_h\} \to \mathbb N`$ |
@@ -123,7 +123,7 @@ flowchart TB
 
 | 使う章 | 使う言葉 |
 |---|---|
-| [6 上界 2](06-upper-machine.md) | 定理 2、補題 2 |
-| [7 下界 1](07-lower-order.md) | 定理 3、性質 2 |
-| [11 下界 5](11-lower-assembly.md) | 定理 3、系 3 |
+| [6 BM4 の下界 2](06-bm4-lower-machine.md) | 定理 2、補題 2 |
+| [7 BM4 の上界 1](07-bm4-upper-order.md) | 定理 3、性質 2 |
+| [11 BM4 の上界 5](11-bm4-upper-assembly.md) | 定理 3、系 3 |
 | README「主定理」「証明の形」 | 定理 1、定理 2、定理 3 |

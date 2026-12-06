@@ -1,6 +1,6 @@
-[←← Root](../README.md) | [← Previous](06-upper-machine.md) | [English](07-lower-order.md) | [Japanese](../ja/07-lower-order.md) | [Next →](08-lower-models.md)
+[←← Root](../README.md) | [← Previous](06-bm4-lower-machine.md) | [English](07-bm4-upper-order.md) | [Japanese](../ja/07-bm4-upper-order.md) | [Next →](08-bm4-upper-models.md)
 
-# 7. Lower bound 1: codes of arrays and the padded order
+# 7. BM4 upper bound 1: codes of arrays and the padded order
 
 Prerequisites
 
@@ -11,7 +11,7 @@ Prerequisites
 | [3 Well-ordering of BM4](03-bm4-wo.md) | the BM4 order |
 | [4 Main theorem and the shape of the proof](04-main.md) | Theorem 3, Property 1, Property 2 |
 
-From this chapter through chapter 11, we prove [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound) (the lower bound). Fix one height $`h`$. This chapter defines an order $`\sqsubset_h`$ on $`\mathbb N`$. $`\sqsubset_h`$ arranges the codes of BM4 arrays in [the BM4 order](03-bm4-wo.md#37-the-bm4-order-and-the-ordinal-of-bm4) and puts the other numbers in front of them as padding. In chapter 10, we construct an [arithmetical formula](02-z2.md#21-language) $`\varphi_h`$ that defines $`\sqsubset_h`$.
+From this chapter through chapter 11, we prove [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-bm4-upper-bound) (the BM4 upper bound). Fix one height $`h`$. This chapter defines an order $`\sqsubset_h`$ on $`\mathbb N`$. $`\sqsubset_h`$ arranges the codes of BM4 arrays in [the BM4 order](03-bm4-wo.md#37-the-bm4-order-and-the-ordinal-of-bm4) and puts the other numbers in front of them as padding. In chapter 10, we construct an [arithmetical formula](02-z2.md#21-language) $`\varphi_h`$ that defines $`\sqsubset_h`$.
 
 ## 7.1 Codes of arrays
 
@@ -63,7 +63,7 @@ The proof that the complement is recursively enumerable uses the trichotomy of t
 
 **Proof.** We have $`\mathrm{ht}(E_h) = h`$, and the height does not increase under expansion ([Property 2 of chapter 4](04-main.md#42-preliminaries-on-bm4)). Hence $`\mathrm{ht}(A), \mathrm{ht}(B) \le h`$, and $`\mathrm{code}(A)`$ and $`\mathrm{code}(B)`$ are active. Case 3 of Definition 3 applies. $`\square`$
 
-The map $`\mathrm{code}`$ of Lemma 1 is the $`g`$ of [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-lower-bound). What remains is to construct a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi_h`$ that defines $`\sqsubset_h`$. That is, we construct an arithmetical formula $`\varphi_h`$ that satisfies the following two conditions.
+The map $`\mathrm{code}`$ of Lemma 1 is the $`g`$ of [Theorem 3 of chapter 4](04-main.md#44-shape-of-the-bm4-upper-bound). What remains is to construct a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi_h`$ that defines $`\sqsubset_h`$. That is, we construct an arithmetical formula $`\varphi_h`$ that satisfies the following two conditions.
 
 - $`\varphi_h(y, x) \iff y \sqsubset_h x`$ in $`\mathbb N`$.
 - $`\mathrm{Z}_2 \vdash \mathrm{Min}(\varphi_h)`$.
@@ -74,6 +74,6 @@ The first condition alone follows at once from Property 2. The difficult conditi
 
 | Used in | Terms used |
 |---|---|
-| [10 Lower bound 4](10-lower-soundness.md) | $`\mathrm{dec}`$, $`\mathrm{Act}_h`$, $`\sqsubset_h`$, Property 2 |
-| [11 Lower bound 5](11-lower-assembly.md) | Property 3, Property 4, Lemma 1 |
+| [10 BM4 upper bound 4](10-bm4-upper-soundness.md) | $`\mathrm{dec}`$, $`\mathrm{Act}_h`$, $`\sqsubset_h`$, Property 2 |
+| [11 BM4 upper bound 5](11-bm4-upper-assembly.md) | Property 3, Property 4, Lemma 1 |
 | README "Shape of the proof" | $`\sqsubset_h`$ |

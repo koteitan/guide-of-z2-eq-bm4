@@ -190,9 +190,9 @@ Arrays below $`E_h`$ have [height](01-bm4.md#11-arrays) at most $`h`$. This is b
 | Used in | Terms used |
 |---|---|
 | [4 Main theorem and the shape of the proof](04-main.md) | Theorem 1, Theorem 2, Lemma 3, the BM4 order, the ordinal of BM4 (Definition 8) |
-| [6 Upper bound 2](06-upper-machine.md) | Definition 1, Lemma 2, Lemma 3, Theorem 2, the BM4 order |
-| [7 Lower bound 1](07-lower-order.md) | the BM4 order |
-| [8 Lower bound 2](08-lower-models.md) | Definition 6, Definition 7, Lemma 7 (in the same form inside models) |
-| [9 Lower bound 3](09-lower-certificate.md) | Definitions 2 to 5, Theorem 1 |
-| [11 Lower bound 5](11-lower-assembly.md) | Theorem 2 |
+| [6 BM4 lower bound 2](06-bm4-lower-machine.md) | Definition 1, Lemma 2, Lemma 3, Theorem 2, the BM4 order |
+| [7 BM4 upper bound 1](07-bm4-upper-order.md) | the BM4 order |
+| [8 BM4 upper bound 2](08-bm4-upper-models.md) | Definition 6, Definition 7, Lemma 7 (in the same form inside models) |
+| [9 BM4 upper bound 3](09-bm4-upper-certificate.md) | Definitions 2 to 5, Theorem 1 |
+| [11 BM4 upper bound 5](11-bm4-upper-assembly.md) | Theorem 2 |
 | README "Main theorem", "Shape of the proof" | Theorem 1, Theorem 2, the ordinal of BM4 |

@@ -1,6 +1,6 @@
-[←← Root](../README.md) | [← Previous](04-main.md) | [English](05-upper-calculus.md) | [Japanese](../ja/05-upper-calculus.md) | [Next →](06-upper-machine.md)
+[←← Root](../README.md) | [← Previous](04-main.md) | [English](05-bm4-lower-calculus.md) | [Japanese](../ja/05-bm4-lower-calculus.md) | [Next →](06-bm4-lower-machine.md)
 
-# 5. Upper bound 1: turning derivations into programs
+# 5. BM4 lower bound 1: turning derivations into programs
 
 Prerequisites
 
@@ -10,7 +10,7 @@ Prerequisites
 | [3 Well-ordering of BM4](03-bm4-wo.md) | the BM4 order |
 | [4 Main theorem and the shape of the proof](04-main.md) | Theorem 2 |
 
-Chapters 5 and 6 prove [Theorem 2 of chapter 4](04-main.md#43-shape-of-the-upper-bound) (the upper bound). Fix a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi`$ and a [derivation](02-z2.md#23-proof-system) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ of its [minimum principle](02-z2.md#25-the-minimum-principle-and-presentations). The plan is as follows.
+Chapters 5 and 6 prove [Theorem 2 of chapter 4](04-main.md#43-shape-of-the-bm4-lower-bound) (the BM4 lower bound). Fix a [presentation](02-z2.md#25-the-minimum-principle-and-presentations) $`\varphi`$ and a [derivation](02-z2.md#23-proof-system) $`D : \mathrm{Z}_2 \vdash \mathrm{Min}(\varphi)`$ of its [minimum principle](02-z2.md#25-the-minimum-principle-and-presentations). The plan is as follows.
 
 1. Turn $`D`$ into a typed program (this chapter).
 2. Connect that program with an opponent that tries to refute $`\mathrm{Min}(\varphi)`$ (the challenger) (section 5.5 of this chapter).
@@ -323,5 +323,5 @@ To keep answering the challenger's $`\mathtt{next}`$ is to keep claiming that $`
 
 | Used in | Terms used |
 |---|---|
-| [6 Upper bound 2](06-upper-machine.md) | type, row, Property 2, program, value, command, depth, token, mark, oracle, challenger, $`V`$, $`c_D`$ |
+| [6 BM4 lower bound 2](06-bm4-lower-machine.md) | type, row, Property 2, program, value, command, depth, token, mark, oracle, challenger, $`V`$, $`c_D`$ |
 | README "Shape of the proof" | continuation-passing style, Theorem 1, Definition 9 |
