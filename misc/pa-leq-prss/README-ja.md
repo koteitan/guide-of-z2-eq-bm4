@@ -1,6 +1,6 @@
 [English](README.md) | [Japanese](README-ja.md) | [本編](../../README-ja.md)
 
-# PA と PrSS で見る「BM4 の下界」の証明の方法
+# ‖PA‖ ≤ ‖PrSS‖ の証明
 
 この資料は、[本編](../../README-ja.md)の「BM4 の下界」$`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ の証明の方法を、小さい組で述べる。Z₂ の代わりにペアノ算術 PA を、BM4 の代わりに原始数列システム PrSS を使う。
 

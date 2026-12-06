@@ -1,6 +1,6 @@
 [English](README.md) | [Japanese](README-ja.md) | [Main guide](../../README.md)
 
-# The method of the proof of the "BM4 lower bound", shown on PA and PrSS
+# Proof of ‖PA‖ ≤ ‖PrSS‖
 
 This document describes the method of the proof of the "BM4 lower bound" $`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ of the [main guide](../../README.md) on a smaller pair. It uses Peano arithmetic PA instead of Z₂. It uses the primitive sequence system PrSS instead of BM4.
 
