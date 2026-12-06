@@ -1,0 +1,11 @@
+name = "pa_leq_prss"
+version = "0.1.0"
+defaultTargets = ["PaLeqPrss"]
+
+[[lean_lib]]
+name = "PaLeqPrss"
+
+[[require]]
+name = "z2_eq_bm4"
+git = "https://github.com/apgoucher/z2_eq_bm4"
+rev = "9bd7bb00bf9f6f191be45704c38b9f019278765c"
