@@ -14,7 +14,7 @@ This chapter states the main theorem of this document. It compares the shape of 
 
 ## 3.1 The main theorem
 
-**Theorem 1 (PrSS lower bound).** Under Assumption 1 of chapter 5, the following holds.
+**Theorem 1 (PrSS lower bound).** Suppose that, for every presentation $`\varphi`$ and every derivation $`D`$ of $`\mathrm{Min}(\varphi)`$ from PA, the program $`c_D`$ of [chapter 4](04-calculus.md#44-the-challenger) satisfies Assumption 1 of chapter 5. The number $`h`$ of Assumption 1 may depend on $`\varphi`$ and $`D`$. Then the following holds.
 
 ```math
 \|\mathrm{PA}\| \le \|\mathrm{PrSS}\|
@@ -35,7 +35,7 @@ The whole proof is carried out in the metatheory (set theory).
 
 ## 3.3 Shape of the PrSS lower bound
 
-**Theorem 2.** Let $`\varphi`$ be a presentation, and let $`D`$ be a derivation of $`\mathrm{Min}(\varphi)`$ from PA. Under Assumption 1 of chapter 5, there are a natural number $`h`$ and an injection $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt T_h\}`$ such that the following holds for all $`x, y`$.
+**Theorem 2.** Let $`\varphi`$ be a presentation, and let $`D`$ be a derivation of $`\mathrm{Min}(\varphi)`$ from PA. Suppose that $`c_D`$ satisfies Assumption 1 of chapter 5. Then there are a natural number $`h`$ and an injection $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt T_h\}`$ such that the following holds for all $`x, y`$.
 
 ```math
 x \prec_\varphi y \iff f(x) \lt f(y)
@@ -43,9 +43,9 @@ x \prec_\varphi y \iff f(x) \lt f(y)
 
 The proof is given in chapters 4 and 5.
 
-**Corollary 1.** Under Assumption 1 of chapter 5, $`\|\mathrm{PA}\| \le \|\mathrm{PrSS}\|`$.
+**Corollary 1.** Under the hypothesis of Theorem 1, $`\|\mathrm{PA}\| \le \|\mathrm{PrSS}\|`$.
 
-**Proof.** The $`f`$ of Theorem 2 is an order embedding from $`(\mathbb N, \prec_\varphi)`$ into the initial segment below $`T_h`$. If there is an order embedding from a well-order into a well-order, then the order type of the first is at most the order type of the second. Hence $`\mathrm{otp}(\mathbb N, \prec_\varphi) \le \|\mathrm{PrSS}\|`$. We take the supremum over $`\varphi`$. $`\square`$
+**Proof.** Let $`\varphi`$ be a presentation. By condition 4 of a presentation, there is a derivation $`D`$ of $`\mathrm{Min}(\varphi)`$ from PA. By the hypothesis, $`c_D`$ satisfies Assumption 1. The $`f`$ of Theorem 2 is an order embedding from $`(\mathbb N, \prec_\varphi)`$ into the initial segment below $`T_h`$. If there is an order embedding from a well-order into a well-order, then the order type of the first is at most the order type of the second. Hence $`\mathrm{otp}(\mathbb N, \prec_\varphi) \le \|\mathrm{PrSS}\|`$. We take the supremum over $`\varphi`$. $`\square`$
 
 ## 3.4 Shape of the proof
 

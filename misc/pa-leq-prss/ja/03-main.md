@@ -14,7 +14,7 @@
 
 ## 3.1 主定理
 
-**定理 1（PrSS の下界）.** 第 5 章の仮定 1 のもとで、次が成り立つ。
+**定理 1（PrSS の下界）.** すべての提示 $`\varphi`$ と、$`\mathrm{Min}(\varphi)`$ の PA からのすべての導出 $`D`$ について、[第 4 章](04-calculus.md#44-挑戦者)のプログラム $`c_D`$ が第 5 章の仮定 1 を満たすとする。仮定 1 の数 $`h`$ は、$`\varphi`$ と $`D`$ ごとに違ってよい。このとき、次が成り立つ。
 
 ```math
 \|\mathrm{PA}\| \le \|\mathrm{PrSS}\|
@@ -35,7 +35,7 @@
 
 ## 3.3 PrSS の下界の形
 
-**定理 2.** $`\varphi`$ を提示とし、$`D`$ を $`\mathrm{Min}(\varphi)`$ の PA からの導出とする。第 5 章の仮定 1 のもとで、ある自然数 $`h`$ と単射 $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt T_h\}`$ があって、すべての $`x, y`$ について次が成り立つ。
+**定理 2.** $`\varphi`$ を提示とし、$`D`$ を $`\mathrm{Min}(\varphi)`$ の PA からの導出とする。$`c_D`$ が第 5 章の仮定 1 を満たすとする。このとき、ある自然数 $`h`$ と単射 $`f : \mathbb N \to \{A \in \mathcal G \mid A \lt T_h\}`$ があって、すべての $`x, y`$ について次が成り立つ。
 
 ```math
 x \prec_\varphi y \iff f(x) \lt f(y)
@@ -43,9 +43,9 @@ x \prec_\varphi y \iff f(x) \lt f(y)
 
 証明は第 4 章と第 5 章で述べる。
 
-**系 1.** 第 5 章の仮定 1 のもとで、$`\|\mathrm{PA}\| \le \|\mathrm{PrSS}\|`$ である。
+**系 1.** 定理 1 の仮定のもとで、$`\|\mathrm{PA}\| \le \|\mathrm{PrSS}\|`$ である。
 
-**証明.** 定理 2 の $`f`$ は、$`(\mathbb N, \prec_\varphi)`$ から $`T_h`$ より下の始切片への順序埋め込みである。整列順序から整列順序への順序埋め込みがあれば、前の順序型は後の順序型以下である。よって $`\mathrm{otp}(\mathbb N, \prec_\varphi) \le \|\mathrm{PrSS}\|`$ である。$`\varphi`$ について上限をとる。$`\square`$
+**証明.** $`\varphi`$ を提示とする。提示の条件 4 から、$`\mathrm{Min}(\varphi)`$ の PA からの導出 $`D`$ がある。仮定から、$`c_D`$ は仮定 1 を満たす。定理 2 の $`f`$ は、$`(\mathbb N, \prec_\varphi)`$ から $`T_h`$ より下の始切片への順序埋め込みである。整列順序から整列順序への順序埋め込みがあれば、前の順序型は後の順序型以下である。よって $`\mathrm{otp}(\mathbb N, \prec_\varphi) \le \|\mathrm{PrSS}\|`$ である。$`\varphi`$ について上限をとる。$`\square`$
 
 ## 3.4 証明の形
 

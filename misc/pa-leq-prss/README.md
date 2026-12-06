@@ -21,7 +21,7 @@ Each chapter is available in English ([en/](en/)) and in Japanese ([ja/](ja/)).
 - What it shows:
   - That the PrSS order is a well-order. We identify PrSS with the one-row arrays of BM4, and we derive this from chapter 3 of the main guide (chapter 1).
   - Turning derivations in PA into programs and connecting them with the challenger. This is chapter 5 of the main guide with the parts about sets removed. Proof sketches are given (chapter 4).
-  - That the main theorem holds under Assumption 1, which assigns sequences of PrSS to executions (chapters 3 and 5).
+  - That the main theorem holds if Assumption 1 holds for every presentation and every derivation of its minimum-principle sentence. Assumption 1 assigns sequences of PrSS to the executions of the program made from the derivation (chapters 3 and 5).
   - That Assumption 1 is equivalent to "the height of the tree of executions is smaller than the order type below a seed of PrSS" (Property 1 of chapter 5).
 - What it does not show: Assumption 1. Chapter 6 of the main guide shows a claim of the same form with arrays of BM4 that have $`V+2`$ rows. That method uses one row of the array for each rank of types. PrSS has one row, so that method cannot be used (section 5.4 of chapter 5).
 - The conclusion of the main theorem itself is true. This is because $`\|\mathrm{PA}\| = \varepsilon_0`$ (Gentzen) and $`\|\mathrm{PrSS}\| = \varepsilon_0`$ are known. This document does not use these facts.
