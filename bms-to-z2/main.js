@@ -34,6 +34,8 @@
       tabDefs: '定義の形',
       tabInline: '1 本の論理式',
       where: 'ここで、各部品は次のとおりです（第 10 章の定義 3、定義 4）。',
+      minInfo:
+        'WF_A と並べて、解説の最小原理の文 Min(φ_h) を下に書きます（' + ch('ja', '02-z2.md', '第 2 章') + 'の 2.5 節）。Z₂ ⊢ Min(φ_h) は' + ch('ja', '11-bm4-upper-assembly.md', '第 11 章') + 'の定理 2 です。WF_A は解説には無く、このページが作った文です。Min(φ_h) の X を X ∩ {n | φ_h(n, a)} に替え、a を code(A) に決めたものです。',
       copy: 'コピー',
       intro:
         'BM4 の配列 A を入力すると、Z₂ の文 WF_A を作ります。WF_A は「BM4 の順序で A より下が整礎である」という文で、Z₂ で証明できます。' +
@@ -94,6 +96,8 @@
       tabDefs: 'With definitions',
       tabInline: 'One formula',
       where: 'where the parts are as follows (Definitions 3 and 4 of chapter 10).',
+      minInfo:
+        'Next to WF_A, the minimum principle sentence Min(φ_h) of the guide is written below (section 2.5 of ' + ch('en', '02-z2.md', 'chapter 2') + '). Z₂ ⊢ Min(φ_h) is Theorem 2 of ' + ch('en', '11-bm4-upper-assembly.md', 'chapter 11') + '. WF_A is not in the guide; this page made it. It replaces X in Min(φ_h) with X ∩ {n | φ_h(n, a)} and fixes a to code(A).',
       copy: 'Copy',
       intro:
         'Enter an array A of BM4. The page writes the sentence WF_A of Z₂. WF_A says that the BM4 order below A is well-founded, and Z₂ proves it. ' +
@@ -154,6 +158,8 @@
       tabDefs: '带定义的形式',
       tabInline: '单一公式',
       where: '其中各部分如下（第 10 章的定义 3、定义 4）。',
+      minInfo:
+        '与 WF_A 并列，下面写出讲解中的最小原理语句 Min(φ_h)（' + ch('en', '02-z2.md', '第 2 章') + '的 2.5 节）。Z₂ ⊢ Min(φ_h) 是' + ch('en', '11-bm4-upper-assembly.md', '第 11 章') + '的定理 2。WF_A 不在讲解中，是本页构造的语句：把 Min(φ_h) 中的 X 换成 X ∩ {n | φ_h(n, a)}，并把 a 定为 code(A)。',
       copy: '复制',
       intro:
         '输入 BM4 的阵列 A，本页写出 Z₂ 的语句 WF_A。WF_A 表示"在 BM4 的序中，A 以下是良基的"，并且 Z₂ 可以证明它。' +
@@ -215,6 +221,8 @@
       tabDefs: '附定義的形式',
       tabInline: '單一公式',
       where: '其中各部分如下（第 10 章的定義 3、定義 4）。',
+      minInfo:
+        '與 WF_A 並列，下面寫出講解中的最小原理語句 Min(φ_h)（' + ch('en', '02-z2.md', '第 2 章') + '的 2.5 節）。Z₂ ⊢ Min(φ_h) 是' + ch('en', '11-bm4-upper-assembly.md', '第 11 章') + '的定理 2。WF_A 不在講解中，是本頁構造的語句：把 Min(φ_h) 中的 X 換成 X ∩ {n | φ_h(n, a)}，並把 a 定為 code(A)。',
       copy: '複製',
       intro:
         '輸入 BM4 的陣列 A，本頁寫出 Z₂ 的語句 WF_A。WF_A 表示「在 BM4 的序中，A 以下是良基的」，並且 Z₂ 可以證明它。' +
@@ -348,6 +356,8 @@
     }
     $('output').hidden = false;
     $('sentenceDefs').textContent = 'WF_A :≡ ' + r.sentenceDefs;
+    $('minInfo').innerHTML = t.minInfo;
+    $('minDefs').textContent = r.minimum.head + ' :≡ ' + r.minimum.body;
     let defs = row('h̄', esc(r.hTerm)) + row('n̄₀', esc(r.n0Term));
     for (const d of r.definitions) defs += `<tr><td>${esc(d.head)}</td><td>:≡ ${esc(d.body)}</td></tr>`;
     $('defTable').innerHTML = defs;
@@ -363,7 +373,7 @@
     if (kind === 'inline') {
       text = r.sentenceInline;
     } else {
-      const lines = ['WF_A :≡ ' + r.sentenceDefs, '', 'h̄ :≡ ' + r.hTerm, 'n̄₀ :≡ ' + r.n0Term];
+      const lines = ['WF_A :≡ ' + r.sentenceDefs, r.minimum.head + ' :≡ ' + r.minimum.body, '', 'h̄ :≡ ' + r.hTerm, 'n̄₀ :≡ ' + r.n0Term];
       for (const d of r.definitions) lines.push(d.head + ' :≡ ' + d.body);
       text = lines.join('\n');
     }

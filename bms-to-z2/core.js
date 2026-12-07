@@ -480,7 +480,15 @@
       });
     }
 
-    return { sentence, definitions };
+    /* Min(φ_h) of section 2.5 of chapter 2; WF_A restricts it to the elements before a */
+    function minimum() {
+      return {
+        head: `Min(${ph})`,
+        body: `∀X (∃n (n ∈ X) → ∃x (x ∈ X ∧ ∀y (${call('phi', 'y', 'x')} → ¬ y ∈ X)))`,
+      };
+    }
+
+    return { sentence, definitions, minimum };
   }
 
   /* ---------- the whole conversion ---------- */
@@ -508,6 +516,7 @@
       definitions,
       sentenceDefs,
       sentenceInline,
+      minimum: refGen.minimum(),
     });
     return result;
   }

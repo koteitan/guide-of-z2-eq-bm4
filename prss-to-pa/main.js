@@ -37,6 +37,8 @@
       tabDefs: '定義の形',
       tabInline: '1 本の論理式',
       where: 'ここで、各部品は次のとおりです（本編の第 10 章の定義 3、定義 4 にあたります）。',
+      minInfo:
+        'WF_A と並べて、PA と PrSS の資料の最小原理の文 Min(φ) を下に書きます（' + pa('ja', '02-pa.md', '第 2 章') + 'の定義 6）。WF_A は資料には無く、このページが作った文です。Min(φ) の t ∈ P を t ∈ P ∧ φ(t, a) に替え、a を code(A) に決めたものです。' + 'PA ⊢ Min(φ) は成り立たないはずです。PA で Min が証明できる再帰的な順序の型はどれも ε₀ より小さく（Gentzen）、⊏ の型は ε₀ だからです。この 2 つは知られた事実で、このリポジトリでは示していません。',
       copy: 'コピー',
       intro:
         'PrSS の数列 A を入力すると、PA の文 WF_A を作ります。WF_A は「PrSS の関係で A より下が整礎である」という文です。' +
@@ -94,6 +96,8 @@
       tabDefs: 'With definitions',
       tabInline: 'One formula',
       where: 'where the parts are as follows (they correspond to Definitions 3 and 4 of chapter 10 of the main guide).',
+      minInfo:
+        'Next to WF_A, the minimum principle sentence Min(φ) of the PA and PrSS guide is written below (Definition 6 of ' + pa('en', '02-pa.md', 'chapter 2') + '). WF_A is not in the guide; this page made it. It replaces t ∈ P in Min(φ) with t ∈ P ∧ φ(t, a) and fixes a to code(A). ' + 'PA ⊢ Min(φ) should fail: every recursive order whose Min is provable in PA has a type below ε₀ (Gentzen), and the type of ⊏ is ε₀. These two facts are known; this repository does not prove them.',
       copy: 'Copy',
       intro:
         'Enter a sequence A of PrSS. The page writes the sentence WF_A of PA. WF_A says that the PrSS relation below A is well-founded. ' +
@@ -151,6 +155,8 @@
       tabDefs: '带定义的形式',
       tabInline: '单一公式',
       where: '其中各部分如下（相当于主讲解第 10 章的定义 3、定义 4）。',
+      minInfo:
+        '与 WF_A 并列，下面写出 PA 与 PrSS 的讲解中的最小原理语句 Min(φ)（' + pa('en', '02-pa.md', '第 2 章') + '的定义 6）。WF_A 不在讲解中，是本页构造的语句：把 Min(φ) 中的 t ∈ P 换成 t ∈ P ∧ φ(t, a)，并把 a 定为 code(A)。' + 'PA ⊢ Min(φ) 应当不成立：PA 能证明其 Min 的递归序的序型都小于 ε₀（Gentzen），而 ⊏ 的序型是 ε₀。这两点是已知的事实，本仓库没有证明。',
       copy: '复制',
       intro:
         '输入 PrSS 的数列 A，本页写出 PA 的语句 WF_A。WF_A 表示"在 PrSS 的关系中，A 以下是良基的"。' +
@@ -207,6 +213,8 @@
       tabDefs: '附定義的形式',
       tabInline: '單一公式',
       where: '其中各部分如下（相當於主講解第 10 章的定義 3、定義 4）。',
+      minInfo:
+        '與 WF_A 並列，下面寫出 PA 與 PrSS 的講解中的最小原理語句 Min(φ)（' + pa('en', '02-pa.md', '第 2 章') + '的定義 6）。WF_A 不在講解中，是本頁構造的語句：把 Min(φ) 中的 t ∈ P 換成 t ∈ P ∧ φ(t, a)，並把 a 定為 code(A)。' + 'PA ⊢ Min(φ) 應當不成立：PA 能證明其 Min 的遞迴序的序型都小於 ε₀（Gentzen），而 ⊏ 的序型是 ε₀。這兩點是已知的事實，本儲存庫沒有證明。',
       copy: '複製',
       intro:
         '輸入 PrSS 的數列 A，本頁寫出 PA 的語句 WF_A。WF_A 表示「在 PrSS 的關係中，A 以下是良基的」。' +
@@ -331,6 +339,8 @@
     }
     $('output').hidden = false;
     $('sentenceDefs').textContent = 'WF_A :≡ ' + r.sentenceDefs;
+    $('minInfo').innerHTML = t.minInfo;
+    $('minDefs').textContent = r.minimum.head + ' :≡ ' + r.minimum.body;
     let defs = row('n̄₀', esc(r.n0Term));
     for (const d of r.definitions) defs += `<tr><td>${esc(d.head)}</td><td>:≡ ${esc(d.body)}</td></tr>`;
     $('defTable').innerHTML = defs;
@@ -346,7 +356,7 @@
     if (kind === 'inline') {
       text = r.sentenceInline;
     } else {
-      const lines = ['WF_A :≡ ' + r.sentenceDefs, '', 'n̄₀ :≡ ' + r.n0Term];
+      const lines = ['WF_A :≡ ' + r.sentenceDefs, r.minimum.head + ' :≡ ' + r.minimum.body, '', 'n̄₀ :≡ ' + r.n0Term];
       for (const d of r.definitions) lines.push(d.head + ' :≡ ' + d.body);
       text = lines.join('\n');
     }

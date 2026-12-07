@@ -313,7 +313,15 @@
       });
     }
 
-    return { sentence, definitions };
+    /* Min(φ) of Definition 6 of chapter 2; WF_A restricts it to the elements before a */
+    function minimum() {
+      return {
+        head: 'Min(φ)',
+        body: `∃n (n ∈ P) → ∃x (x ∈ P ∧ ∀y (${call('phi', 'y', 'x')} → ¬ y ∈ P))`,
+      };
+    }
+
+    return { sentence, definitions, minimum };
   }
 
   /* ---------- the whole conversion ---------- */
@@ -334,6 +342,7 @@
       definitions: refGen.definitions(),
       sentenceDefs: refGen.sentence(n0),
       sentenceInline: generator(true).sentence(n0),
+      minimum: refGen.minimum(),
     });
     return result;
   }
