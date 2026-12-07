@@ -6,6 +6,17 @@ This document describes the method of the proof of the "BM4 lower bound" $`\|\ma
 
 Each chapter is available in English ([en/](en/)) and in Japanese ([ja/](ja/)).
 
+## Chapters
+
+| Chapter | Contents |
+|---|---|
+| [1. The primitive sequence system PrSS](en/01-prss.md) | sequences and expansion, seeds and generated sequences, correspondence with one-row arrays of BM4, the ordinal of PrSS |
+| [2. Peano arithmetic PA and its proof-theoretic ordinal](en/02-pa.md) | language, axioms and derivations, standard models, the minimum principle and presentations, $`\Vert \mathrm{PA}\Vert`$ |
+| [3. The main theorem and the shape of the proof](en/03-main.md) | main theorem, shape of the PrSS lower bound, differences from the main guide |
+| [4. Turning derivations into programs](en/04-calculus.md) | types and ranks, programs and values, compilation, the challenger |
+| [5. Executions and embedding](en/05-machine.md) | executions, Proposition 1 and its restatement, ranking and embedding, why Proposition 1 cannot be shown by the method of the main guide |
+| [6. Proof of the one-step descent](en/06-descent.md) | ordinal evaluations, the lowering lemma, a lower bound for the seeds of PrSS, the proof of Proposition 1 |
+
 ## Main theorem
 
 ```math
@@ -39,17 +50,6 @@ The proof consists of the same 4 stages as chapters 5 and 6 of the main guide.
 4. Let $`f(x)`$ be the least sequence among the sequences that can be reached by executions that use only answers from a descending sequence starting at $`x`$. Then $`y \prec_\varphi x`$ implies $`f(y) \lt f(x)`$. This gives an order embedding (chapter 5).
 
 Stages 1, 2 and 4 are the same arguments as in the main guide. Only stage 3 is shown by a method different from the main guide (chapter 6).
-
-## Chapters
-
-| Chapter | Contents |
-|---|---|
-| [1. The primitive sequence system PrSS](en/01-prss.md) | sequences and expansion, seeds and generated sequences, correspondence with one-row arrays of BM4, the ordinal of PrSS |
-| [2. Peano arithmetic PA and its proof-theoretic ordinal](en/02-pa.md) | language, axioms and derivations, standard models, the minimum principle and presentations, $`\Vert \mathrm{PA}\Vert`$ |
-| [3. The main theorem and the shape of the proof](en/03-main.md) | main theorem, shape of the PrSS lower bound, differences from the main guide |
-| [4. Turning derivations into programs](en/04-calculus.md) | types and ranks, programs and values, compilation, the challenger |
-| [5. Executions and embedding](en/05-machine.md) | executions, Proposition 1 and its restatement, ranking and embedding, why Proposition 1 cannot be shown by the method of the main guide |
-| [6. Proof of the one-step descent](en/06-descent.md) | ordinal evaluations, the lowering lemma, a lower bound for the seeds of PrSS, the proof of Proposition 1 |
 
 ## How to read
 

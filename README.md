@@ -6,6 +6,26 @@ This repository explains the mathematics of the proof in [apgoucher/z2_eq_bm4](h
 
 Each chapter is available in English ([en/](en/)) and in Japanese ([ja/](ja/)).
 
+## Chapters
+
+| Chapter | Contents |
+|---|---|
+| [1. BM4](en/01-bm4.md) | arrays, parents and ancestors, expansion, seeds, the BM4 relation |
+| [2. Z₂](en/02-z2.md) | language, axioms, derivations, models, the minimum principle, presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
+| [3. Well-ordering of BM4](en/03-bm4-wo.md) | ancestry between copies, label frames, the finite reflection principle, the expansion theorem, ordinal labels, the ordinal of BM4 |
+| [4. The main theorem and the shape of the proof](en/04-main.md) | main theorem, the two inequalities, every array lies below a taller seed |
+| [5. BM4 lower bound 1: turning derivations into programs](en/05-bm4-lower-calculus.md) | types and rows, programs and values, compilation, the challenger |
+| [6. BM4 lower bound 2: the machine and BM4 descent](en/06-bm4-lower-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
+| [7. BM4 upper bound 1: codes of arrays and the padded order](en/07-bm4-upper-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
+| [8. BM4 upper bound 2: reflection inside models of Z₂](en/08-bm4-upper-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |
+| [9. BM4 upper bound 3: certificates and the checker](en/09-bm4-upper-certificate.md) | labels, requests, rules, acceptance, existence in ℕ |
+| [10. BM4 upper bound 4: soundness inside models and the minimum principle](en/10-bm4-upper-soundness.md) | values of labels, transfer of bounds, the presentation $`\varphi_h`$, the minimum principle |
+| [11. BM4 upper bound 5: completeness and assembly](en/11-bm4-upper-assembly.md) | Henkin's completeness theorem, assembly of the BM4 upper bound, summary |
+
+## Related document
+
+- [Proof of ‖PA‖ ≤ ‖PrSS‖](misc/pa-leq-prss/README.md): the method of the proof of the BM4 lower bound (chapters 5 and 6) on a smaller pair. It uses Peano arithmetic PA instead of Z₂, and the primitive sequence system PrSS instead of BM4. It shows the one-step descent by ordinal evaluations instead of arrays of BM4.
+
 ## Main theorem
 
 ```math
@@ -26,22 +46,6 @@ The proof consists of two inequalities (chapter 4). "BM4 lower bound" means the 
   3. The certificate checker is sound inside every model (chapter 10).
 
 Both directions use the well-ordering of BM4 (chapter 3). It is proved by Hunter's method with ordinals of the metatheory.
-
-## Chapters
-
-| Chapter | Contents |
-|---|---|
-| [1. BM4](en/01-bm4.md) | arrays, parents and ancestors, expansion, seeds, the BM4 relation |
-| [2. Z₂](en/02-z2.md) | language, axioms, derivations, models, the minimum principle, presentations, $`\Vert \mathrm{Z}_2\Vert`$ |
-| [3. Well-ordering of BM4](en/03-bm4-wo.md) | ancestry between copies, label frames, the finite reflection principle, the expansion theorem, ordinal labels, the ordinal of BM4 |
-| [4. The main theorem and the shape of the proof](en/04-main.md) | main theorem, the two inequalities, every array lies below a taller seed |
-| [5. BM4 lower bound 1: turning derivations into programs](en/05-bm4-lower-calculus.md) | types and rows, programs and values, compilation, the challenger |
-| [6. BM4 lower bound 2: the machine and BM4 descent](en/06-bm4-lower-machine.md) | worlds and the heap, the geometry of calls, one-step descent, ranking and embedding |
-| [7. BM4 upper bound 1: codes of arrays and the padded order](en/07-bm4-upper-order.md) | codes of arrays, active codes, the order $`\sqsubset_h`$ |
-| [8. BM4 upper bound 2: reflection inside models of Z₂](en/08-bm4-upper-models.md) | charts, row relations, closed cuts, names and the hull, the first gap, the seed and initial representations |
-| [9. BM4 upper bound 3: certificates and the checker](en/09-bm4-upper-certificate.md) | labels, requests, rules, acceptance, existence in ℕ |
-| [10. BM4 upper bound 4: soundness inside models and the minimum principle](en/10-bm4-upper-soundness.md) | values of labels, transfer of bounds, the presentation $`\varphi_h`$, the minimum principle |
-| [11. BM4 upper bound 5: completeness and assembly](en/11-bm4-upper-assembly.md) | Henkin's completeness theorem, assembly of the BM4 upper bound, summary |
 
 ## How to read
 
