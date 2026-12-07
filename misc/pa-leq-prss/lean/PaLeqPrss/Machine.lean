@@ -147,7 +147,7 @@ def Run.rep {start : Config V} : {K : Config V} → Run start K → List Nat
 
 open PaLeqPrss.PrSS (GenSeq Lt)
 
-/-- The data of Assumption 1: a generated sequence for each execution, below
+/-- The data of Proposition 1 of chapter 5: a generated sequence for each execution, below
 `T_h` at the start and strictly descending along every step. -/
 structure Ranking (start : Config V) (h : Nat) where
   arr : {K : Config V} → Run start K → GenSeq
@@ -155,7 +155,8 @@ structure Ranking (start : Config V) (h : Nat) where
   descent : ∀ {K K' : Config V} (ρ : Run start K) (a : Option Nat) (s : Step K a K'),
     Lt (arr (ρ.step a s)) (arr ρ)
 
-/-- Assumption 1 for the executions from `start`, with the number `h`. -/
+/-- Proposition 1 of chapter 5 for the executions from `start`, with the number `h`.
+The Lean name keeps the earlier name "Assumption 1". -/
 def Assumption1 (start : Config V) (h : Nat) : Prop := Nonempty (Ranking start h)
 
 /-! ## Lemma 1: the numbers of tokens are past answers -/

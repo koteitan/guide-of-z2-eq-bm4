@@ -4,9 +4,12 @@ import PaLeqPrss.Machine
 
 `embed_of` is Theorem 2 of chapter 3 (Theorem 1 of chapter 5) for any
 program `c` with `[] ⊢_V c : V + 1` whose `next` uses the relation `R`.
-Assumption 1 is a hypothesis. This file does not assume it as an axiom.
+Proposition 1 of chapter 5 (`Assumption1`) is a hypothesis here. This file does not assume it
+as an axiom. `Assumption1.lean` proves it for the single-sorted `c_D`.
 
-Theorem 1 of chapter 3 for PA is `PaLeqPrss.OneSorted.pa_le_prss`. This file
+Theorem 1 of chapter 3 for PA is `PaLeqPrss.OneSorted.pa_le_prss_unconditional`,
+obtained from `PaLeqPrss.OneSorted.pa_le_prss` and
+`PaLeqPrss.OneSorted.assumption1`. This file
 also has the same theorem for PA₂ (`pa_le_prss`). -/
 
 namespace PaLeqPrss.Machine
@@ -177,7 +180,7 @@ theorem type_le (p : Presentation) (h : Nat) (A : Assumption1 (start p) h) :
     Ordinal.type p.lt ≤ PaLeqPrss.PrSS.ordinal :=
   type_le_of _ p.comparable h A
 
-/-- The PrSS lower bound for PA₂, under Assumption 1 for the program `c_D`
+/-- The PrSS lower bound for PA₂, under Proposition 1 for the program `c_D`
 of every presentation of PA₂. -/
 theorem pa_le_prss (assumption : ∀ p : Presentation, ∃ h, Assumption1 (start p) h) :
     PaLeqPrss.Peano.ordinal ≤ PaLeqPrss.PrSS.ordinal := by

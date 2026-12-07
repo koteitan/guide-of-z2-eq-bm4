@@ -333,7 +333,7 @@ theorem embed (p : Presentation) (h : Nat) (A : Machine.Assumption1 (Machine.ini
       Function.Injective f ∧ ∀ x y, p.lt x y ↔ PaLeqPrss.PrSS.Lt (f x) (f y) :=
   Machine.embed_of p.program p.comparable h A
 
-/-- Theorem 1 of chapter 3 (the PrSS lower bound), under Assumption 1 for
+/-- Theorem 1 of chapter 3 (the PrSS lower bound), under Proposition 1 of chapter 5 for
 the program `c_D` of every presentation `(φ, D)` of PA. -/
 theorem pa_le_prss
     (assumption : ∀ p : Presentation, ∃ h, Machine.Assumption1 (Machine.initial p.program) h) :

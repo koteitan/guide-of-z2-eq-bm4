@@ -1,8 +1,8 @@
 import PaLeqPrss.Embed
 
-/-! # A restatement of Assumption 1 (Property 1 of chapter 5)
+/-! # A restatement of Proposition 1 (Property 1 of chapter 5)
 
-Assumption 1 with a number `h` holds exactly when the tree of executions
+Proposition 1 (`Assumption1`) with a number `h` holds exactly when the tree of executions
 has no infinite branch and its height `ht(ρ₀)` is below `ord(T_h)`. -/
 
 namespace PaLeqPrss.Machine
