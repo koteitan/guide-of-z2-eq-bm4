@@ -18,14 +18,24 @@
 
   /* ---------- sequences (chapter 1, section 1.1) ---------- */
 
-  /* Accepts (0,1,2,1), 0,1,2,1, 0 1 2 1 and (0)(1)(2)(1). The empty sequence is () or nothing. */
+  /* Accepts (0)(1)(2)(1), and also (0,1,2,1), 0,1,2,1 and 0 1 2 1.
+   * The empty sequence is ∅, () or nothing. */
   function parse(text) {
-    let s = text.trim();
-    if (/^(\(\s*[0-9]+\s*\)\s*){2,}$/.test(s)) s = s.replace(/\)\s*\(/g, ',');
-    if (s.startsWith('(') && s.endsWith(')')) s = s.slice(1, -1);
-    s = s.trim();
-    if (s === '') return [];
-    const parts = s.split(/\s*,\s*|\s+/);
+    const s = text.trim();
+    if (s === '' || s === '∅' || /^\(\s*\)$/.test(s)) return [];
+    let parts;
+    if (/\)\s*\(/.test(s)) {
+      /* (a)(b)(c): one term in each pair of parentheses */
+      parts = [];
+      for (const tok of s.match(/\([^()]*\)|[^()\s]+|[()]/g)) {
+        if (!/^\(.*\)$/.test(tok)) throw new InputError('syntax', { term: parts.length + 1 });
+        parts.push(tok.slice(1, -1).trim());
+      }
+    } else {
+      let t = s;
+      if (t.startsWith('(') && t.endsWith(')')) t = t.slice(1, -1).trim();
+      parts = t.split(/\s*,\s*|\s+/);
+    }
     return parts.map((x, i) => {
       if (!/^[0-9]+$/.test(x)) throw new InputError('syntax', { term: i + 1 });
       const v = Number(x);
@@ -34,8 +44,10 @@
     });
   }
 
+  /* (a_0, a_1, ..., a_{l-1}) is written (a_0)(a_1)...(a_{l-1}); the empty sequence is ∅. */
   function format(A) {
-    return '(' + A.join(',') + ')';
+    if (A.length === 0) return '∅';
+    return A.map((x) => '(' + x + ')').join('');
   }
 
   function equal(A, B) {

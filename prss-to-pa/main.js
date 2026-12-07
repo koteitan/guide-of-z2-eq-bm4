@@ -4,7 +4,7 @@
   const C = window.PrssToPa;
   const KEY = 'prss-to-pa';
   const REPO = 'https://github.com/koteitan/guide-of-z2-eq-bm4/blob/main/';
-  const EXAMPLES = ['(0,1,2,1)', '(0,1,1)', '(0,1,2,3,2)', '(0,0,0)', '(0,1,2,0,1,2,3)'];
+  const EXAMPLES = ['(0)(1)(2)(1)', '(0)(1)(1)(0)', '(0)(1)(2)(3)(2)', '(0)(0)(0)', '(0)(1)(2)(0)(1)(2)(3)'];
 
   function detectLang() {
     const l = (navigator.language || '').toLowerCase();
@@ -41,7 +41,7 @@
       intro:
         'PrSS の数列 A を入力すると、PA の文 WF_A を作ります。WF_A は「PrSS の関係で A より下が整礎である」という文です。' +
         '作り方と、PA で証明できるかどうかは、下の注を見てください。',
-      syntax: (i) => `${i.term} 番目の項の書き方が正しくありません。数列は (0,1,2,1) のように書きます。`,
+      syntax: (i) => `${i.term} 番目の項の書き方が正しくありません。数列は (0)(1)(2)(1) のように書きます。`,
       big: () => '項が大きすぎます（上限 1000000）。',
       input: '数列 A',
       verdict: '判定',
@@ -77,10 +77,10 @@
           '<ul>' +
           '<li>対：⟨u, v⟩ = π(u, v) = (u+v)(u+v+1)/2 + v（Cantor の対）。</li>' +
           '<li>有限列：⟨s₀, …, s_{k−1}⟩ = Σ_{i<k} 2^(s₀+⋯+s_i+i)。これは有限列の全体から ℕ への全単射です。</li>' +
-          '<li>番号：n = π(m, ⟨s⟩) について dec(n) := T_m[s₀][s₁]⋯。T_m は PA と PrSS の資料の第 1 章の定義 4 の種です。</li>' +
+          '<li>番号：n = π(m, ⟨s⟩) について dec(n) := T_m[s₀][s₁]⋯。T_m = (0)(1)⋯(m) は PA と PrSS の資料の第 1 章の定義 4 の種です。</li>' +
           '<li>β(c, i) = c₁ mod (1 + (i+1)·c₂)、c = ⟨c₁, c₂⟩（Gödel の β 関数）。</li>' +
           '</ul>',
-        '<b>記法.</b> x < y は ∃d (x + Sd = y) の略です。t ∈ P は原子論理式 P(t) です（PA と PrSS の資料の第 2 章）。S は直後の項だけにかかります。· は + より強く結びつきます。数の項は、SS0 を使った 2 進の形で書きます。',
+        '<b>記法.</b> このページでは、数列 (a₀, a₁, …, a_{ℓ−1}) を (a₀)(a₁)⋯(a_{ℓ−1}) と書きます。長さ 0 の数列（資料の ()）は ∅ と書きます。入力は (0,1,2,1) の形でも受け付けます。x < y は ∃d (x + Sd = y) の略です。t ∈ P は原子論理式 P(t) です（PA と PrSS の資料の第 2 章）。S は直後の項だけにかかります。· は + より強く結びつきます。数の項は、SS0 を使った 2 進の形で書きます。',
         '<b>判定.</b> 「生成された数列である」という判定は、証明書の展開を計算して確かめています。' +
           '「生成された数列ではない」という判定は、次の 2 つを前提にしています。(1) 生成された数列の上で、PrSS の関係と辞書式の順序が一致する。(2) 最大の項が M の生成された数列は、どれも T_{M+1} より下にある。',
       ],
@@ -98,7 +98,7 @@
       intro:
         'Enter a sequence A of PrSS. The page writes the sentence WF_A of PA. WF_A says that the PrSS relation below A is well-founded. ' +
         'See the notes below for the construction and for whether PA proves it.',
-      syntax: (i) => `Term ${i.term} is not well written. Write a sequence like (0,1,2,1).`,
+      syntax: (i) => `Term ${i.term} is not well written. Write a sequence like (0)(1)(2)(1).`,
       big: () => 'A term is too large (the limit is 1000000).',
       input: 'Sequence A',
       verdict: 'Verdict',
@@ -134,10 +134,10 @@
           '<ul>' +
           '<li>Pairs: ⟨u, v⟩ = π(u, v) = (u+v)(u+v+1)/2 + v (the Cantor pairing).</li>' +
           '<li>Finite sequences: ⟨s₀, …, s_{k−1}⟩ = Σ_{i<k} 2^(s₀+⋯+s_i+i). This is a bijection from the finite sequences onto ℕ.</li>' +
-          '<li>Numbers: for n = π(m, ⟨s⟩), dec(n) := T_m[s₀][s₁]⋯. T_m is the seed of Definition 4 of chapter 1 of the PA and PrSS guide.</li>' +
+          '<li>Numbers: for n = π(m, ⟨s⟩), dec(n) := T_m[s₀][s₁]⋯. T_m = (0)(1)⋯(m) is the seed of Definition 4 of chapter 1 of the PA and PrSS guide.</li>' +
           '<li>β(c, i) = c₁ mod (1 + (i+1)·c₂), c = ⟨c₁, c₂⟩ (Gödel’s β function).</li>' +
           '</ul>',
-        '<b>Notation.</b> x < y abbreviates ∃d (x + Sd = y). t ∈ P is the atomic formula P(t) (chapter 2 of the PA and PrSS guide). S applies to the next term only. · binds more tightly than +. A number is written as a term in binary form with SS0.',
+        '<b>Notation.</b> This page writes a sequence (a₀, a₁, …, a_{ℓ−1}) as (a₀)(a₁)⋯(a_{ℓ−1}), and the sequence of length 0 (written () in the guide) as ∅. The input may also be written like (0,1,2,1). x < y abbreviates ∃d (x + Sd = y). t ∈ P is the atomic formula P(t) (chapter 2 of the PA and PrSS guide). S applies to the next term only. · binds more tightly than +. A number is written as a term in binary form with SS0.',
         '<b>Verdict.</b> The verdict "generated" is checked by computing the expansions of the certificate. ' +
           'The verdict "not generated" assumes two facts: (1) the PrSS relation and the lexicographic order agree on generated sequences; (2) every generated sequence with largest term M is below T_{M+1}.',
       ],
@@ -155,7 +155,7 @@
       intro:
         '输入 PrSS 的数列 A，本页写出 PA 的语句 WF_A。WF_A 表示"在 PrSS 的关系中，A 以下是良基的"。' +
         '构造方法以及 PA 能否证明它，请看下面的注。（讲解只有英文版与日文版。）',
-      syntax: (i) => `第 ${i.term} 项的写法不正确。数列写成 (0,1,2,1) 的形式。`,
+      syntax: (i) => `第 ${i.term} 项的写法不正确。数列写成 (0)(1)(2)(1) 的形式。`,
       big: () => '项过大（上限为 1000000）。',
       input: '数列 A',
       verdict: '判定',
@@ -190,10 +190,10 @@
           '<ul>' +
           '<li>对：⟨u, v⟩ = π(u, v) = (u+v)(u+v+1)/2 + v（康托尔配对函数）。</li>' +
           '<li>有限序列：⟨s₀, …, s_{k−1}⟩ = Σ_{i<k} 2^(s₀+⋯+s_i+i)。这是从有限序列全体到 ℕ 的双射。</li>' +
-          '<li>编号：对 n = π(m, ⟨s⟩)，dec(n) := T_m[s₀][s₁]⋯。T_m 是 PA 与 PrSS 的讲解第 1 章定义 4 的种子。</li>' +
+          '<li>编号：对 n = π(m, ⟨s⟩)，dec(n) := T_m[s₀][s₁]⋯。T_m = (0)(1)⋯(m) 是 PA 与 PrSS 的讲解第 1 章定义 4 的种子。</li>' +
           '<li>β(c, i) = c₁ mod (1 + (i+1)·c₂)，c = ⟨c₁, c₂⟩（哥德尔的 β 函数）。</li>' +
           '</ul>',
-        '<b>记法.</b> x < y 是 ∃d (x + Sd = y) 的缩写。t ∈ P 是原子公式 P(t)（PA 与 PrSS 的讲解第 2 章）。S 只作用于紧随其后的项。· 比 + 结合得更紧。数用 SS0 写成二进制形式的项。',
+        '<b>记法.</b> 本页把数列 (a₀, a₁, …, a_{ℓ−1}) 写成 (a₀)(a₁)⋯(a_{ℓ−1})，把长度为 0 的数列（讲解中的 ()）写成 ∅。输入也可以写成 (0,1,2,1) 的形式。x < y 是 ∃d (x + Sd = y) 的缩写。t ∈ P 是原子公式 P(t)（PA 与 PrSS 的讲解第 2 章）。S 只作用于紧随其后的项。· 比 + 结合得更紧。数用 SS0 写成二进制形式的项。',
         '<b>判定.</b> "是生成的数列"这一判定，是通过计算证书中的展开来确认的。' +
           '"不是生成的数列"这一判定以下面两点为前提：(1) 在生成的数列上，PrSS 的关系与字典序一致；(2) 最大项为 M 的生成的数列都在 T_{M+1} 以下。',
       ],
@@ -211,7 +211,7 @@
       intro:
         '輸入 PrSS 的數列 A，本頁寫出 PA 的語句 WF_A。WF_A 表示「在 PrSS 的關係中，A 以下是良基的」。' +
         '構造方法以及 PA 能否證明它，請看下面的註。（講解只有英文版與日文版。）',
-      syntax: (i) => `第 ${i.term} 項的寫法不正確。數列寫成 (0,1,2,1) 的形式。`,
+      syntax: (i) => `第 ${i.term} 項的寫法不正確。數列寫成 (0)(1)(2)(1) 的形式。`,
       big: () => '項過大（上限為 1000000）。',
       input: '數列 A',
       verdict: '判定',
@@ -246,10 +246,10 @@
           '<ul>' +
           '<li>對：⟨u, v⟩ = π(u, v) = (u+v)(u+v+1)/2 + v（康托爾配對函數）。</li>' +
           '<li>有限序列：⟨s₀, …, s_{k−1}⟩ = Σ_{i<k} 2^(s₀+⋯+s_i+i)。這是從有限序列全體到 ℕ 的雙射。</li>' +
-          '<li>編號：對 n = π(m, ⟨s⟩)，dec(n) := T_m[s₀][s₁]⋯。T_m 是 PA 與 PrSS 的講解第 1 章定義 4 的種子。</li>' +
+          '<li>編號：對 n = π(m, ⟨s⟩)，dec(n) := T_m[s₀][s₁]⋯。T_m = (0)(1)⋯(m) 是 PA 與 PrSS 的講解第 1 章定義 4 的種子。</li>' +
           '<li>β(c, i) = c₁ mod (1 + (i+1)·c₂)，c = ⟨c₁, c₂⟩（哥德爾的 β 函數）。</li>' +
           '</ul>',
-        '<b>記法.</b> x < y 是 ∃d (x + Sd = y) 的縮寫。t ∈ P 是原子公式 P(t)（PA 與 PrSS 的講解第 2 章）。S 只作用於緊隨其後的項。· 比 + 結合得更緊。數用 SS0 寫成二進位形式的項。',
+        '<b>記法.</b> 本頁把數列 (a₀, a₁, …, a_{ℓ−1}) 寫成 (a₀)(a₁)⋯(a_{ℓ−1})，把長度為 0 的數列（講解中的 ()）寫成 ∅。輸入也可以寫成 (0,1,2,1) 的形式。x < y 是 ∃d (x + Sd = y) 的縮寫。t ∈ P 是原子公式 P(t)（PA 與 PrSS 的講解第 2 章）。S 只作用於緊隨其後的項。· 比 + 結合得更緊。數用 SS0 寫成二進位形式的項。',
         '<b>判定.</b> 「是生成的數列」這一判定，是透過計算證書中的展開來確認的。' +
           '「不是生成的數列」這一判定以下面兩點為前提：(1) 在生成的數列上，PrSS 的關係與字典序一致；(2) 最大項為 M 的生成的數列都在 T_{M+1} 以下。',
       ],
