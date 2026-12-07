@@ -117,3 +117,4 @@ It is known that $`\|\mathrm{PrSS}\| = \varepsilon_0`$. This document neither pr
 |---|---|
 | [3 Main theorem and the shape of the proof](03-main.md) | seed $`T_h`$, generated sequence $`\mathcal G`$, the PrSS order, $`\Vert \mathrm{PrSS}\Vert`$, Theorem 1 |
 | [5 Executions and embedding](05-machine.md) | parent, ancestor $`\prec_0`$, expansion, bad root, bad part, copy, generated sequence, the PrSS order |
+| [6 Proof of the one-step descent](06-descent.md) | sequence, length, parent, expansion $`A[n]`$, bad root, good part, bad part, seed $`T_m`$, generated sequence $`\mathcal G`$, one-step expansion, the PrSS order |

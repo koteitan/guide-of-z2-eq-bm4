@@ -227,3 +227,4 @@ To keep answering the challenger's $`\mathtt{next}`$ is to keep claiming that $`
 | Used in | Terms used |
 |---|---|
 | [5 Executions and embedding](05-machine.md) | type, rank, Property 1, program, value, configuration, step, context of a configuration, token, oracle, Property 2, challenger, $`V`$, $`c_D`$ |
+| [6 Proof of the one-step descent](06-descent.md) | type, rank $`\mathrm{rk}`$, parameter, argument types, Property 1, context, program, rank bound $`V`$, depth, value, captured value, body, token, $`\mathbf 0`$, configuration, step, $`c_D`$ |

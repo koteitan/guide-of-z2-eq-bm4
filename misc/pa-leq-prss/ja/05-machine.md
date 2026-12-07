@@ -1,4 +1,4 @@
-[←← Root](../README-ja.md) | [← Previous](04-calculus.md) | [English](../en/05-machine.md) | [Japanese](05-machine.md)
+[←← Root](../README-ja.md) | [← Previous](04-calculus.md) | [English](../en/05-machine.md) | [Japanese](05-machine.md) | [Next →](06-descent.md)
 
 # 5. 実行と埋め込み
 
@@ -12,7 +12,7 @@
 | [本編 1 BM4](../../../ja/01-bm4.md) | 親 $`\mathrm{par}_k`$、先祖 $`\prec_k`$、展開 |
 | [本編 6 BM4 の下界 2](../../../ja/06-bm4-lower-machine.md) | 記録、活きた列、軸、呼び出しの展開、補題 2、定理 1 |
 
-この章は、[第 4 章](04-calculus.md#44-挑戦者)のプログラム $`c_D`$ の実行を定義する（5.1 節）。実行に PrSS の数列を割り当てる仮定 1 を述べる（5.2 節）。仮定 1 のもとで、[第 3 章の定理 2](03-main.md#33-prss-の下界の形) を示す（5.3 節）。最後に、仮定 1 が本編の方法で示せない理由を述べる（5.4 節）。
+この章は、[第 4 章](04-calculus.md#44-挑戦者)のプログラム $`c_D`$ の実行を定義する（5.1 節）。実行に PrSS の数列を割り当てる命題 1 を述べる（5.2 節）。命題 1 は[第 6 章](06-descent.md)で証明する。命題 1 を使って、[第 3 章の定理 2](03-main.md#33-prss-の下界の形) を示す（5.3 節）。最後に、命題 1 が本編の方法で示せない理由を述べる（5.4 節）。
 
 以下、$`\lt`$ は PrSS の順序、$`\le`$ は「等しいか $`\lt`$」である。$`R := \prec_\varphi`$ である。
 
@@ -36,22 +36,22 @@
 - $`\mathtt{alloc}`$ と $`\mathtt{allocBatch}`$：足す型 $`t`$ は $`\llcorner n \in P \lrcorner`$ の形でない。新しい値の文脈 $`\Gamma(\vec y)`$ や $`\Gamma_i(\vec y_i)`$ の成分は、1 から条件を満たす。
 - $`\mathtt{first}`$ と $`\mathtt{next}`$：足す型は $`\llcorner y \in P \lrcorner`$ で、$`y`$ はこの 1 歩の答えである。足す値 $`\mathbf 0`$ の文脈は空である。$`\square`$
 
-## 5.2 降下の仮定
+## 5.2 1 歩の降下
 
-**仮定 1（PrSS での 1 歩の降下）.** ある自然数 $`h`$ と、$`c_D`$ からの各実行 $`\rho`$ への生成された数列 $`\mathrm{arr}(\rho) \in \mathcal G`$ の割り当てがあって、次が成り立つ。
+**命題 1（PrSS での 1 歩の降下）.** ある自然数 $`h`$ と、$`c_D`$ からの各実行 $`\rho`$ への生成された数列 $`\mathrm{arr}(\rho) \in \mathcal G`$ の割り当てがあって、次が成り立つ。
 
 1. 長さ 0 の実行 $`\rho_0`$ について、$`\mathrm{arr}(\rho_0) \lt T_h`$ である。
 2. 実行 $`\rho`$ を 1 歩のばした実行 $`\rho'`$ について、$`\mathrm{arr}(\rho') \lt \mathrm{arr}(\rho)`$ である。
 
-仮定 1 は、この資料では証明しない。仮定 1 が成り立つかどうかも、確かめていない。
+命題 1 は、[第 6 章の定理 3](06-descent.md#69-命題-1) で $`h := V + 3`$ として証明する。この節と 5.3 節では、命題 1 が成り立つことだけを使う。
 
-[本編の第 6 章](../../../ja/06-bm4-lower-machine.md)は、Z₂ の $`c_D`$ について、仮定 1 の PrSS を BM4 に、$`T_h`$ を $`E_{V+3}`$ に替えた主張を示している（本編の第 6 章の定理 1 と性質 1）。そこで使う配列は $`V+2`$ 行である。
+[本編の第 6 章](../../../ja/06-bm4-lower-machine.md)は、Z₂ の $`c_D`$ について、命題 1 の PrSS を BM4 に、$`T_h`$ を $`E_{V+3}`$ に替えた主張を示している（本編の第 6 章の定理 1 と性質 1）。そこで使う配列は $`V+2`$ 行である。
 
-仮定 1 が何を主張しているかを、次の性質で言い換える。生成された数列 $`A`$ について、$`\mathrm{ord}(A) := \mathrm{otp}(\{A' \in \mathcal G \mid A' \lt A\}, \lt)`$ とする。
+命題 1 が何を主張しているかを、次の性質で言い換える。生成された数列 $`A`$ について、$`\mathrm{ord}(A) := \mathrm{otp}(\{A' \in \mathcal G \mid A' \lt A\}, \lt)`$ とする。
 
-**性質 1（仮定 1 の言い換え）.** 自然数 $`h`$ について、次の 2 つは同値である。
+**性質 1（命題 1 の言い換え）.** 自然数 $`h`$ について、次の 2 つは同値である。
 
-1. この $`h`$ で仮定 1 が成り立つ。
+1. この $`h`$ で命題 1 が成り立つ。
 2. 実行を 1 歩ずつのばす無限の列は無い。さらに、次の再帰で定める実行の高さ $`\mathrm{ht}`$ について、$`\mathrm{ht}(\rho_0) \lt \mathrm{ord}(T_h)`$ である。
 
 ```math
@@ -63,20 +63,20 @@
 - 1 ⇒ 2：$`A \lt A'`$ なら $`\mathrm{ord}(A) \lt \mathrm{ord}(A')`$ である。1 歩ごとに $`\mathrm{ord}(\mathrm{arr}(\rho))`$ は真に減るので、無限の列は無い。よって $`\mathrm{ht}`$ は整礎な再帰で定まる。$`\mathrm{ht}(\rho) \le \mathrm{ord}(\mathrm{arr}(\rho))`$ を、$`\mathrm{ht}`$ の定義の再帰についての帰納法で示す。1 歩のばした $`\rho'`$ について $`\mathrm{ht}(\rho') + 1 \le \mathrm{ord}(\mathrm{arr}(\rho')) + 1 \le \mathrm{ord}(\mathrm{arr}(\rho))`$ である。よって $`\mathrm{ht}(\rho_0) \le \mathrm{ord}(\mathrm{arr}(\rho_0)) \lt \mathrm{ord}(T_h)`$ である。
 - 2 ⇒ 1：$`\rho`$ を 1 歩のばすと $`\mathrm{ht}`$ は真に減るので、どの実行でも $`\mathrm{ht}(\rho) \le \mathrm{ht}(\rho_0) \lt \mathrm{ord}(T_h)`$ である。$`T_h`$ より下の始切片は整列順序で、その順序型は $`\mathrm{ord}(T_h)`$ である。よって $`\mathrm{ord}(A) = \mathrm{ht}(\rho)`$ を満たす $`A \lt T_h`$ がただ 1 つある。これを $`\mathrm{arr}(\rho)`$ とする。1 歩のばすと $`\mathrm{ht}`$ が減るので、$`\mathrm{arr}`$ も減る。$`\square`$
 
-つまり仮定 1 は、「$`c_D`$ の実行はどれも有限で、実行の木の高さは PrSS の $`T_h`$ より下の順序型より小さい」という主張である。本編の機械は、この高さを BM4 の配列で押さえる仕組みである。
+つまり命題 1 は、「$`c_D`$ の実行はどれも有限で、実行の木の高さは PrSS の $`T_h`$ より下の順序型より小さい」という主張である。本編の機械は、この高さを BM4 の配列で押さえる仕組みである。第 6 章は、この高さを順序数の評価で押さえ、その評価を PrSS の種と比べる。
 
 ## 5.3 順位と埋め込み
 
 数の列 $`(x_0, x_1, \ldots, x_m)`$ が **降下列** であるとは、$`i \lt m`$ で $`R(x_i, x_{i+1})`$ であることである。
 
-**定義 2（順位）.** 仮定 1 の $`\mathrm{arr}`$ を使う。$`\mathrm{reach}(x, A)`$ を、次を満たす降下列 $`(x, x_1, \ldots, x_m)`$ と実行 $`\rho`$ があることとする。
+**定義 2（順位）.** 命題 1 の $`h`$ と $`\mathrm{arr}`$ を使う。$`\mathrm{reach}(x, A)`$ を、次を満たす降下列 $`(x, x_1, \ldots, x_m)`$ と実行 $`\rho`$ があることとする。
 
 - $`\mathrm{rep}(\rho) \subseteq \{x, x_1, \ldots, x_m\}`$ である。
 - $`\mathrm{arr}(\rho) = A`$ である。
 
 $`f(x)`$ を、$`\mathrm{reach}(x, A)`$ を満たす $`A`$ のうち、PrSS の順序で最小のものとする。
 
-長さ 0 の実行 $`\rho_0`$ は $`\mathrm{rep}(\rho_0) = \emptyset`$ を満たすので、$`\mathrm{reach}(x, \mathrm{arr}(\rho_0))`$ である。よって最小のものは、[第 3 章の補題 1](03-main.md#32-prss-についての準備) から存在する。どの $`f(x)`$ も $`\mathrm{arr}(\rho_0)`$ 以下なので、仮定 1 の 1 から $`T_h`$ より小さい。
+長さ 0 の実行 $`\rho_0`$ は $`\mathrm{rep}(\rho_0) = \emptyset`$ を満たすので、$`\mathrm{reach}(x, \mathrm{arr}(\rho_0))`$ である。よって最小のものは、[第 3 章の補題 1](03-main.md#32-prss-についての準備) から存在する。どの $`f(x)`$ も $`\mathrm{arr}(\rho_0)`$ 以下なので、命題 1 の 1 から $`T_h`$ より小さい。
 
 **補題 2.** $`R(y, x)`$ なら $`f(y) \lt f(x)`$ である。
 
@@ -86,15 +86,15 @@ $`f(x)`$ を、$`\mathrm{reach}(x, A)`$ を満たす $`A`$ のうち、PrSS の�
 - $`\mathtt{next}\ R\ x'\ \mathit{tok}`$：文脈で $`\mathit{tok}`$ の型は $`\llcorner x' \in P \lrcorner`$ である。補題 1 の 1 から $`x' \in \mathrm{rep}(\rho) \subseteq \{x, x_1, \ldots, x_m\}`$ である。$`x' = x`$ なら $`y`$ を答える。$`x' = x_i`$ なら、列 $`(y, x, x_1, \ldots, x_m)`$ で $`x_i`$ の 1 つ前の元を答える。どちらも $`R(\cdot, x')`$ を満たす。
 - ほかの命令：ただ 1 つの 1 歩。[第 4 章の性質 2 の 3](04-calculus.md#42-プログラムと値) から、この 1 歩はある。
 
-この 1 歩で $`\rho`$ をのばした実行を $`\rho'`$ とする。答えはどれも $`\{y, x, x_1, \ldots, x_m\}`$ に入るので、$`\mathrm{reach}(y, \mathrm{arr}(\rho'))`$ である。仮定 1 の 2 から、$`f(y) \le \mathrm{arr}(\rho') \lt \mathrm{arr}(\rho) = f(x)`$ である。$`\square`$
+この 1 歩で $`\rho`$ をのばした実行を $`\rho'`$ とする。答えはどれも $`\{y, x, x_1, \ldots, x_m\}`$ に入るので、$`\mathrm{reach}(y, \mathrm{arr}(\rho'))`$ である。命題 1 の 2 から、$`f(y) \le \mathrm{arr}(\rho') \lt \mathrm{arr}(\rho) = f(x)`$ である。$`\square`$
 
-**定理 1（[第 3 章の定理 2](03-main.md#33-prss-の下界の形)）.** 仮定 1 のもとで、$`f`$ は単射で、すべての $`x, y`$ について $`x \prec_\varphi y \iff f(x) \lt f(y)`$ である。
+**定理 1（[第 3 章の定理 2](03-main.md#33-prss-の下界の形)）.** $`f`$ は単射で、すべての $`x, y`$ について $`x \prec_\varphi y \iff f(x) \lt f(y)`$ である。
 
 **証明.** 「$`\Rightarrow`$」は補題 2 である。「$`\Leftarrow`$」：$`f(x) \lt f(y)`$ とする。$`x = y`$ なら $`f(x) \lt f(x)`$ となり、整礎性に反する。$`y \prec_\varphi x`$ なら $`f(y) \lt f(x)`$ で、推移律から $`f(x) \lt f(x)`$ となる。[提示](02-pa.md#24-最小原理と提示)の条件 3（三分律）から $`x \prec_\varphi y`$ である。単射性：$`x \ne y`$ なら、三分律から $`x \prec_\varphi y`$ か $`y \prec_\varphi x`$ で、補題 2 から $`f(x) \ne f(y)`$ である。$`\square`$
 
-本編と同じく、この証明は $`\prec_\varphi`$ の推移律を使わない。PrSS の整列性は、最小元をとるとき（$`f`$ の定義）と、$`f(x) \lt f(x)`$ を否定するときに使う。仮定 1 は、補題 2 の最後の不等式 $`\mathrm{arr}(\rho') \lt \mathrm{arr}(\rho)`$ に使う。
+本編と同じく、この証明は $`\prec_\varphi`$ の推移律を使わない。PrSS の整列性は、最小元をとるとき（$`f`$ の定義）と、$`f(x) \lt f(x)`$ を否定するときに使う。命題 1 は、補題 2 の最後の不等式 $`\mathrm{arr}(\rho') \lt \mathrm{arr}(\rho)`$ に使う。
 
-## 5.4 仮定 1 が本編の方法で示せない理由
+## 5.4 命題 1 が本編の方法で示せない理由
 
 本編の第 6 章では、BM4 の配列そのものがヒープである。
 
@@ -133,7 +133,7 @@ $`f(x)`$ を、$`\mathrm{reach}(x, A)`$ を満たす $`A`$ のうち、PrSS の�
 
 例 4 では、引数（階数 0）は行 0 で、取り込んだ値は行 1 で見える。例 3 の PrSS には行 0 しかないので、同じことができない。本編の機械は、型の階数 $`0, \ldots, V`$ にそれぞれ 1 つの行を使い、さらに燃料の行 $`V+1`$ を使う。よって、本編の機械で PA の $`c_D`$ を実行するにも、$`V+2`$ 行の配列が要る。本編の方法がそのまま与えるのは、$`T_h`$ でなく $`E_{V+3}`$ より下の BM4 への埋め込みである。
 
-仮定 1 を示すには、引数を先祖の関係で見せる方法とは別の方法が要る。関係する既知の結果として次がある。この資料のプログラムは形が違うので、これらから仮定 1 が出るかどうかは確かめていない。
+命題 1 を示すには、引数を先祖の関係で見せる方法とは別の方法が要る。[第 6 章](06-descent.md)は、局面に順序数の評価を割り当て、型の階数ごとに評価のレベルを 1 つずつ下げる方法で、命題 1 を示す。関係する既知の結果として次がある。第 6 章はこれらの結果を使わない。
 
 - W. A. Howard, Assignment of ordinals to terms for primitive recursive functionals of finite type, in: Intuitionism and Proof Theory (J. Myhill, A. Kino, R. E. Vesley eds.), North-Holland, 1970, pp. 443–458。Gödel の体系 T（組み合わせ子の形）の項に $`\varepsilon_0`$ より小さい順序数を割り当て、簡約の 1 歩で順序数が減るようにした。
 - G. Wilken, A. Weiermann, Derivation lengths classification of Gödel's T extending Howard's assignment, Logical Methods in Computer Science 8(1:19), 2012（[arXiv:1203.0115](https://arxiv.org/abs/1203.0115)）。Howard の割り当てをもとに、λ の形の T の簡約の長さを調べた。
@@ -142,5 +142,6 @@ $`f(x)`$ を、$`\mathrm{reach}(x, A)`$ を満たす $`A`$ のうち、PrSS の�
 
 | 使う章 | 使う言葉 |
 |---|---|
-| [3 主定理と証明の形](03-main.md) | 仮定 1、定理 1 |
-| README「この資料が示すこと」 | 仮定 1、性質 1、定理 1、5.4 節 |
+| [3 主定理と証明の形](03-main.md) | 命題 1、定理 1 |
+| [6 1 歩の降下の証明](06-descent.md) | 初めの局面 $`K_0`$、実行、1 歩のばした実行、命題 1、$`\mathrm{ord}`$、$`\mathrm{ht}`$、性質 1 |
+| README「この資料が示すこと」 | 命題 1、性質 1、定理 1、5.4 節 |
