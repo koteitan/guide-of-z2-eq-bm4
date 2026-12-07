@@ -1,0 +1,101 @@
+:root {
+  color-scheme: dark;
+  --bg: #1a1a1a;
+  --fg: #d4d4d4;
+  --muted: #9a9a9a;
+  --panel: #242424;
+  --border: #3a3a3a;
+  --accent: #6cb6ff;
+  --bad: #ff8080;
+  --good: #80d080;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #1e1e1e;
+  --muted: #606060;
+  --panel: #f3f3f3;
+  --border: #cccccc;
+  --accent: #0b62c4;
+  --bad: #b00020;
+  --good: #1b7a1b;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+h1 { font-size: 1.2rem; margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+#menu { position: relative; }
+#menuBtn { font-size: 1.3rem; background: none; border: none; color: var(--fg); cursor: pointer; }
+#menuPanel {
+  position: absolute;
+  right: 0;
+  top: 2.2rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  white-space: nowrap;
+  z-index: 10;
+}
+#menuPanel[hidden] { display: none; }
+.inputRow { display: flex; gap: 0.5rem; }
+#bmInput {
+  flex: 1;
+  font-family: ui-monospace, monospace;
+  font-size: 1rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+button {
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+#examples { margin: 0.5rem 0 1rem; font-size: 0.9rem; color: var(--muted); }
+#examples button { font-family: ui-monospace, monospace; font-size: 0.85rem; margin: 0.2rem; }
+#status table, #defTable { border-collapse: collapse; margin: 0.5rem 0; }
+#status td, #defTable td {
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.5rem;
+  vertical-align: top;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+#status td:first-child, #defTable td:first-child { white-space: nowrap; font-family: system-ui, sans-serif; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+.tabs { display: flex; gap: 0.3rem; margin: 1rem 0 0.5rem; }
+.tabs button.active { border-color: var(--accent); color: var(--accent); }
+.tab[hidden] { display: none; }
+pre {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre.wrap { max-height: 30rem; overflow-y: auto; }
+#notes { margin-top: 1.5rem; font-size: 0.9rem; }
+#notes li { margin-bottom: 0.4rem; }
+code { font-family: ui-monospace, monospace; }
