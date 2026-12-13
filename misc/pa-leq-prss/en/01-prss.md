@@ -7,8 +7,8 @@ Prerequisites
 | Chapter | Terms used here |
 |---|---|
 | (none) | natural number, finite sequence, transitive closure, order type |
-| [Main guide 1 BM4](../../../en/01-bm4.md) | array, $`\mathrm{trim}`$, parent $`\mathrm{par}_k`$, expansion, seed $`E_2`$, generated array |
-| [Main guide 3 Well-ordering of BM4](../../../en/03-bm4-wo.md) | strict well-order, Theorem 2 |
+| [Main guide 1 BM4](../../../1st/en/01-bm4.md) | array, $`\mathrm{trim}`$, parent $`\mathrm{par}_k`$, expansion, seed $`E_2`$, generated array |
+| [Main guide 3 Well-ordering of BM4](../../../1st/en/03-bm4-wo.md) | strict well-order, Theorem 2 |
 
 This chapter defines the sequences, the expansion and the relation of the primitive sequence system (PrSS). We derive from the well-ordering of BM4 in the main guide that the PrSS relation is a strict well-order (section 1.3). After that, we define the right-hand side $`\|\mathrm{PrSS}\|`$ of the main theorem (section 1.4).
 
@@ -32,7 +32,7 @@ By the definition, if $`j \prec_0 i`$ then $`j \lt i`$ and $`a_j \lt a_i`$. The 
    - For $`q \le n`$, the **copy** $`B_q`$ is the same sequence as $`B_0`$.
    - $`A[n] := G \, B_0 \, B_1 \cdots B_n`$. Here sequences written side by side denote their concatenation.
 
-The last term $`a_c`$ does not appear in $`A[n]`$. The bad part appears $`n+1`$ times. In the expansion of BM4, the increment is added to the ascending entries of the copies ([Definition 4 of chapter 1 of the main guide](../../../en/01-bm4.md#13-expansion)). In PrSS, nothing is added to the terms of the copies.
+The last term $`a_c`$ does not appear in $`A[n]`$. The bad part appears $`n+1`$ times. In the expansion of BM4, the increment is added to the ascending entries of the copies ([Definition 4 of chapter 1 of the main guide](../../../1st/en/01-bm4.md#13-expansion)). In PrSS, nothing is added to the terms of the copies.
 
 **Example 1.** We computed the following values by hand. We also checked that a program that carries out Definition 3 as it is written gives the same values.
 
@@ -68,7 +68,7 @@ That $`\lt`$ is a strict well-order is shown in Theorem 1 of section 1.3.
 
 ## 1.3 Correspondence with one-row arrays of BM4
 
-The arrays, $`\mathrm{trim}`$, $`\mathrm{par}_k`$ and the seed $`E_2`$ in this section are those of [chapter 1 of the main guide](../../../en/01-bm4.md). An array of the main guide is written by listing its columns, as in $`(a)(b)`$. A sequence is written as $`(a, b)`$.
+The arrays, $`\mathrm{trim}`$, $`\mathrm{par}_k`$ and the seed $`E_2`$ in this section are those of [chapter 1 of the main guide](../../../1st/en/01-bm4.md). An array of the main guide is written by listing its columns, as in $`(a)(b)`$. A sequence is written as $`(a, b)`$.
 
 **Definition 7 (the map $`\iota`$).** To a sequence $`A = (a_0, \ldots, a_{\ell-1})`$, we assign the BM4 array $`\iota(A) := \mathrm{trim}((a_0)(a_1)\cdots(a_{\ell-1}))`$.
 
@@ -101,7 +101,7 @@ Conversely, suppose that $`\iota(A') \to M_1 \to \cdots \to M_j = \iota(A)`$ in 
 
 **Theorem 1.** $`(\mathcal G, \lt)`$ is a strict well-order. That is, $`\lt`$ is well-founded and transitive, and for $`A, A' \in \mathcal G`$ one of $`A = A'`$, $`A \lt A'`$ and $`A' \lt A`$ holds.
 
-**Proof.** By [Theorem 2 of chapter 3 of the main guide](../../../en/03-bm4-wo.md#36-ordinal-labels), the set of all generated arrays of the main guide is a strict well-order under the BM4 relation. By item 1 of Property 1 and Property 2, $`\iota`$ is an order isomorphism from $`(\mathcal G, \lt)`$ onto the subset $`\iota(\mathcal G)`$ of that set. A subset of a strict well-order is a strict well-order under the same relation. $`\square`$
+**Proof.** By [Theorem 2 of chapter 3 of the main guide](../../../1st/en/03-bm4-wo.md#36-ordinal-labels), the set of all generated arrays of the main guide is a strict well-order under the BM4 relation. By item 1 of Property 1 and Property 2, $`\iota`$ is an order isomorphism from $`(\mathcal G, \lt)`$ onto the subset $`\iota(\mathcal G)`$ of that set. A subset of a strict well-order is a strict well-order under the same relation. $`\square`$
 
 $`\iota(\mathcal G)`$ is the set of all arrays below $`E_2`$ in the main guide. This is because the arrays reached from $`E_2`$ by a one-step expansion are $`E_2[m] = \iota(T_m)`$, and the further expansions stay in the image of $`\iota`$ by item 3 of Property 1. In this sense, PrSS is the same as the part of BM4 below $`E_2`$.
 

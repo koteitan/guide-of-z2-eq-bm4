@@ -24,7 +24,7 @@
 
 ## 関連する資料
 
-- [‖PA‖ ≤ ‖PrSS‖ の証明](misc/pa-leq-prss/README-ja.md)：BM4 の下界の証明の方法（第 5 章、第 6 章）を、小さい組で述べる。Z₂ の代わりにペアノ算術 PA を、BM4 の代わりに原始数列システム PrSS を使う。1 歩ごとの降下は、BM4 の配列の代わりに順序数の評価で示す。
+- [‖PA‖ ≤ ‖PrSS‖ の証明](../misc/pa-leq-prss/README-ja.md)：BM4 の下界の証明の方法（第 5 章、第 6 章）を、小さい組で述べる。Z₂ の代わりにペアノ算術 PA を、BM4 の代わりに原始数列システム PrSS を使う。1 歩ごとの降下は、BM4 の配列の代わりに順序数の評価で示す。
 
 ## 主定理
 
@@ -66,4 +66,4 @@
 
 ## ライセンス
 
-[Apache License 2.0](LICENSE)。上流の [apgoucher/z2_eq_bm4](https://github.com/apgoucher/z2_eq_bm4) が含むライセンスと同じものである。
+[Apache License 2.0](../LICENSE)。上流の [apgoucher/z2_eq_bm4](https://github.com/apgoucher/z2_eq_bm4) が含むライセンスと同じものである。

@@ -9,8 +9,8 @@ Prerequisites
 | [1 PrSS](01-prss.md) | parent, ancestor $`\prec_0`$, expansion, bad root, bad part, copy, seed $`T_h`$, generated sequence $`\mathcal G`$, the PrSS order |
 | [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2, Lemma 1 |
 | [4 Turning derivations into programs](04-calculus.md) | type, rank, Property 1, program, value, configuration, step, context of a configuration, token, oracle, Property 2, challenger, $`V`$, $`c_D`$ |
-| [Main guide 1 BM4](../../../en/01-bm4.md) | parent $`\mathrm{par}_k`$, ancestor $`\prec_k`$, expansion |
-| [Main guide 6 BM4 lower bound 2](../../../en/06-bm4-lower-machine.md) | record, active column, pivot, call expansion, Lemma 2, Theorem 1 |
+| [Main guide 1 BM4](../../../1st/en/01-bm4.md) | parent $`\mathrm{par}_k`$, ancestor $`\prec_k`$, expansion |
+| [Main guide 6 BM4 lower bound 2](../../../1st/en/06-bm4-lower-machine.md) | record, active column, pivot, call expansion, Lemma 2, Theorem 1 |
 
 This chapter defines the executions of the program $`c_D`$ of [chapter 4](04-calculus.md#44-the-challenger) (section 5.1). It states Proposition 1, which assigns sequences of PrSS to executions (section 5.2). [Chapter 6](06-descent.md) proves Proposition 1. Using Proposition 1, it proves [Theorem 2 of chapter 3](03-main.md#33-shape-of-the-prss-lower-bound) (section 5.3). Finally, it gives the reason why Proposition 1 cannot be shown by the method of the main guide (section 5.4).
 
@@ -45,7 +45,7 @@ Below, $`\lt`$ is the PrSS order, and $`\le`$ means "equal or $`\lt`$". Let $`R 
 
 [Theorem 3 of chapter 6](06-descent.md#69-proposition-1) proves Proposition 1 with $`h := V + 3`$. This section and section 5.3 use only the fact that Proposition 1 holds.
 
-For the $`c_D`$ of Z₂, [chapter 6 of the main guide](../../../en/06-bm4-lower-machine.md) shows the claim obtained from Proposition 1 by replacing PrSS with BM4 and $`T_h`$ with $`E_{V+3}`$ (Theorem 1 and Property 1 of chapter 6 of the main guide). The arrays used there have $`V+2`$ rows.
+For the $`c_D`$ of Z₂, [chapter 6 of the main guide](../../../1st/en/06-bm4-lower-machine.md) shows the claim obtained from Proposition 1 by replacing PrSS with BM4 and $`T_h`$ with $`E_{V+3}`$ (Theorem 1 and Property 1 of chapter 6 of the main guide). The arrays used there have $`V+2`$ rows.
 
 The following property restates what Proposition 1 claims. For a generated sequence $`A`$, let $`\mathrm{ord}(A) := \mathrm{otp}(\{A' \in \mathcal G \mid A' \lt A\}, \lt)`$.
 
@@ -98,9 +98,9 @@ As in the main guide, this proof does not use the transitivity of $`\prec_\varph
 
 In chapter 6 of the main guide, the BM4 array itself is the heap.
 
-- A value created by the machine (a **record**) is placed on a column of the array. A reference to a value of type $`u`$ is represented by the ancestor relation in row $`\mathrm{row}(u)`$ ([Definition 2 of chapter 6 of the main guide](../../../en/06-bm4-lower-machine.md#61-worlds-and-the-heap)). $`\mathrm{row}(u)`$ corresponds to the rank $`\mathrm{rk}(u)`$ of this document.
+- A value created by the machine (a **record**) is placed on a column of the array. A reference to a value of type $`u`$ is represented by the ancestor relation in row $`\mathrm{row}(u)`$ ([Definition 2 of chapter 6 of the main guide](../../../1st/en/06-bm4-lower-machine.md#61-worlds-and-the-heap)). $`\mathrm{row}(u)`$ corresponds to the rank $`\mathrm{rk}(u)`$ of this document.
 - When a value of type $`t`$ is called, the column $`b`$ of the record of that value is made the **pivot** of the active column $`a`$ in row $`r := \mathrm{row}(t)`$. Being the pivot means that $`b = \mathrm{par}_r(a)`$ and $`a`$ has no parent in any row above $`r`$.
-- Then the **call expansion** $`M' := (M \upharpoonright a)[e+2]`$ is performed. The new active column is the first column of the copy $`B_1`$ ([Definition 5 of chapter 6 of the main guide](../../../en/06-bm4-lower-machine.md#62-geometry-of-calls)).
+- Then the **call expansion** $`M' := (M \upharpoonright a)[e+2]`$ is performed. The new active column is the first column of the copy $`B_1`$ ([Definition 5 of chapter 6 of the main guide](../../../1st/en/06-bm4-lower-machine.md#62-geometry-of-calls)).
 - The ranks of the arguments are smaller than $`r`$ ([Property 1 of chapter 4](04-calculus.md#41-types-and-ranks)). The arguments are visible from the new active column as ancestors in rows $`k \lt r`$ (item 2 of Lemma 2 of chapter 6 of the main guide). The values captured by the called value are visible in all rows (item 3 of the same lemma).
 
 This mechanism uses the fact that one column has different ancestors in different rows. The only ancestor relation of a PrSS sequence is $`\prec_0`$. By the following two properties, arguments cannot be passed with one row.

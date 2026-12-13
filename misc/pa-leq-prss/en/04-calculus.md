@@ -8,11 +8,11 @@ Prerequisites
 |---|---|
 | [2 PA](02-pa.md) | language, axioms of PA, derivation, standard model $`\mathbb N_Y`$, $`\mathrm{Min}(\varphi)`$, presentation |
 | [3 Main theorem and the shape of the proof](03-main.md) | Theorem 2 |
-| [Main guide 5 BM4 lower bound 1](../../../en/05-bm4-lower-calculus.md) | type, row, program, value, configuration, step, producer, challenger |
+| [Main guide 5 BM4 lower bound 1](../../../1st/en/05-bm4-lower-calculus.md) | type, row, program, value, configuration, step, producer, challenger |
 
 This chapter and chapter 5 prove [Theorem 2 of chapter 3](03-main.md#33-shape-of-the-prss-lower-bound). Fix a [presentation](02-pa.md#24-the-minimum-principle-and-presentations) $`\varphi`$ and a derivation $`D : \mathrm{PA} \vdash \mathrm{Min}(\varphi)`$ of its minimum principle. Let $`R := \prec_\varphi`$.
 
-This chapter is [chapter 5 of the main guide](../../../en/05-bm4-lower-calculus.md) with the parts about sets removed. The differences are as follows.
+This chapter is [chapter 5 of the main guide](../../../1st/en/05-bm4-lower-calculus.md) with the parts about sets removed. The differences are as follows.
 
 - PA has no extensionality, so section 5.1 of the main guide (removing extensionality) is not needed.
 - The $`P`$ in an atomic type $`\llcorner n \in P \lrcorner`$ is always the predicate symbol $`P`$. The types of quantifiers range only over numbers.
@@ -64,7 +64,7 @@ $`\{\ast \mid m \ne n\}`$ is $`\{\ast\}`$ if $`m \ne n`$, and $`\emptyset`$ if $
 
 **Property 1.** For a type $`t`$, $`p \in \mathrm{Par}(t)`$ and an entry $`s`$ of $`\mathrm{args}(t, p)`$, we have $`\mathrm{rk}(s) \lt \mathrm{rk}(t)`$.
 
-**Proof.** As in [Property 2 of chapter 5 of the main guide](../../../en/05-bm4-lower-calculus.md#52-types-and-rows), the equations of Definition 1 give $`\mathrm{rk}(\llcorner \mathsf K\,u \lrcorner) = \mathrm{rk}(u) + 1`$, $`\mathrm{rk}(\llcorner \mathsf P(t, u) \lrcorner) = \max(\mathrm{rk}(t), \mathrm{rk}(\llcorner \mathsf K\,u \lrcorner)) + 1`$ and $`\mathrm{rk}(\llcorner \forall x \, t(x) \lrcorner) = \mathrm{rk}(\llcorner \mathsf K\,t(p) \lrcorner) + 1`$. $`\square`$
+**Proof.** As in [Property 2 of chapter 5 of the main guide](../../../1st/en/05-bm4-lower-calculus.md#52-types-and-rows), the equations of Definition 1 give $`\mathrm{rk}(\llcorner \mathsf K\,u \lrcorner) = \mathrm{rk}(u) + 1`$, $`\mathrm{rk}(\llcorner \mathsf P(t, u) \lrcorner) = \max(\mathrm{rk}(t), \mathrm{rk}(\llcorner \mathsf K\,u \lrcorner)) + 1`$ and $`\mathrm{rk}(\llcorner \forall x \, t(x) \lrcorner) = \mathrm{rk}(\llcorner \mathsf K\,t(p) \lrcorner) + 1`$. $`\square`$
 
 **Definition 3 (reading of formulas).** For a formula $`A`$ and an assignment $`\eta`$ of numbers to its free variables, we define the type $`[\![A]\!]`$ as follows.
 
@@ -88,7 +88,7 @@ $`\mathrm{rk}(A) := \mathrm{rk}([\![A]\!])`$ is called the **rank** of $`A`$. At
 | $`\exists x \, (\cdots)`$ | $`\max(r, 3) + 11`$ |
 | $`\mathrm{Min}(\varphi)`$ | $`\max(r, 3) + 13`$ |
 
-We computed this by hand from Definition 3. Unlike in [Example 2 of the main guide](../../../en/05-bm4-lower-calculus.md#52-types-and-rows), there is no $`\forall X`$ at the end, so the rank of $`\mathrm{Min}(\varphi)`$ is smaller by 2.
+We computed this by hand from Definition 3. Unlike in [Example 2 of the main guide](../../../1st/en/05-bm4-lower-calculus.md#52-types-and-rows), there is no $`\forall X`$ at the end, so the rank of $`\mathrm{Min}(\varphi)`$ is smaller by 2.
 
 ## 4.2 Programs and values
 
@@ -161,7 +161,7 @@ The parentheses on the right are the conditions for the step. For $`\mathtt{firs
 3. A configuration $`\langle Q, \varepsilon \rangle`$ has no step only when $`Q = \mathtt{next}\ R\ x\ \mathit{tok}\ (Q'_y)_y`$ and no $`y`$ satisfies $`R(y, x)`$.
 4. If $`\Gamma \vdash Q : d`$, then in a sequence of steps from $`\langle Q, \varepsilon \rangle`$, at most $`d`$ steps of other commands come before the first step of $`\mathtt{call}`$.
 
-**Proof.** This is the proof of [Property 3 of chapter 5 of the main guide](../../../en/05-bm4-lower-calculus.md#53-programs-and-values) with the cases of $`\mathtt{fresh}`$, $`\mathtt{pack}`$ and $`\mathtt{unpack}`$ removed. For 1, we check each command. For example, for $`\mathtt{call}`$, $`\varepsilon_f = (\Delta, \vec w, g, C)`$ is a value of $`t = \Gamma(f)`$, so $`\mathrm{args}(t, p) \frown \Delta \vdash C_p : g`$. Each entry of $`\varepsilon(\vec x) \frown \vec w`$ is a value of the corresponding entry of $`\Gamma(\vec x) \frown \Delta = \mathrm{args}(t, p) \frown \Delta`$. For 3, the condition for $`\mathtt{call}`$ always holds, since $`\varepsilon_f`$ is a value of $`\Gamma(f)`$. An answer for $`\mathtt{first}`$ always exists. For 4, in rules (2) to (5), the depth below the line is $`d + 1`$, and the depth of the continuing program is at most $`d`$. $`\square`$
+**Proof.** This is the proof of [Property 3 of chapter 5 of the main guide](../../../1st/en/05-bm4-lower-calculus.md#53-programs-and-values) with the cases of $`\mathtt{fresh}`$, $`\mathtt{pack}`$ and $`\mathtt{unpack}`$ removed. For 1, we check each command. For example, for $`\mathtt{call}`$, $`\varepsilon_f = (\Delta, \vec w, g, C)`$ is a value of $`t = \Gamma(f)`$, so $`\mathrm{args}(t, p) \frown \Delta \vdash C_p : g`$. Each entry of $`\varepsilon(\vec x) \frown \vec w`$ is a value of the corresponding entry of $`\Gamma(\vec x) \frown \Delta = \mathrm{args}(t, p) \frown \Delta`$. For 3, the condition for $`\mathtt{call}`$ always holds, since $`\varepsilon_f`$ is a value of $`\Gamma(f)`$. An answer for $`\mathtt{first}`$ always exists. For 4, in rules (2) to (5), the depth below the line is $`d + 1`$, and the depth of the continuing program is at most $`d`$. $`\square`$
 
 By item 2 of Property 2, a value does not return an answer to its caller. It passes the answer by calling a continuation that it received as an argument. This style of writing is called **continuation-passing style** (CPS).
 
@@ -185,7 +185,7 @@ That is, $`\mathit{id}`$ passes the token $`z`$ unchanged to $`\kappa`$. $`\math
 
 **Theorem 1 (compilation).** From a derivation $`D : \mathrm{PA} \vdash \sigma`$, one can build a producer $`\mathrm{comp}(D)`$ of $`\sigma`$. Its upper bound is determined by recursion on the tree of $`D`$.
 
-**Proof sketch.** We build a producer for each rule of derivations. Modus ponens, generalization, substitution, strengthening and the logical axioms are the same as in [Theorem 1 of chapter 5 of the main guide](../../../en/05-bm4-lower-calculus.md#54-compiling-derivations).
+**Proof sketch.** We build a producer for each rule of derivations. Modus ponens, generalization, substitution, strengthening and the logical axioms are the same as in [Theorem 1 of chapter 5 of the main guide](../../../1st/en/05-bm4-lower-calculus.md#54-compiling-derivations).
 
 - **Modus ponens**: From a producer $`x`$ of $`A`$ and a producer $`f`$ of $`A \to B`$, we build a producer of $`B`$. With $`\mathtt{alloc}`$, we create a continuation $`\kappa`$ that receives a value $`g`$ of $`[\![A \to B]\!]`$. The body of $`\kappa`$ creates a continuation $`\kappa'`$ that receives a value $`u`$ of $`[\![A]\!]`$ and performs $`\mathtt{call}\ g\ \ast\ [u, k]`$. Then the body runs the program of $`x`$ with $`\kappa'`$. Finally, we run the program of $`f`$ with $`\kappa`$.
 - **Generalization**: We create a value of $`\llcorner \forall x \, [\![A]\!] \lrcorner`$. When its body receives a number $`x`$, it runs the program of the premise with the assignment of $`x`$.
@@ -208,9 +208,9 @@ That is, $`\mathit{id}`$ passes the token $`z`$ unchanged to $`\kappa`$. $`\math
 2. The proof sends back, for some $`x`$, a pair of a token of $`\llcorner x \in P \lrcorner`$ and a value $`\nu`$ of "$`x`$ is minimal". With $`\mathtt{next}\ R\ x`$, the challenger receives $`y`$ (with $`R(y, x)`$) and a token of $`\llcorner y \in P \lrcorner`$ from the oracle.
 3. By $`R(y, x)`$, $`\varphi(y, x)`$ is true. It builds a value of $`[\![\varphi(y, x)]\!]`$ by the same method as for axioms 1 to 7. It specializes $`\nu`$ at $`y`$ and applies the result to that value, and it obtains a value of $`\lnot\, y \in P`$. It applies this value to the token of $`\llcorner y \in P \lrcorner`$ and reaches a value of $`\llcorner \bot \lrcorner`$.
 
-The first stage of [Definition 9 of the main guide](../../../en/05-bm4-lower-calculus.md#55-the-challenger) (specializing $`\mu`$ at $`X = P`$) is not needed. This is because $`\mathrm{Min}(\varphi)`$ is a sentence about $`P`$.
+The first stage of [Definition 9 of the main guide](../../../1st/en/05-bm4-lower-calculus.md#55-the-challenger) (specializing $`\mu`$ at $`X = P`$) is not needed. This is because $`\mathrm{Min}(\varphi)`$ is a sentence about $`P`$.
 
-**Definition 9 (the rank bound and $`c_D`$).** We define $`V`$ by the same formula as in [Definition 10 of the main guide](../../../en/05-bm4-lower-calculus.md#55-the-challenger).
+**Definition 9 (the rank bound and $`c_D`$).** We define $`V`$ by the same formula as in [Definition 10 of the main guide](../../../1st/en/05-bm4-lower-calculus.md#55-the-challenger).
 
 ```math
 V := N(\mathrm{comp}(D)) + 3\,\mathrm{rk}(\varphi) + 2 + \mathrm{rk}(\varphi) + 64

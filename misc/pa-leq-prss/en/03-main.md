@@ -8,7 +8,7 @@ Prerequisites
 |---|---|
 | [1 PrSS](01-prss.md) | seed $`T_h`$, generated sequence $`\mathcal G`$, the PrSS order $`\lt`$, $`\Vert \mathrm{PrSS}\Vert`$, Theorem 1 |
 | [2 PA](02-pa.md) | presentation, $`\prec_\varphi`$, $`\Vert \mathrm{PA}\Vert`$ |
-| [Main guide 4 Main theorem and the shape of the proof](../../../en/04-main.md) | BM4 lower bound, Theorem 2, Corollary 2 |
+| [Main guide 4 Main theorem and the shape of the proof](../../../1st/en/04-main.md) | BM4 lower bound, Theorem 2, Corollary 2 |
 
 This chapter states the main theorem of this document. It compares the shape of its proof with that of the main guide.
 
@@ -49,7 +49,7 @@ The proof is given in chapters 4, 5 and 6. With the $`V`$ of Definition 9 of cha
 
 ## 3.4 Shape of the proof
 
-The proof of Theorem 2 consists of the same 4 stages as [chapters 5 and 6 of the main guide](../../../en/05-bm4-lower-calculus.md).
+The proof of Theorem 2 consists of the same 4 stages as [chapters 5 and 6 of the main guide](../../../1st/en/05-bm4-lower-calculus.md).
 
 1. Turn $`D`$ into a typed program (chapter 4).
 2. Connect that program with an opponent that tries to refute $`\mathrm{Min}(\varphi)`$ (the challenger), and combine them into one program $`c_D`$ (chapter 4).

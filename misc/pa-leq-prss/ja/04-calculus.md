@@ -8,11 +8,11 @@
 |---|---|
 | [2 PA](02-pa.md) | 言語、PA の公理、導出、標準モデル $`\mathbb N_Y`$、$`\mathrm{Min}(\varphi)`$、提示 |
 | [3 主定理と証明の形](03-main.md) | 定理 2 |
-| [本編 5 BM4 の下界 1](../../../ja/05-bm4-lower-calculus.md) | 型、行、プログラム、値、局面、1 歩、生産者、挑戦者 |
+| [本編 5 BM4 の下界 1](../../../1st/ja/05-bm4-lower-calculus.md) | 型、行、プログラム、値、局面、1 歩、生産者、挑戦者 |
 
 この章と第 5 章は、[第 3 章の定理 2](03-main.md#33-prss-の下界の形) を示す。[提示](02-pa.md#24-最小原理と提示) $`\varphi`$ と、その最小原理の導出 $`D : \mathrm{PA} \vdash \mathrm{Min}(\varphi)`$ を固定する。$`R := \prec_\varphi`$ とする。
 
-この章は、[本編の第 5 章](../../../ja/05-bm4-lower-calculus.md)から集合についての部分を除いたものである。違いは次のとおりである。
+この章は、[本編の第 5 章](../../../1st/ja/05-bm4-lower-calculus.md)から集合についての部分を除いたものである。違いは次のとおりである。
 
 - PA には外延性が無いので、本編の 5.1 節（外延性を除く）は要らない。
 - 原子の型 $`\llcorner n \in P \lrcorner`$ の $`P`$ は、述語記号 $`P`$ だけである。量化子の型は数だけを動く。
@@ -64,7 +64,7 @@ $`\{\ast \mid m \ne n\}`$ は、$`m \ne n`$ なら $`\{\ast\}`$、$`m = n`$ な�
 
 **性質 1.** 型 $`t`$、$`p \in \mathrm{Par}(t)`$、$`\mathrm{args}(t, p)`$ の成分 $`s`$ について、$`\mathrm{rk}(s) \lt \mathrm{rk}(t)`$ である。
 
-**証明.** [本編の第 5 章の性質 2](../../../ja/05-bm4-lower-calculus.md#52-型と行) と同じく、定義 1 の式から $`\mathrm{rk}(\llcorner \mathsf K\,u \lrcorner) = \mathrm{rk}(u) + 1`$、$`\mathrm{rk}(\llcorner \mathsf P(t, u) \lrcorner) = \max(\mathrm{rk}(t), \mathrm{rk}(\llcorner \mathsf K\,u \lrcorner)) + 1`$、$`\mathrm{rk}(\llcorner \forall x \, t(x) \lrcorner) = \mathrm{rk}(\llcorner \mathsf K\,t(p) \lrcorner) + 1`$ である。$`\square`$
+**証明.** [本編の第 5 章の性質 2](../../../1st/ja/05-bm4-lower-calculus.md#52-型と行) と同じく、定義 1 の式から $`\mathrm{rk}(\llcorner \mathsf K\,u \lrcorner) = \mathrm{rk}(u) + 1`$、$`\mathrm{rk}(\llcorner \mathsf P(t, u) \lrcorner) = \max(\mathrm{rk}(t), \mathrm{rk}(\llcorner \mathsf K\,u \lrcorner)) + 1`$、$`\mathrm{rk}(\llcorner \forall x \, t(x) \lrcorner) = \mathrm{rk}(\llcorner \mathsf K\,t(p) \lrcorner) + 1`$ である。$`\square`$
 
 **定義 3（論理式の読み）.** 論理式 $`A`$ と、その自由変数への数の割り当て $`\eta`$ について、型 $`[\![A]\!]`$ を次で定める。
 
@@ -88,7 +88,7 @@ $`\mathrm{rk}(A) := \mathrm{rk}([\![A]\!])`$ を $`A`$ の **階数** と呼ぶ�
 | $`\exists x \, (\cdots)`$ | $`\max(r, 3) + 11`$ |
 | $`\mathrm{Min}(\varphi)`$ | $`\max(r, 3) + 13`$ |
 
-これは定義 3 から手で計算した。[本編の例 2](../../../ja/05-bm4-lower-calculus.md#52-型と行) と違い、最後に $`\forall X`$ が無いので、$`\mathrm{Min}(\varphi)`$ の階数は 2 小さい。
+これは定義 3 から手で計算した。[本編の例 2](../../../1st/ja/05-bm4-lower-calculus.md#52-型と行) と違い、最後に $`\forall X`$ が無いので、$`\mathrm{Min}(\varphi)`$ の階数は 2 小さい。
 
 ## 4.2 プログラムと値
 
@@ -161,7 +161,7 @@ $`\mathrm{rk}(A) := \mathrm{rk}([\![A]\!])`$ を $`A`$ の **階数** と呼ぶ�
 3. 局面 $`\langle Q, \varepsilon \rangle`$ から 1 歩が無いのは、$`Q = \mathtt{next}\ R\ x\ \mathit{tok}\ (Q'_y)_y`$ で、$`R(y, x)`$ を満たす $`y`$ が無いときだけである。
 4. $`\Gamma \vdash Q : d`$ なら、$`\langle Q, \varepsilon \rangle`$ からの 1 歩の列で、最初の $`\mathtt{call}`$ の 1 歩より前にあるほかの命令の 1 歩は、高々 $`d`$ 個である。
 
-**証明.** [本編の第 5 章の性質 3](../../../ja/05-bm4-lower-calculus.md#53-プログラムと値) の証明から、$`\mathtt{fresh}`$、$`\mathtt{pack}`$、$`\mathtt{unpack}`$ の場合を除いたものである。1 は命令ごとに確かめる。たとえば $`\mathtt{call}`$ では、$`\varepsilon_f = (\Delta, \vec w, g, C)`$ は $`t = \Gamma(f)`$ の値なので、$`\mathrm{args}(t, p) \frown \Delta \vdash C_p : g`$ である。$`\varepsilon(\vec x) \frown \vec w`$ の成分は、$`\Gamma(\vec x) \frown \Delta = \mathrm{args}(t, p) \frown \Delta`$ の対応する成分の値である。3 では、$`\mathtt{call}`$ の条件は $`\varepsilon_f`$ が $`\Gamma(f)`$ の値なのでいつも成り立ち、$`\mathtt{first}`$ の答えはいつもある。4 では、規則 (2)〜(5) の下の段数は $`d + 1`$ で、続きの段数は $`d`$ 以下である。$`\square`$
+**証明.** [本編の第 5 章の性質 3](../../../1st/ja/05-bm4-lower-calculus.md#53-プログラムと値) の証明から、$`\mathtt{fresh}`$、$`\mathtt{pack}`$、$`\mathtt{unpack}`$ の場合を除いたものである。1 は命令ごとに確かめる。たとえば $`\mathtt{call}`$ では、$`\varepsilon_f = (\Delta, \vec w, g, C)`$ は $`t = \Gamma(f)`$ の値なので、$`\mathrm{args}(t, p) \frown \Delta \vdash C_p : g`$ である。$`\varepsilon(\vec x) \frown \vec w`$ の成分は、$`\Gamma(\vec x) \frown \Delta = \mathrm{args}(t, p) \frown \Delta`$ の対応する成分の値である。3 では、$`\mathtt{call}`$ の条件は $`\varepsilon_f`$ が $`\Gamma(f)`$ の値なのでいつも成り立ち、$`\mathtt{first}`$ の答えはいつもある。4 では、規則 (2)〜(5) の下の段数は $`d + 1`$ で、続きの段数は $`d`$ 以下である。$`\square`$
 
 性質 2 の 2 から、値は答えを呼び出した側に返さない。答えは、引数として受け取った継続を呼び出して渡す。この書き方を **継続渡しの形**（CPS）と呼ぶ。
 
@@ -185,7 +185,7 @@ $`\mathrm{rk}(A) := \mathrm{rk}([\![A]\!])`$ を $`A`$ の **階数** と呼ぶ�
 
 **定理 1（コンパイル）.** 導出 $`D : \mathrm{PA} \vdash \sigma`$ から、$`\sigma`$ の生産者 $`\mathrm{comp}(D)`$ が作れる。上界は $`D`$ の木についての再帰で決まる。
 
-**証明の概略.** 導出の規則ごとに、生産者を作る。三段論法、汎化、代入、強め、論理公理は、[本編の第 5 章の定理 1](../../../ja/05-bm4-lower-calculus.md#54-導出のコンパイル) と同じである。
+**証明の概略.** 導出の規則ごとに、生産者を作る。三段論法、汎化、代入、強め、論理公理は、[本編の第 5 章の定理 1](../../../1st/ja/05-bm4-lower-calculus.md#54-導出のコンパイル) と同じである。
 
 - **三段論法**：$`A`$ の生産者 $`x`$ と $`A \to B`$ の生産者 $`f`$ から、$`B`$ の生産者を作る。$`[\![A \to B]\!]`$ の値 $`g`$ を受け取る継続 $`\kappa`$ を $`\mathtt{alloc}`$ で作る。$`\kappa`$ の本体は、$`[\![A]\!]`$ の値 $`u`$ を受け取って $`\mathtt{call}\ g\ \ast\ [u, k]`$ を行う継続 $`\kappa'`$ を作り、$`x`$ のプログラムを $`\kappa'`$ で実行する。最後に $`f`$ のプログラムを $`\kappa`$ で実行する。
 - **汎化**：$`\llcorner \forall x \, [\![A]\!] \lrcorner`$ の値を作る。その本体は、数 $`x`$ を受け取ると、前提のプログラムを $`x`$ の割り当てで実行する。
@@ -208,9 +208,9 @@ $`\mathrm{rk}(A) := \mathrm{rk}([\![A]\!])`$ を $`A`$ の **階数** と呼ぶ�
 2. 証明は、ある $`x`$ について、$`\llcorner x \in P \lrcorner`$ の札と「$`x`$ は極小」の値 $`\nu`$ の組を返してくる。挑戦者は $`\mathtt{next}\ R\ x`$ で神託から $`y`$（$`R(y, x)`$）と $`\llcorner y \in P \lrcorner`$ の札を受け取る。
 3. $`R(y, x)`$ から $`\varphi(y, x)`$ は真である。公理 1 から 7 と同じ方法で $`[\![\varphi(y, x)]\!]`$ の値を作る。$`\nu`$ を $`y`$ で特殊化し、その値に適用して $`\lnot\, y \in P`$ の値を得る。それを $`\llcorner y \in P \lrcorner`$ の札に適用して、$`\llcorner \bot \lrcorner`$ の値に入る。
 
-[本編の定義 9](../../../ja/05-bm4-lower-calculus.md#55-挑戦者) の最初の段（$`\mu`$ を $`X = P`$ で特殊化する）は要らない。$`\mathrm{Min}(\varphi)`$ が $`P`$ についての文だからである。
+[本編の定義 9](../../../1st/ja/05-bm4-lower-calculus.md#55-挑戦者) の最初の段（$`\mu`$ を $`X = P`$ で特殊化する）は要らない。$`\mathrm{Min}(\varphi)`$ が $`P`$ についての文だからである。
 
-**定義 9（階数の上限と $`c_D`$）.** [本編の定義 10](../../../ja/05-bm4-lower-calculus.md#55-挑戦者) と同じ式で $`V`$ を定める。
+**定義 9（階数の上限と $`c_D`$）.** [本編の定義 10](../../../1st/ja/05-bm4-lower-calculus.md#55-挑戦者) と同じ式で $`V`$ を定める。
 
 ```math
 V := N(\mathrm{comp}(D)) + 3\,\mathrm{rk}(\varphi) + 2 + \mathrm{rk}(\varphi) + 64

@@ -1,8 +1,8 @@
-[English](README.md) | [Japanese](README-ja.md) | [本編](../../README-ja.md)
+[English](README.md) | [Japanese](README-ja.md) | [本編](../../1st/README-ja.md)
 
 # ‖PA‖ ≤ ‖PrSS‖ の証明
 
-この資料は、[本編](../../README-ja.md)の「BM4 の下界」$`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ の証明の方法を、小さい組で述べる。Z₂ の代わりにペアノ算術 PA を、BM4 の代わりに原始数列システム PrSS を使う。1 歩ごとの降下を示す段だけは、本編と別の方法を使う。
+この資料は、[本編](../../1st/README-ja.md)の「BM4 の下界」$`\|\mathrm{Z}_2\| \le \|\mathrm{BM4}\|`$ の証明の方法を、小さい組で述べる。Z₂ の代わりにペアノ算術 PA を、BM4 の代わりに原始数列システム PrSS を使う。1 歩ごとの降下を示す段だけは、本編と別の方法を使う。
 
 各章には日本語版（[ja/](ja/)）と英語版（[en/](en/)）がある。
 
