@@ -51,13 +51,61 @@ $`\mathtt{alloc}\ t\ \vec{j}\ e\ (\pi_p)_{p \in \mathrm{Par}(t)}\ \pi'`$ の成�
 - 命令は全部で8種類ある。ここでは $`\mathtt{call}`$ と $`\mathtt{alloc}`$ だけを定める。残りの6種類（$`\mathtt{allocBatch}`$、$`\mathtt{fresh}`$、$`\mathtt{pack}`$、$`\mathtt{unpack}`$、$`\mathtt{first}`$、$`\mathtt{next}`$）は、使う場所の段階2e と段階2f で規則を足す。
 - 段数 $`d`$ と条件 $`e \le d`$ は段階3で使う。
 
+<a id="ex9"></a>例9（$`\mathsf{P}`$ の type の値を作って呼び出す）：[例6](04-type-row.md#ex6)の[葉](03-z2-proof.md#proof) A3 の[論理式](03-z2-proof.md#formula) $`\chi \to (\theta \to \chi)`$（$`\chi = 0 \in X`$、$`\theta = \chi \to \chi`$）から作った type の値を作り、それを呼び出す。$`Y`$ を $`\mathbb{N}`$ の部分集合とし、次の type を考える。
+
+```math
+t_0 := \llcorner 0 \in Y \lrcorner, \qquad t_1 := \llcorner \mathsf{P}(t_0, t_0) \lrcorner, \qquad t_2 := \llcorner \mathsf{P}(t_1, t_0) \lrcorner, \qquad t_3 := \llcorner \mathsf{P}(t_0, t_2) \lrcorner
+```
+
+$`t_0, t_1, t_2, t_3`$ は、$`\chi`$、$`\theta`$、$`\theta \to \chi`$、$`\chi \to (\theta \to \chi)`$ から[例6](04-type-row.md#ex6)の規則で作った type で、[row](04-type-row.md#type) は $`0, 2, 3, 5`$ である（[例6](04-type-row.md#ex6)の表と同じ）。$`V \ge 5`$ とする。表から次が成り立つ。
+
+```math
+\mathrm{args}(t_3, \bullet) = [t_0, \llcorner \mathsf{K}\, t_2 \lrcorner], \qquad \mathrm{args}(t_2, \bullet) = [t_1, \llcorner \mathsf{K}\, t_0 \lrcorner], \qquad \mathrm{args}(\llcorner \mathsf{K}\, u \lrcorner, \bullet) = [u]
+```
+
+プログラム：次の2つを考える。
+
+```math
+\rho_\bullet := \mathtt{call}\ 1\ \bullet\ [2], \qquad \pi_\bullet := \mathtt{alloc}\ t_2\ [0]\ 0\ (\rho_\bullet)\ (\mathtt{call}\ 1\ \bullet\ [2])
+```
+
+- $`\rho_\bullet \in \mathrm{Prog}([t_1, \llcorner \mathsf{K}\, t_0 \lrcorner, t_0], 0)`$：規則1で、位置 $`1`$ の type は $`\llcorner \mathsf{K}\, t_0 \lrcorner`$、その row は $`1 \le V`$、$`\Gamma([2]) = [t_0] = \mathrm{args}(\llcorner \mathsf{K}\, t_0 \lrcorner, \bullet)`$ である。
+- $`\mathtt{call}\ 1\ \bullet\ [2] \in \mathrm{Prog}([t_0, \llcorner \mathsf{K}\, t_2 \lrcorner, t_2], 0)`$：規則1で、位置 $`1`$ の type は $`\llcorner \mathsf{K}\, t_2 \lrcorner`$、その row は $`4 \le V`$、$`\Gamma([2]) = [t_2] = \mathrm{args}(\llcorner \mathsf{K}\, t_2 \lrcorner, \bullet)`$ である。
+- $`\pi_\bullet \in \mathrm{Prog}([t_0, \llcorner \mathsf{K}\, t_2 \lrcorner], 1)`$：規則2で、$`t = t_2`$、$`\vec{j} = [0]`$、$`e = 0`$、$`d = 0`$ とする。$`\mathrm{args}(t_2, \bullet) \frown \Gamma([0]) = [t_1, \llcorner \mathsf{K}\, t_0 \lrcorner, t_0]`$ なので、上の2つから横線の上が成り立つ。
+
+$`\pi_\bullet`$ は、位置 $`0`$ の値を取り込んだ $`t_2`$ の新しい値を作り、それを位置 $`1`$ の値に渡す。新しい値の[本体](#value) $`\rho_\bullet`$ は、受け取った位置 $`1`$ の値に、取り込んだ位置 $`2`$ の値を渡す。
+
+実行：ここでは、下の[定義（値）](#value)と[定義（局面と1歩）](#configuration)で定める値、局面、1歩を先に使う。$`\mathit{a3} := ([\,], [\,], 1, (\pi_\bullet))`$ は $`t_3`$ の値である。$`z`$ を $`t_0`$ の値、$`\kappa = (\Delta', \vec{w}', e', (\pi'_\bullet))`$ を $`t_2`$ の[継続](#continuation)とする。$`\mathit{a3}`$ を $`z`$ と $`\kappa`$ で呼び出すと、次のように進む。1つ目の局面の type 列は $`[t_3, t_0, \llcorner \mathsf{K}\, t_2 \lrcorner]`$ で、$`\mathrm{row}(t_3) = 5 \le V`$、$`\Gamma([1, 2]) = \mathrm{args}(t_3, \bullet)`$ である。
+
+```math
+\langle \mathtt{call}\ 0\ \bullet\ [1, 2],\ [\mathit{a3}, z, \kappa] \rangle \to \langle \pi_\bullet,\ [z, \kappa] \rangle \to \langle \mathtt{call}\ 1\ \bullet\ [2],\ [z, \kappa, \mathit{const}_z] \rangle \to \langle \pi'_\bullet,\ [\mathit{const}_z] \frown \vec{w}' \rangle
+```
+
+| 1歩 | 命令 | すること | 1歩の前の値の列 | 1歩の後の値の列 |
+|---|---|---|---|---|
+| 1歩目 | $`\mathtt{call}\ 0\ \bullet\ [1, 2]`$ | 位置 $`0`$ の $`\mathit{a3}`$ を呼び出し、その本体 $`\pi_\bullet`$ に移る。$`\mathit{a3}`$ は値を取り込んでいないので、新しい列は渡した $`[z, \kappa]`$ だけである | $`[\mathit{a3}, z, \kappa]`$ | $`[z, \kappa]`$ |
+| 2歩目 | $`\mathtt{alloc}\ t_2\ [0]\ 0\ (\rho_\bullet)\ \cdots`$ | 位置 $`0`$ の $`z`$ を取り込んだ $`t_2`$ の値 $`\mathit{const}_z := ([t_0], [z], 0, (\rho_\bullet))`$ を作り、列の最後に置く | $`[z, \kappa]`$ | $`[z, \kappa, \mathit{const}_z]`$ |
+| 3歩目 | $`\mathtt{call}\ 1\ \bullet\ [2]`$ | 位置 $`1`$ の $`\kappa`$ を呼び出し、位置 $`2`$ の $`\mathit{const}_z`$ を渡す。$`\kappa`$ の本体 $`\pi'_\bullet`$ に移る | $`[z, \kappa, \mathit{const}_z]`$ | $`[\mathit{const}_z] \frown \vec{w}'`$ |
+
+後で $`\mathit{const}_z`$ を、$`t_1`$ の値 $`y`$ と $`t_0`$ の継続 $`\kappa'' = (\Delta'', \vec{w}'', e'', (\pi''_\bullet))`$ で呼び出すと、次のように進む。
+
+```math
+\langle \mathtt{call}\ 0\ \bullet\ [1, 2],\ [\mathit{const}_z, y, \kappa''] \rangle \to \langle \rho_\bullet,\ [y, \kappa'', z] \rangle \to \langle \pi''_\bullet,\ [z] \frown \vec{w}'' \rangle
+```
+
+$`y`$ は使われず、$`\mathit{const}_z`$ が取り込んだ $`z`$ が $`\kappa''`$ に渡る。つまり $`\mathit{a3}`$ は、$`\chi`$ の値 $`z`$ を受け取ると、$`\theta`$ の値を使わずに $`z`$ を渡す $`\theta \to \chi`$ の値 $`\mathit{const}_z`$ を作る。JavaScript で書くと次の1行である。これは上の定義から手で確かめた。
+
+```js
+const a3 = (z, k) => k((y, k2) => k2(z));
+```
+
 <a id="value"></a>定義（値）：type $`s`$ の値とは、次の条件を満たす組 $`(\Delta, \vec{w}, e, (\pi_p)_{p \in \mathrm{Par}(s)})`$ である。値は、この条件で作れるものだけである。
 
 - $`\Delta`$ は type 列で、$`\vec{w} = [w_0, \ldots, w_{m-1}]`$ は、各 $`w_i`$ が $`\Delta(i)`$ の値である列である。$`\vec{w}`$ を取り込んだ値と呼ぶ。
 - $`e`$ は自然数で、保存した段数と呼ぶ。
 - 各 $`p \in \mathrm{Par}(s)`$ について、$`\pi_p \in \mathrm{Prog}(\mathrm{args}(s, p) \frown \Delta, e)`$ である。$`\pi_p`$ を本体と呼ぶ。
 
-type $`\llcorner \mathsf{K}\, u \lrcorner`$ の値を、$`u`$ の継続と呼ぶ。type $`\llcorner n \in Y \lrcorner`$ では $`\mathrm{Par} = \emptyset`$ なので、本体の族は空である。よって $`\mathbf{0} := ([\,], [\,], 0, ())`$ は、$`n \notin Y`$ のときも $`\llcorner n \in Y \lrcorner`$ の値である。そのため $`\mathtt{alloc}`$ では $`\llcorner n \in Y \lrcorner`$ の値を作れないようにしてある。$`\llcorner n \in Y \lrcorner`$ の値は、段階2e と段階2f で定める命令だけが作る。
+<a id="continuation"></a>type $`\llcorner \mathsf{K}\, u \lrcorner`$ の値を、$`u`$ の継続と呼ぶ。type $`\llcorner n \in Y \lrcorner`$ では $`\mathrm{Par} = \emptyset`$ なので、本体の族は空である。よって $`\mathbf{0} := ([\,], [\,], 0, ())`$ は、$`n \notin Y`$ のときも $`\llcorner n \in Y \lrcorner`$ の値である。そのため $`\mathtt{alloc}`$ では $`\llcorner n \in Y \lrcorner`$ の値を作れないようにしてある。$`\llcorner n \in Y \lrcorner`$ の値は、段階2e と段階2f で定める命令だけが作る。
 
 <a id="configuration"></a>定義（局面と1歩）：局面とは組 $`\langle \pi, \varepsilon \rangle`$ で、ある type 列 $`\Gamma`$ と自然数 $`d`$ について $`\pi \in \mathrm{Prog}(\Gamma, d)`$ であり、$`\varepsilon = [\varepsilon_0, \ldots, \varepsilon_{m-1}]`$ は、各 $`\varepsilon_i`$ が $`\Gamma(i)`$ の値である列であるものである。$`\Gamma`$ を局面の type 列と呼ぶ。位置の列 $`\vec{j}`$ について $`\varepsilon(\vec{j}) := [\varepsilon_{j_0}, \ldots, \varepsilon_{j_{m-1}}]`$ とする。局面の間の関係 $`\to`$（1歩）を、命令ごとに次で定める。
 
@@ -78,7 +126,7 @@ type $`\llcorner \mathsf{K}\, u \lrcorner`$ の値を、$`u`$ の継続と呼ぶ
 - $`\mathtt{alloc}`$ は値を作る命令である。1歩で、新しい値を $`\varepsilon`$ の最後に置き、続きのプログラム $`\pi'`$ に進む。前の値はすべて残る。新しい値は、位置 $`\vec{j}`$ の値を取り込み、本体 $`\pi_p`$ を持つ。
 - $`\mathtt{call}`$ は値を使う命令である。1歩で、位置 $`i`$ の値 $`\varepsilon_i`$ の本体 $`\pi_p`$ に移る。新しい値の列は、渡した値 $`\varepsilon(\vec{j})`$ の後ろに、$`\varepsilon_i`$ が取り込んだ値 $`\vec{w}`$ をつないだ列である。渡さなかった値と、呼び出す前のプログラムは残らない。
 
-例9（$`\mathtt{call}`$ と $`\mathtt{alloc}`$ が続く実行）：値の中身は書かずに、局面の進み方だけを見る。次の略記を使う。
+例10（$`\mathtt{call}`$ と $`\mathtt{alloc}`$ が続く実行）：値の中身は書かずに、局面の進み方だけを見る。次の略記を使う。
 
 - $`\mathtt{alloc}\ \vec{j}`$ は、位置 $`\vec{j}`$ の値を取り込む $`\mathtt{alloc}`$ 命令を表す。$`t`$、$`e`$、本体は省く。続きのプログラムの命令は、図の次の局面に書く。
 - 値を $`v_1, v_2, \ldots`$ と書く。図の「列 0:v₁ 1:v₂」は、値の列の位置 $`0`$ が $`v_1`$、位置 $`1`$ が $`v_2`$ であることを表す。
@@ -134,7 +182,7 @@ $`\mathtt{alloc}`$ の1歩では、前の値はすべて残る。$`\mathtt{call}
 
 証明：規則2で、$`\mathtt{alloc}`$ の段数 $`d + 1`$ に対して、続きの $`\pi'`$ の段数は $`d`$ である。段数は自然数なので、$`\mathtt{alloc}`$ は高々 $`d`$ 回続く。
 
-例10（恒等の値）：例8の type $`t := \llcorner \mathsf{P}(0 \in Y, 0 \in Y) \lrcorner`$ について、$`\mathrm{Par}(t) = \lbrace \bullet \rbrace`$、$`\mathrm{args}(t, \bullet) = [\llcorner 0 \in Y \lrcorner, \llcorner \mathsf{K}\,(0 \in Y) \lrcorner]`$ である。$`V \ge 2`$ とし、次の組を考える。
+例11（恒等の値）：[例8](04-type-row.md#ex8)の type $`t := \llcorner \mathsf{P}(0 \in Y, 0 \in Y) \lrcorner`$ について、$`\mathrm{Par}(t) = \lbrace \bullet \rbrace`$、$`\mathrm{args}(t, \bullet) = [\llcorner 0 \in Y \lrcorner, \llcorner \mathsf{K}\,(0 \in Y) \lrcorner]`$ である。$`V \ge 2`$ とし、次の組を考える。
 
 ```math
 \mathit{id} := ([\,], [\,], 0, (\pi_\bullet)), \qquad \pi_\bullet := \mathtt{call}\ 1\ \bullet\ [0]
@@ -160,4 +208,4 @@ $`z`$ を $`\llcorner 0 \in Y \lrcorner`$ の値、$`\kappa = (\Delta', \vec{w}'
 \langle \mathtt{call}\ 0\ \bullet\ [1, 2],\ [\mathit{id}, z, \kappa] \rangle \to \langle \mathtt{call}\ 1\ \bullet\ [0],\ [z, \kappa] \rangle \to \langle \pi'_\bullet,\ [z] \frown \vec{w}' \rangle
 ```
 
-1つ目の局面の type 列は $`[t, \llcorner 0 \in Y \lrcorner, u]`$ で、$`\mathrm{row}(t) = 2 \le V`$ である。つまり $`\mathit{id}`$ は、受け取った $`z`$ をそのまま $`\kappa`$ に渡す。$`\eta(X) = Y`$ のとき $`t = [\![0 \in X \to 0 \in X]\!]`$（例8）なので、$`\mathit{id}`$ は $`[\![0 \in X \to 0 \in X]\!]`$ の値である。段階2e では、このような値を証明から作る。これは上の定義から手で確かめた。
+1つ目の局面の type 列は $`[t, \llcorner 0 \in Y \lrcorner, u]`$ で、$`\mathrm{row}(t) = 2 \le V`$ である。つまり $`\mathit{id}`$ は、受け取った $`z`$ をそのまま $`\kappa`$ に渡す。$`\eta(X) = Y`$ のとき $`t = [\![0 \in X \to 0 \in X]\!]`$（[例8](04-type-row.md#ex8)）なので、$`\mathit{id}`$ は $`[\![0 \in X \to 0 \in X]\!]`$ の値である。段階2e では、このような値を証明から作る。これは上の定義から手で確かめた。

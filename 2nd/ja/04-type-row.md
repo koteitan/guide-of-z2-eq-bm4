@@ -48,7 +48,16 @@ $`\mathrm{Min}(\varphi)`$ は集合の等式を含まないので、$`\mathrm{Mi
 - 番号4〜6の $`\mathrm{row}(t)`$ の式は、その規則で使う type（$`u`$、$`s`$、$`s(p)`$）の row を使う。これらの type は先に作られているので、その row も先に定まっている。
 - 「row」という名前は、段階3で、type の row の数を [BM4](../../1st/ja/01-bm4.md) の行列の行の番号として使うことによる。
 
-例6（row は論理式の入れ子の複雑性）：$`Y`$ を $`\mathbb{N}`$ の部分集合とする。この例では、例5の論理式から次の3つの規則で type を作る。
+各 type の役割：各 type が何をするためのものかを、言葉で説明する。ここでは、段階2d で定義する[値](05-program-value.md#value)、[呼び出す](05-program-value.md#call-def)、[継続](05-program-value.md#continuation)、[本体](05-program-value.md#value)を先に使う。type $`t`$ の値を、$`t`$ の証拠とも呼ぶ。パラメータを持たない type の値を、札と呼ぶ。type $`\llcorner \mathsf{P}(s, u) \lrcorner`$ を $`s \to u`$、$`\llcorner \forall x \, s(x) \lrcorner`$ を $`\forall x \, s(x)`$、$`\llcorner n \in Y \lrcorner`$ を $`n \in Y`$ とも書く（段階2c で、論理式 $`A \to B`$、$`\forall x \, A`$、$`n \in Y`$ はこれらの type になる）。
+
+- 5（$`\to`$）：$`s \to u`$ の証拠は、「$`s`$ の証拠を $`u`$ の証拠に変えるもの」である。値は結果を返さないので、$`u`$ の証拠を渡す相手（$`\llcorner \mathsf{K}\, u \lrcorner`$ の値）も一緒に受け取る。[例9](05-program-value.md#ex9)の $`\mathit{a3}`$ がこれである。
+- 6（$`\forall`$）：$`\forall x \, s(x)`$ の証拠は、「どの要素 $`p`$ についても $`s(p)`$ の証拠を作るもの」である。どの $`p`$ で使うかを、パラメータとして受け取る。$`p`$ は数または集合なので、本体は $`p`$ ごとに1つずつ、無限にある。
+- 4（$`\mathsf{K}`$）：5 と 6 で、結果を渡す相手である。
+- 2（$`\in`$）：$`n \in Y`$ の証拠は札で、呼び出せない（パラメータがない）。$`n \in Y`$ の札は、特別な命令（段階2e、段階2f で定義する $`\mathtt{first}`$、$`\mathtt{next}`$、$`\mathtt{pack}`$）だけが作る。
+- 1（$`\bot`$）：矛盾の証拠である。証明から作るプログラムの中で $`\bot`$ の値を呼び出すのは、「矛盾が起きた」として、その先へ進むときである。
+- 3（$`=`$）：$`a = b`$ のときは札、$`a \ne b`$ のときは $`\bot`$ と同じ扱い（パラメータ $`\bullet`$ だけで、引数がない）である。
+
+<a id="ex6"></a>例6（row は論理式の入れ子の複雑性）：$`Y`$ を $`\mathbb{N}`$ の部分集合とする。この例では、[例5](03-z2-proof.md#ex5)の論理式から次の3つの規則で type を作る。
 
 - $`0 \in X`$ からは、番号2の type $`\llcorner 0 \in Y \lrcorner`$ を作る。
 - $`A \to B`$ からは、$`A`$ と $`B`$ から作った type を $`s, u`$ として、番号5の type $`\llcorner \mathsf{P}(s, u) \lrcorner`$ を作る。
@@ -56,7 +65,7 @@ $`\mathrm{Min}(\varphi)`$ は集合の等式を含まないので、$`\mathrm{Mi
 
 論理式から作った type の row を、その論理式の row と呼ぶ。段階2c では、この作り方をすべての論理式に広げる。
 
-row は、論理式の形（$`\to`$ や $`\forall`$ がどれだけ入れ子になっているか）だけから決まる数である。証明木の中のどの高さに論理式があるかとは関係がない。例5の木（$`\chi = 0 \in X`$、$`\theta = \chi \to \chi`$）の各頂点の論理式の row は次のとおりである。
+row は、論理式の形（$`\to`$ や $`\forall`$ がどれだけ入れ子になっているか）だけから決まる数である。証明木の中のどの高さに論理式があるかとは関係がない。[例5](03-z2-proof.md#ex5)の木（$`\chi = 0 \in X`$、$`\theta = \chi \to \chi`$）の各頂点の論理式の row は次のとおりである。
 
 | 頂点 | 論理式 | row |
 |---|---|---|
@@ -113,7 +122,7 @@ $`\mathrm{Par}`$ と $`\mathrm{args}`$ は、段階2d で値の呼び出しを�
 
 原子論理式の読みは番号2、3の type なので、その row は $`\eta`$ によらず $`0`$ である。$`[\![\bot]\!]`$ と $`[\![\top]\!]`$ の row も $`\eta`$ によらない。番号4〜6の row の式は、使う type の row だけで決まる。よって、$`A`$ の構成についての帰納法で、$`\mathrm{row}([\![A]\!])`$ は $`\eta`$ によらない。特に $`\forall`$ の読みで $`\mathrm{row}(s(p))`$ は $`p`$ によらないので、番号6の条件を満たす。
 
-例8（type と row）：例5の論理式で、$`\eta(X) = Y`$ とする。
+<a id="ex8"></a>例8（type と row）：[例5](03-z2-proof.md#ex5)の論理式で、$`\eta(X) = Y`$ とする。
 
 - $`[\![0 \in X]\!] = \llcorner 0 \in Y \lrcorner`$ で、row は $`0`$。
 - $`[\![0 \in X \to 0 \in X]\!] = \llcorner \mathsf{P}(0 \in Y, 0 \in Y) \lrcorner`$ で、row は $`\max(0, 0 + 1) + 1 = 2`$。パラメータは $`\bullet`$ だけで、引数の type は $`[\llcorner 0 \in Y \lrcorner, \llcorner \mathsf{K}\,(0 \in Y) \lrcorner]`$、row は $`0`$ と $`1`$。
